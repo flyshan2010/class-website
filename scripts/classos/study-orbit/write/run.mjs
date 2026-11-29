@@ -16,10 +16,11 @@ import { fingerprint } from "./fingerprint.mjs";
 import { runWrite } from "./writer.mjs";
 import { runPromote } from "./promote.mjs";
 import { runTag } from "./tag.mjs";
+import { runUpdate } from "./update.mjs";
 
 const execute = isExecute();
 const action = (process.env.ACTION || "write").trim();
-if (!["write", "promote", "tag"].includes(action)) throw new Error(`ACTION 只能是 write、promote 或 tag，實際是「${action}」`);
+if (!["write", "update", "promote", "tag"].includes(action)) throw new Error(`ACTION 只能是 write、update、promote 或 tag，實際是「${action}」`);
 const outDir = process.env.OUT_DIR || "out/so-write";
 mkdirSync(outDir, { recursive: true });
 const newIds = {};
@@ -50,6 +51,8 @@ try {
 
   result = action === "promote"
     ? await runPromote({ payload, ids: payload.ids, gen, api, execute })
+    : action === "update"
+      ? await runUpdate({ payload, ids: payload.ids, gen, api, execute }) // 改稿：只改和 bundle 不同的欄
     : action === "tag"
       ? await runTag({ payload, ids: payload.ids, gen, api, execute }) // P3 §13.2：只改題庫「塔題類」一欄
       : await runWrite({ payload, ids: payload.ids, gen, api, execute, newIds });

@@ -7,6 +7,7 @@ import { runWrite, writeStructure, DS, taipeiToday } from "./writer.mjs";
 import { fingerprint } from "./fingerprint.mjs";
 import { mergeIds } from "./local.mjs";
 import { runPromote } from "./promote.mjs";
+import { runUpdate } from "./update.mjs";
 import { runTag } from "./tag.mjs";
 
 import { SCHEMA } from "./schema.fixture.mjs";
@@ -332,5 +333,32 @@ test("tag execute：只改塔題類一欄、回讀一致；重跑 0 筆", async 
 test("tag：Notion 多出 bundle 沒有的題 → 整批不改", async () => {
   const m = notionNow({ edit: { "CH4-0065": { 塔題類: "" } }, extra: [{ t: "q", props: { 題目ID: "CH4-0999", 關卡代碼: "c-h-4a-7-1", 狀態: "待審" } }] });
   await assert.rejects(tag(m), /檢查不通過/);
+  assert.equal(m.patches().length, 0);
+});
+
+// ── 改稿（update）：只改和 bundle 不同的欄，狀態不碰 ──
+const upd = (m, over = {}) => runUpdate({ payload: basePayload(), ids: FULL_IDS(), gen: fakeGen, api: m.api, execute: true, log: quiet, sleep: async () => {}, ...over });
+test("update dry-run：算出要改的列，一頁都不改", async () => {
+  const m = notionNow({ edit: { "CH4-0066": { 題幹: "舊題幹" } } });
+  const { summary } = await upd(m, { execute: false });
+  assert.deepEqual(summary.map((s) => [s.label, s.change]), [["知識點", 0], ["學習盲點", 0], ["故事卡", 0], ["題目", 1]]);
+  assert.equal(m.patches().length, 0);
+});
+test("update execute：只改不同的欄、不碰狀態；重跑 0 列", async () => {
+  const m = notionNow({ edit: { "CH4-0066": { 題幹: "舊題幹" } } });
+  await upd(m);
+  assert.deepEqual(m.patches().map((c) => Object.keys(c.body.properties).join()), ["題幹"]);
+  await upd(m);
+  assert.equal(m.patches().length, 1);
+});
+test("update：內容不同但已可用 → 整批不改；已可用且相同 → 不擋", async () => {
+  const bad = notionNow({ status: { "CH4-0066": "可用" }, edit: { "CH4-0066": { 題幹: "舊題幹" } } });
+  await assert.rejects(upd(bad), /檢查不通過/);
+  assert.equal(bad.patches().length, 0);
+  await upd(notionNow({ status: { "CH4-0066": "可用" } }));
+});
+test("update：Notion 多出 bundle 沒有的列 → 整批不改", async () => {
+  const m = notionNow({ edit: { "CH4-0066": { 題幹: "舊題幹" } }, extra: [{ t: "q", props: { 題目ID: "CH4-0999", 關卡代碼: "c-h-4a-7-1", 狀態: "待審" } }] });
+  await assert.rejects(upd(m), /檢查不通過/);
   assert.equal(m.patches().length, 0);
 });
