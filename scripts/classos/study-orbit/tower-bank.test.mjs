@@ -128,5 +128,8 @@ test("towerNames：數學 12 層、國語 24 層「〈課名〉・字／詞」�
   assert.equal(ch[0], "美麗島・字"); assert.equal(ch[1], "美麗島・詞"); assert.equal(ch[23], "寧靜的音樂會・詞");
   const so = towerNames("so", soStructure());
   assert.deepEqual([so.length, so[0], so[9]], [10, "家鄉在哪裡", "現代的節日"]);
-  assert.deepEqual(towerNames("so", IX["社會"].structure), [], "還沒寫 tower＝沒有層");
+  // 線上結構已有 tower（第⑤a步上線），沒有層的情況改用拿掉 tower 的副本測
+  const bare = JSON.parse(JSON.stringify(IX["社會"].structure, (k, v) => (k === "tower" ? undefined : v)));
+  assert.deepEqual(towerNames("so", bare), [], "沒寫 tower＝沒有層");
+  assert.equal(towerNames("so", IX["社會"].structure).length, 10, "線上結構＝10 層");
 });
