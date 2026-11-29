@@ -66,6 +66,20 @@ export function bundleFromNotion(raw) {
   };
 }
 
+/**
+ * 後批補題還在待審時不擋已上線的關卡（2026-11-29 老師裁定，P1 SPEC §4 第 13 條）：
+ * 待審的子題（有母題、不在題組）所在那一格，扣掉它們還有 ≥2 題可用（含可用的母題）→ 這些待審子題不參加檢核也不輸出。
+ * 不符（母題待審、整關新題、可用不到 2 題）→ 原樣留著，由第 13 條整關不放（fail-closed）。
+ */
+function dropPendingExtras(qs) {
+  const key = (q) => `${q.level}#${q.slot}`, okN = new Map(), rootOk = new Set();
+  for (const q of qs) if (q.status === "可用") {
+    okN.set(key(q), (okN.get(key(q)) ?? 0) + 1);
+    if (!q.mother) rootOk.add(q.id);
+  }
+  return qs.filter((q) => !(q.status === "待審" && q.mother && !q.group && rootOk.has(q.mother) && okN.get(key(q)) >= 2));
+}
+
 /** 一本題本的資料包（只留這本的列，觀念卡整包帶著給第 14 條比對） */
 function bundleOf(B, code) {
   const mine = (lv) => String(lv ?? "").startsWith(`${code}-`);
@@ -74,7 +88,7 @@ function bundleOf(B, code) {
     kps: B.kps.filter((k) => mine(k.level)),
     blindspots: B.blindspots.filter((b) => mine(b.level)),
     stories: B.stories.filter((s) => mine(s.level)),
-    questions: B.questions.filter((q) => mine(q.level)),
+    questions: dropPendingExtras(B.questions.filter((q) => mine(q.level))),
     reviewCards: B.reviewCards,
   };
 }

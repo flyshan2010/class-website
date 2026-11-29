@@ -93,3 +93,25 @@ test("一題待審：那一關不放（fail-closed），其他關照常", () => 
   assert.deepEqual(r.index.books[0].structure.islands[0].levels.map((l) => l.code), [L2]);
   assert.ok(r.files[BOOK].questions.every((q) => q.level === L2));
 });
+
+test("後批補題待審：該格可用題夠就只略過補題，關卡照放；可用不夠或母題待審照樣整關不放", () => {
+  const mk = () => {
+    const b = live();
+    const kid = b.questions.find((q) => q.level === L1 && q.mother && !q.group);
+    const extra = { ...kid, id: "MA4-9001", status: "待審" };
+    b.questions.push(extra);
+    return { b, kid, extra };
+  };
+  const base = buildBookFiles(live());
+  const { b } = mk();
+  const r = buildBookFiles(b);
+  assert.deepEqual(r.files, base.files, "輸出和沒有補題時一字不差");
+  const lv = (x) => x.index.books[0].structure.islands[0].levels.map((l) => l.code);
+  assert.deepEqual(lv(r), [L1, L2]);
+  const c = mk(); c.kid.status = "待審"; // 該格可用只剩母題
+  assert.deepEqual(lv(buildBookFiles(c.b)), [L2]);
+  const d = mk(); d.b.questions.find((q) => q.id === d.kid.mother).status = "待審";
+  assert.deepEqual(lv(buildBookFiles(d.b)), [L2]);
+  const e = mk(); e.extra.status = "可用";
+  assert.ok(buildBookFiles(e.b).files[BOOK].questions.some((q) => q.id === "MA4-9001"), "改可用就輸出");
+});
