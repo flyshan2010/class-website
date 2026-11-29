@@ -24,15 +24,15 @@ export const PROMOTE_STEPS = [
   { table: "q", gen: ["qroot", "qchild"], key: "題目ID", label: "題目", from: "待審", to: "可用" },
 ];
 const LEVEL_PROP = "關卡代碼";
-const STATUS = "狀態";
+export const STATUS = "狀態";
 
-async function call(api, method, path, body) {
+export async function call(api, method, path, body) {
   const r = await api(method, path, body);
   if (!r.ok) throw new Error(`Notion API ${method} ${path} → ${r.status} ${r.json?.code ?? ""} ${r.json?.message ?? ""}`);
   return r.json;
 }
 
-async function queryPages(api, table, schema, levels) {
+export async function queryPages(api, table, schema, levels) {
   let filter;
   if (table !== "card") {
     const type = schema[LEVEL_PROP]?.type;
