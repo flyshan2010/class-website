@@ -1,6 +1,12 @@
 {
-  "fetchedAt": "2026-11-29T19:42:27.756Z",
+  "fetchedAt": "2026-11-30T04:03:01.211Z",
   "items": [
+    {
+      "date": "2026-11-30",
+      "title": "115學年度校內語文競賽臺灣台語朗讀組序號抽籤結果",
+      "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=13&content_id=1283&type=news&from_op=school_department_show",
+      "dept": "教務處"
+    },
     {
       "date": "2026-11-27",
       "title": "公告本市116學年度各類資優學生鑑定安置計畫(共8份)",
@@ -54,12 +60,6 @@
       "title": "本市116學年度各類資優學生鑑定安置計畫共8份。",
       "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=5&zone_id=0&page_id=43&content_id=1269&type=news&from_op=school_department_show",
       "dept": "輔導室"
-    },
-    {
-      "date": "2026-11-25",
-      "title": "衛生福利部辦理「115年性創傷復原中心研討暨成果發表會」簡章1份",
-      "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=3&zone_id=0&page_id=23&content_id=1266&type=news&from_op=school_department_show",
-      "dept": "學務處"
     }
   ]
 }
