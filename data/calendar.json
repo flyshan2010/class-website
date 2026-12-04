@@ -675,6 +675,15 @@
     "notes": ""
   },
   {
+    "title": "發平考數（6-7）、社（三）",
+    "date": "2026-12-31",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "type": "考試",
+    "notes": ""
+  },
+  {
     "title": "元旦連假",
     "date": "2027-01-01",
     "endDate": "2027-01-03",
@@ -684,12 +693,57 @@
     "notes": ""
   },
   {
+    "title": "發平考國（7-8）",
+    "date": "2027-01-04",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "type": "考試",
+    "notes": ""
+  },
+  {
+    "title": "發平考發數（8-9）、社（四）",
+    "date": "2027-01-05",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "type": "考試",
+    "notes": ""
+  },
+  {
     "title": "線上升旗",
     "date": "2027-01-05",
     "endDate": "",
     "startTime": "08:00",
     "endTime": "08:30",
     "type": "活動",
+    "notes": ""
+  },
+  {
+    "title": "發平考發國（9-10)",
+    "date": "2027-01-06",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "type": "考試",
+    "notes": ""
+  },
+  {
+    "title": "發平考發數（6-10）、社（三四）",
+    "date": "2027-01-07",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "type": "考試",
+    "notes": ""
+  },
+  {
+    "title": "發平考發國（11-12）",
+    "date": "2027-01-08",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "type": "考試",
     "notes": ""
   },
   {
