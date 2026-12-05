@@ -13,7 +13,7 @@ import { webcrypto as crypto } from "node:crypto";
 import { uniqueMaskNames } from "./lib/mask-name.mjs";
 import { analyzeEssays } from "./lib/essay-analysis.mjs";
 import { buildDutyData } from "./lib/build-duties.mjs";
-import { GOAL_TIER, backersNeededOf, inWindow, goalPrefix, tallyGoal } from "./lib/class-goal.mjs";
+import { GOAL_TIER, backersNeededOf, goalBackersNeeded, inWindow, goalPrefix, tallyGoal } from "./lib/class-goal.mjs";
 import { quizRange, toQuiz, toTermExam, inRange, summarize, reviewTip } from "./classos/lib/term-quiz.mjs";
 import { termExamData } from "./classos/lib/midterm-report.mjs";
 import { trailOf, termSummary } from "./classos/lib/term-trail.mjs";
@@ -1519,16 +1519,18 @@ async function syncClassGoal() {
       .filter(t => String(t["事由"] || "").trim().startsWith(prefix))
       .sort((a, b) => String(a["日期"]?.start || "").localeCompare(String(b["日期"]?.start || "")));
 
+    // 商店「集資門檻人數」有填就用它（不超過在學人數），空白＝3/4（2026-12-05）
+    const need = goalBackersNeeded(it["集資門檻人數"], enrolled, backersNeeded);
     const t = tallyGoal(
       mine.map(x => ({ amount: x["金額"], student: x["學生"][0], date: x["日期"]?.start || "" })),
-      { target, limit, backersNeeded });
+      { target, limit, backersNeeded: need });
     return {
       name, target,
       note: it["說明"] || "",
       icon: it["圖示"] || "🎯",
       raised: t.raised,
       backers: t.backers,
-      backersNeeded,
+      backersNeeded: need,
       roundsDone: t.roundsDone,
       roundsLimit: limit,
       closed: t.closed,

@@ -10,7 +10,7 @@
  */
 import { weekLabel } from "./cm-events.mjs";
 import { academicYearValue } from "./academic-year.mjs";
-import { goalPrefix, tallyGoal } from "../../lib/class-goal.mjs";
+import { goalPrefix, tallyGoal, goalBackersNeeded } from "../../lib/class-goal.mjs";
 
 const norm = (s) => String(s ?? "").normalize("NFKC").trim();
 const KEY = /(?:捐款?|集資)\s*\d/;
@@ -44,7 +44,8 @@ export function parseDonation(text) {
  * 整件規劃（不寫任何東西）。
  * task＝{ text, date:"YYYY-MM-DD" }
  * ctx＝{ roster:Map<seat,pageId>, weeks, backersNeeded,
- *        goals:[{ name, target, limit, open }]（商店 ⑥ 層且上架的列；open＝在開放期間內）,
+ *        goals:[{ name, target, limit, open, minBackers? }]（商店 ⑥ 層且上架的列；open＝在開放期間內；
+ *               minBackers＝商店「集資門檻人數」，空白用 ctx.backersNeeded）,
  *        ledger:[{ student, amount, type, reason, date }]（帳本全部帳列） }
  * 回傳 { status:"write"|"review"|"fail", code?, why?, seat?, amount?, goal?, balance?, after?, props? }
  */
@@ -71,7 +72,8 @@ export function planTask(task, ctx) {
   const mine = (rows) => rows
     .filter((r) => r.type === "消費" && String(r.reason ?? "").trim().startsWith(prefix))
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  const tallyOf = (rows) => tallyGoal(mine(rows), { target: goal.target, limit: goal.limit, backersNeeded: ctx.backersNeeded });
+  const need = goalBackersNeeded(goal.minBackers, ctx.roster.size, ctx.backersNeeded);
+  const tallyOf = (rows) => tallyGoal(mine(rows), { target: goal.target, limit: goal.limit, backersNeeded: need });
   if (tallyOf(ctx.ledger).closed) return { status: "fail", code: "E73", why: `「${goal.name}」本學期可達成的次數已滿，不再收捐款` };
 
   const week = weekLabel(task.date, ctx.weeks);
@@ -86,7 +88,7 @@ export function planTask(task, ctx) {
 
   const row = { student, amount: -amount, type: "消費", reason: prefix, date: task.date };
   return {
-    status: "write", seat, amount, goal, week, year: academicYearValue(task.date), row, backersNeeded: ctx.backersNeeded,
+    status: "write", seat, amount, goal, week, year: academicYearValue(task.date), row, backersNeeded: need,
     balance: balance - amount, after: tallyOf([...ctx.ledger, row]),
     props: {
       事由: { title: [{ text: { content: prefix } }] },

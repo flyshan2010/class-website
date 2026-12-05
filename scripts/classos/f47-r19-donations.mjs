@@ -81,6 +81,7 @@ async function loadGoals(ds, today) {
         name: plain(p.properties?.品項?.title).trim(),
         target: Math.round(Number(p.properties?.價格?.number) || 0),
         limit: Math.max(1, Math.round(Number(p.properties?.庫存?.number) || 1)),
+        minBackers: p.properties?.集資門檻人數?.number ?? null, // 空白＝預設 3/4（2026-12-05）
         open: inWindow((w?.start || "").slice(0, 10), (w?.end || "").slice(0, 10), today),
       };
     })
