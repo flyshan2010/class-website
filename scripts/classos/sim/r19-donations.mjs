@@ -5,7 +5,7 @@
  * 執行：node scripts/classos/sim/r19-donations.mjs
  */
 import { isDonation, parseDonation, planTask, execLog } from "../lib/r19-donations.mjs";
-import { tallyGoal, backersNeededOf, inWindow } from "../../lib/class-goal.mjs";
+import { tallyGoal, backersNeededOf, goalBackersNeeded, inWindow } from "../../lib/class-goal.mjs";
 
 let n = 0, fail = 0;
 const eq = (name, got, want) => {
@@ -86,6 +86,10 @@ eq("累計：同一人三次只算一人", [T([{ amount: -10, student: "a", date
 eq("累計：達成後歸零進下一輪", T([{ amount: -60, student: "a", date: "1" }, { amount: -40, student: "b", date: "2" }, { amount: -5, student: "a", date: "3" }]),
   { raised: 5, backers: 1, roundsDone: 1, closed: false, lastDate: "3" });
 eq("門檻：27 人 → 20 人", backersNeededOf(27), 20);
+eq("逐目標門檻：填 27＝27、空白／0＝20、超過在學以在學計", [goalBackersNeeded(27, 27), goalBackersNeeded(null, 27), goalBackersNeeded(0, 27), goalBackersNeeded(30, 26)], [27, 20, 20, 26]);
+{ const g3 = [{ name: "目標甲", target: 100, limit: 1, open: true, minBackers: 3 }];
+  const p3 = plan("19捐50幣", [pay("p19", 100), gift("p23", 50, "目標甲", "2026-10-09")], g3);
+  eq("逐目標門檻：金額到、人數 2／3 未達成", [p3.backersNeeded, p3.after.roundsDone, p3.after.backers], [3, 0, 2]); }
 eq("開放期間：迄日當天仍開放", [inWindow("", "", D), inWindow("2026-11-09", "", D), inWindow("", D, D), inWindow("", "2026-10-11", D)], [true, false, true, false]);
 
 console.log(`R19 規則測試 ${n} 題／失敗 ${fail} 題`);

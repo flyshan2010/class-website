@@ -12,6 +12,12 @@ export const GOAL_TIER = "⑥ 全班集資・共同達成";
 // 門檻是「讓人人進得來」的設計，取捨有疑義時往寬的那邊走。
 export const GOAL_THRESHOLD_RATIO = 3 / 4;
 export const backersNeededOf = (enrolled) => Math.max(1, Math.floor(enrolled * GOAL_THRESHOLD_RATIO));
+// 逐目標門檻（2026-12-05 老師裁定：期末夢幻餐點要 27／27 全班）：商店「集資門檻人數」欄有填正整數就用它，
+// 但不超過在學人數（有人轉出時仍達得到）；空白／0＝預設 3/4。fallback 給已算好預設值的呼叫端（r19 演練）。
+export const goalBackersNeeded = (custom, enrolled, fallback = backersNeededOf(enrolled)) => {
+  const c = Math.round(Number(custom) || 0);
+  return c > 0 ? Math.max(1, Math.min(c, enrolled)) : fallback;
+};
 
 /** 開放期間判定（起／迄皆可空；空白＝常態開放；迄日當天仍算開放）。 */
 export const inWindow = (from, to, today) => (!from || from <= today) && (!to || today <= to);

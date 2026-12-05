@@ -80,7 +80,8 @@ check("③11/20 達標第 1 週不調", /第 1 週/.test(out) && onlyInbox(f), o
 out = run("f33-price-draft.mjs", "2026-11-27", f);
 check("③11/27 連續 2 週 R＝1.33 → 12/07 生效", /R＝1\.33 連續 2 週達標（漲）→ 2026-12-07 生效/.test(out), out.split("\n")[0]);
 check("③R＝1.33 夾到 1.3：②層 100→130、價格本身不動", N(f, "s-a") === 130 && P(f, "s-a") === 100);
-check("③③層 150→195、⑥層 540→700（702 到 5）、⑤層 60→80（78 到 5）", N(f, "s-b") === 195 && N(f, "s-e") === 700 && N(f, "s-f") === 80);
+check("③③層 150→195、⑤層 60→80（78 到 5）", N(f, "s-b") === 195 && N(f, "s-f") === 80);
+check("③⑥集資目標不調（2026-12-05 裁定）", N(f, "s-e") === null && P(f, "s-e") === 540);
 check("③對照組 ①④未上架 都沒寫", [N(f, "s-c"), N(f, "s-d"), N(f, "s-g")].every(v => v === null));
 const ann = st(f).db[DS.announcements];
 check("③公告一則，11/30 上架、12/06 下架", ann.length === 1 && ann[0].properties["日期"].date.start === "2026-11-30"
@@ -99,7 +100,7 @@ const w4 = st(f).writes.length;
 run("f34-price-apply.mjs", "2026-12-06", f);
 check("④12/06 未到生效日零寫入", st(f).writes.length === w4 && P(f, "s-a") === 100);
 run("f34-price-apply.mjs", "2026-12-07", f);
-check("④12/07 套用 100→130、540→700，兩欄清空", P(f, "s-a") === 130 && P(f, "s-e") === 700 && N(f, "s-a") === null);
+check("④12/07 套用 100→130、⑥ 540 不動，兩欄清空", P(f, "s-a") === 130 && P(f, "s-e") === 540 && N(f, "s-a") === null);
 check("④對照組 ④ 仍 200、未上架仍 90", P(f, "s-d") === 200 && P(f, "s-g") === 90);
 const w4b = st(f).writes.length;
 run("f34-price-apply.mjs", "2026-12-07", f);

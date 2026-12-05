@@ -19,8 +19,9 @@ export const MIN_BASE_WEEKS = 3;                     // 基準 W₀ 至少要幾
 export const MAX_STEP = 0.3;                         // 單次最多 ±30%
 export const SHADOW_END = "10-31";                   // 每學年這天（含）以前＝監測期，只記錄
 export const NO_EFFECT_MONTHS = [6, 7, 8];           // 生效日落在這幾個月不調
-// 只調 ②③⑤⑥ 層；①（社會性・免費）④（創造沙盒）不調。沒填層級＝第二層（同 sync-notion STORE_DEFAULT_TIER）
-export const ADJUST_TIERS = ["②", "③", "⑤", "⑥"];
+// 只調 ②③⑤ 層；①（社會性・免費）④（創造沙盒）不調。沒填層級＝第二層（同 sync-notion STORE_DEFAULT_TIER）
+// ⑥ 全班集資不調（2026-12-05 老師裁定「目標不變」：已捐的人不該看到終點被往後推）
+export const ADJUST_TIERS = ["②", "③", "⑤"];
 export const tierAdjustable = tier => ADJUST_TIERS.includes(String(tier || "②").trim().slice(0, 1));
 
 const half = x => Math.floor(x + 0.5);
