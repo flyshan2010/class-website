@@ -765,6 +765,15 @@
     "notes": ""
   },
   {
+    "title": "期末IEP",
+    "date": "2027-01-15",
+    "endDate": "",
+    "startTime": "13:30",
+    "endTime": "14:00",
+    "type": "活動",
+    "notes": ""
+  },
+  {
     "title": "課照班最後一天",
     "date": "2027-01-19",
     "endDate": "",
@@ -1017,18 +1026,18 @@
     "notes": ""
   },
   {
-    "title": "母親節活動",
+    "title": "語文競賽-國語演說",
     "date": "2027-05-03",
-    "endDate": "2027-05-07",
+    "endDate": "",
     "startTime": "",
     "endTime": "",
     "type": "活動",
     "notes": ""
   },
   {
-    "title": "語文競賽-國語演說",
+    "title": "母親節活動",
     "date": "2027-05-03",
-    "endDate": "",
+    "endDate": "2027-05-07",
     "startTime": "",
     "endTime": "",
     "type": "活動",
