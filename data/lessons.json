@@ -1,5 +1,37 @@
 [
   {
+    "title": "數R2-4 期末總複習第4輪｜第六～十單元 考前模擬",
+    "subject": "數學",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "除法最常錯：商中間的 0、估商要乘回去；餘數還比除數大就要再寫下去",
+      "三角形最常錯：照角看最大的角、照邊數一樣長的邊；畫三角形四步驟",
+      "併式最常錯：乘除同級由左往右；要先算就加括號",
+      "小數最常錯：整數減小數要補位；空位補 0、從左邊比",
+      "統計圖最常錯：先看一小格代表多少；折線圖看線往哪裡走、有多陡"
+    ],
+    "date": "2027-01-08",
+    "dateEnd": "2027-01-11",
+    "dateAuto": true,
+    "note": "期末複習 W19（1/04–1/08）＋W20 的 1/11，共 5 節；第 4 輪（重點衝刺，模擬卷比照定期評量配分）。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；quiz 正解逐題檢查 0 異常；五頁線上 HTTP 200。撞題：依 U35 數學判準逐題比數值，同資料夾與前三輪均 0 處（改掉 2 題）。紙本：六合一×3（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答／4b.錯題回鍋卷 20 分鐘（1/11））＋差異化三份，存 Drive 正本，未進公開 repo。",
+    "links": {
+      "material": "",
+      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/3.review.html"
+    }
+  },
+  {
     "title": "社R2-4 期末總複習第4輪｜單元三、四 考前模擬",
     "subject": "社會",
     "grade": "四上",
@@ -32,7 +64,7 @@
     }
   },
   {
-    "title": "數R2-4 期末總複習第4輪｜第六～十單元 考前模擬",
+    "title": "數R2-3 期末總複習第3輪｜第六～十單元 綜合複習",
     "subject": "數學",
     "grade": "四上",
     "version": "翰林",
@@ -44,23 +76,23 @@
       "學習評量"
     ],
     "points": [
-      "除法最常錯：商中間的 0、估商要乘回去；餘數還比除數大就要再寫下去",
-      "三角形最常錯：照角看最大的角、照邊數一樣長的邊；畫三角形四步驟",
-      "併式最常錯：乘除同級由左往右；要先算就加括號",
-      "小數最常錯：整數減小數要補位；空位補 0、從左邊比",
-      "統計圖最常錯：先看一小格代表多少；折線圖看線往哪裡走、有多陡"
+      "第六單元 除法：估完乘回去，估商太大就往下調；末尾 0 成對去、餘數補 0",
+      "第七單元 三角形：照角分看最大的角；翻過來能疊合也是全等",
+      "第八單元 併式：先乘除後加減，先算的加括號；順序別做反",
+      "第九單元 小數：小數點對齊、空位補 0；比大小看位數",
+      "第十單元 統計圖：長條圖先看一小格代表多少；折線圖看線往哪裡走、有多陡"
     ],
     "date": "2027-01-04",
-    "dateEnd": "2027-01-11",
-    "dateAuto": false,
-    "note": "期末複習 W19（1/04–1/08）＋W20 的 1/11，共 5 節；第 4 輪（重點衝刺，模擬卷比照定期評量配分）。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；quiz 正解逐題檢查 0 異常；五頁線上 HTTP 200。撞題：依 U35 數學判準逐題比數值，同資料夾與前三輪均 0 處（改掉 2 題）。紙本：六合一×3（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答／4b.錯題回鍋卷 20 分鐘（1/11））＋差異化三份，存 Drive 正本，未進公開 repo。",
+    "dateEnd": "2027-01-07",
+    "dateAuto": true,
+    "note": "期末複習 W18（12/28、12/30–12/31）3 節，第 3 輪（綜合模擬與訂正）。本輪不重講觀念，只處理「最常錯的那一步」，並加入跨單元多步驟題。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；65 題 quiz 正解逐題檢查一致；五頁線上 HTTP 200。撞題：依 U35 數學判準（同題型不同數字不算撞）逐題比數值與答案，真撞題 6 處已改掉 4 題，餘 2 處為無數字題幹的假陽性（選項與答案均不同）。紙本：六合一×2（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答）＋差異化三份（基礎 6／進階 6／挑戰 5），存 Drive 正本，未進公開 repo。",
     "links": {
       "material": "",
-      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/3.review.html"
+      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/3.review.html"
     }
   },
   {
@@ -93,38 +125,6 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-國語-國R2-3-期末總複習第3輪/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-國語-國R2-3-期末總複習第3輪/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-國語-國R2-3-期末總複習第3輪/3.review.html"
-    }
-  },
-  {
-    "title": "數R2-3 期末總複習第3輪｜第六～十單元 綜合複習",
-    "subject": "數學",
-    "grade": "四上",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "第六單元 除法：估完乘回去，估商太大就往下調；末尾 0 成對去、餘數補 0",
-      "第七單元 三角形：照角分看最大的角；翻過來能疊合也是全等",
-      "第八單元 併式：先乘除後加減，先算的加括號；順序別做反",
-      "第九單元 小數：小數點對齊、空位補 0；比大小看位數",
-      "第十單元 統計圖：長條圖先看一小格代表多少；折線圖看線往哪裡走、有多陡"
-    ],
-    "date": "2026-12-28",
-    "dateEnd": "2027-01-07",
-    "dateAuto": false,
-    "note": "期末複習 W18（12/28、12/30–12/31）3 節，第 3 輪（綜合模擬與訂正）。本輪不重講觀念，只處理「最常錯的那一步」，並加入跨單元多步驟題。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；65 題 quiz 正解逐題檢查一致；五頁線上 HTTP 200。撞題：依 U35 數學判準（同題型不同數字不算撞）逐題比數值與答案，真撞題 6 處已改掉 4 題，餘 2 處為無數字題幹的假陽性（選項與答案均不同）。紙本：六合一×2（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答）＋差異化三份（基礎 6／進階 6／挑戰 5），存 Drive 正本，未進公開 repo。",
-    "links": {
-      "material": "",
-      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/3.review.html"
     }
   },
   {
@@ -212,9 +212,9 @@
       "9-3 比較：從最左邊比起，位數多不一定比較大",
       "9-4 小數加減：小數點對齊，整數補 .00"
     ],
-    "date": "2026-12-21",
+    "date": "2026-12-28",
     "dateEnd": "2026-12-31",
-    "dateAuto": false,
+    "dateAuto": true,
     "note": "期末複習 W17（12/21、12/23–12/24）3 節，第 2 輪（觀念統整與迷思澄清）。切法與第 1 輪區隔：第 1 輪練「算得出來」，本輪練「說得出為什麼」，每站都是觀念卡→錯誤示範（misconception）→馬上試試。數學計算與列式題保留（非申論題，屬定期評量必備題型）。實測：1600×900 投影三份最高 886px（teach 886／practice 775／review 702）無溢出；480 RWD 無橫向捲動；逐步揭露三項通過；54 題 quiz 正解判定逐題實測通過。撞題：依 U35 數學判準（同題型不同數字＝合法平行題本）比對數值，真撞 5 處已改紙本（頂角 40→50、餅乾 45 元→巧克力 38 元、8−3.45→9−4.28、一格 20 本→一格 30 本、全等題改情境敘述），現為 0 處。紙本：六合一×2（0.前測 20 分鐘 10 選 5 填 2 計算／4.評量 40 分鐘 15 選 5 填 2 計算）＋差異化三份（基礎 6／進階 6／挑戰 4），存 Drive 正本，未進公開 repo。",
     "links": {
       "material": "",
@@ -319,6 +319,40 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-國語-國L12-4-綜合整理/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-國語-國L12-4-綜合整理/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-國語-國L12-4-綜合整理/3.review.html"
+    }
+  },
+  {
+    "title": "數R2-1 期末總複習第1輪｜第六、七單元",
+    "subject": "數學",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "6-1 直式除法：由大到小分，不夠除商寫 0",
+      "6-2 估商：估完一定乘回去檢查",
+      "6-3 三位數除數：從左邊取到夠除為止",
+      "6-4 去 0：0 要成對去，餘數要補 0",
+      "7-1 三角形分類：照角分看最大的角、照邊分數一樣長的邊",
+      "7-2 畫三角形：先固定角、再固定邊",
+      "7-3 全等：翻過來能疊合也是全等"
+    ],
+    "date": "2026-12-16",
+    "dateEnd": "2026-12-24",
+    "dateAuto": true,
+    "note": "期末複習 W15 緩衝日＋W16（12/10–12/11、12/14–12/18）共 6 節，第 1 輪（習作範圍總驗收與訂正）。老師 2026-08-30 裁示：W15 原排習作檢討，併入第一輪；同日定 R2-2＝W17、R2-3＝W18、R2-4＝W19＋W20。（同日稍晚因 8-3 拆兩節而將正課往後推一個上課日，12/09 改上 10-3 正課，本輪由 7 節變 6 節；依「餘日併入下一輪」規則，複習週起始日不變）。切法為【五單元各三個關鍵＋試試看＋習作訂正診斷】；網頁與紙本為平行題本（數學同題型不同數字，工具高相似度多為句型重複，逐條人工判讀後無同題）。實測：1600×900 全頁最高 850；四寬度 RWD 無橫向捲動；逐步揭露三項通過（一次一件／整頁攤開不洩答案／作答後才出現）；字級全頁 ≥24px（評量頁補上 .q-block > .q-stem 規則，修掉 16px 漏接）。教學頁含三張自製 SVG 步驟圖（估商三步驟直式、去 0 對錯對照、小數點對齊直式）。紙本：六合一×2（0.前測 20 分鐘／4.評量 40 分鐘）＋差異化三份（基礎 10／進階 8／挑戰 5）＋3a.習作訂正檢核_逐生（五單元分欄逐生勾記），存 Drive 正本，未進公開 repo。",
+    "links": {
+      "material": "",
+      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/3.review.html"
     }
   },
   {
@@ -512,40 +546,6 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數L10-2-製作長條圖/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-數學-數L10-2-製作長條圖/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-數學-數L10-2-製作長條圖/3.review.html"
-    }
-  },
-  {
-    "title": "數R2-1 期末總複習第1輪｜第六、七單元",
-    "subject": "數學",
-    "grade": "四上",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "6-1 直式除法：由大到小分，不夠除商寫 0",
-      "6-2 估商：估完一定乘回去檢查",
-      "6-3 三位數除數：從左邊取到夠除為止",
-      "6-4 去 0：0 要成對去，餘數要補 0",
-      "7-1 三角形分類：照角分看最大的角、照邊分數一樣長的邊",
-      "7-2 畫三角形：先固定角、再固定邊",
-      "7-3 全等：翻過來能疊合也是全等"
-    ],
-    "date": "2026-12-10",
-    "dateEnd": "2026-12-24",
-    "dateAuto": false,
-    "note": "期末複習 W15 緩衝日＋W16（12/10–12/11、12/14–12/18）共 6 節，第 1 輪（習作範圍總驗收與訂正）。老師 2026-08-30 裁示：W15 原排習作檢討，併入第一輪；同日定 R2-2＝W17、R2-3＝W18、R2-4＝W19＋W20。（同日稍晚因 8-3 拆兩節而將正課往後推一個上課日，12/09 改上 10-3 正課，本輪由 7 節變 6 節；依「餘日併入下一輪」規則，複習週起始日不變）。切法為【五單元各三個關鍵＋試試看＋習作訂正診斷】；網頁與紙本為平行題本（數學同題型不同數字，工具高相似度多為句型重複，逐條人工判讀後無同題）。實測：1600×900 全頁最高 850；四寬度 RWD 無橫向捲動；逐步揭露三項通過（一次一件／整頁攤開不洩答案／作答後才出現）；字級全頁 ≥24px（評量頁補上 .q-block > .q-stem 規則，修掉 16px 漏接）。教學頁含三張自製 SVG 步驟圖（估商三步驟直式、去 0 對錯對照、小數點對齊直式）。紙本：六合一×2（0.前測 20 分鐘／4.評量 40 分鐘）＋差異化三份（基礎 10／進階 8／挑戰 5）＋3a.習作訂正檢核_逐生（五單元分欄逐生勾記），存 Drive 正本，未進公開 repo。",
-    "links": {
-      "material": "",
-      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R2-1-期末總複習第1輪/3.review.html"
     }
   },
   {
@@ -1903,6 +1903,38 @@
     }
   },
   {
+    "title": "數R1-4 期中總複習第4輪｜L1～L5",
+    "subject": "數學",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "五單元各一組「解法步驟 → 錯在哪一步 → 馬上試試」：大數寫法／直式乘法／角度分份／帶分數互換／公里公尺",
+      "三個檢查動作：數位數（四位一組）、看對齊（第二列退一位）、看單位（1 公里＝1000 公尺）",
+      "迷思澄清：幾個萬後面要接四位、平角 180 不是 360、換算時分母不變、借位借 1000",
+      "模擬卷比照定期評量題型與配分；W10 另有 20 分鐘限時錯題回鍋卷",
+      "估算當檢查工具：405×48 ≈ 400×50＝20000，差一個位數馬上看得出來"
+    ],
+    "date": "2026-10-30",
+    "dateEnd": "2026-11-04",
+    "dateAuto": true,
+    "note": "複習週 W9（10/27–10/30）＋W10（11/02–11/04）共 7 節，期中複習第 4 輪（末輪，含原「期中試題疑難解答」）。W9 四節走完一輪並考綜合模擬卷（比照定期評量配分），W10 三節做逐題示範與錯法對照。題目與 數R1-1～數R1-3 不重複，網頁與紙本為平行題本。1600×900 實測最高 807（複習頁翻牌卡原本 993，已以 min-height:168 壓到 777）；四寬度 RWD 無橫向捲動；逐步揭露三項實測通過。紙本：六合一×3（0.前測／4.評量／4b.錯題回鍋卷 20 分鐘限時）＋差異化三份，存 Drive 正本，未進公開 repo。",
+    "links": {
+      "material": "",
+      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/3.review.html"
+    }
+  },
+  {
     "title": "國R1-3 形式深究與語文應用｜L1～L6",
     "subject": "國語",
     "grade": "四上",
@@ -1922,9 +1954,9 @@
       "讀詩與讀報：分行與節奏／標題功能與引號用法，新聞要客觀可查證",
       "寫作三步驟：審題（圈關鍵詞）→立意（定中心想法）→選材（判斷離題）；本輪只練判斷不寫整篇"
     ],
-    "date": "2026-10-27",
+    "date": "2026-10-28",
     "dateEnd": "2026-11-04",
-    "dateAuto": false,
+    "dateAuto": true,
     "note": "複習週 W9（10/27–10/28）＋W10（11/02–11/04）共 7 節，期中複習第 3 輪，切法為【形式深究與語文應用】，與第 1 輪（總覽）、第 2 輪（字詞語詞與內容理解）不重複，題目亦全數不重複；網頁與紙本為平行題本。1600×900 全頁實測 ≤900（teach 句型頁原 907 已縮短卡片文字至 818）；四寬度 RWD 無橫向捲動；逐步揭露三項實測通過（一次一件／攤開不洩答案／作答後才出現）。紙本：六合一×3（0.前測／4.評量／4b.迷你卷 20 分鐘限時錯題回鍋）＋差異化三份，存 Drive 正本，未進公開 repo。本輪依 PLAN 不寫整篇作文，只練審題／立意／選材的判斷。\n\n2026-10-22 改 v4 單節課簡報（CG 線 P3 真課試跑，預定 10/27）：1.teach 開頭加「複習快問」5 題（0.pretest 原題：轉化、映襯、條件句、假設句、書信祝候）→ 原 W9 各頁（q1／q2／q4 改為課中全班作答 C1–C3）→ w9end 後插「重點總結」4 條 → W10 各頁不變；共 35 頁，1600×900 作答後全頁未超過判準 836（新增頁最高 759）。電子白板嵌入可逐生記錄，收班送出後入紀錄庫（每生每節 1 列、金幣 0）。",
     "links": {
       "material": "",
@@ -1936,7 +1968,7 @@
     }
   },
   {
-    "title": "數R1-4 期中總複習第4輪｜L1～L5",
+    "title": "數R1-3 期中總複習第3輪｜L1～L5",
     "subject": "數學",
     "grade": "四上",
     "version": "翰林",
@@ -1948,23 +1980,21 @@
       "學習評量"
     ],
     "points": [
-      "五單元各一組「解法步驟 → 錯在哪一步 → 馬上試試」：大數寫法／直式乘法／角度分份／帶分數互換／公里公尺",
-      "三個檢查動作：數位數（四位一組）、看對齊（第二列退一位）、看單位（1 公里＝1000 公尺）",
-      "迷思澄清：幾個萬後面要接四位、平角 180 不是 360、換算時分母不變、借位借 1000",
-      "模擬卷比照定期評量題型與配分；W10 另有 20 分鐘限時錯題回鍋卷",
-      "估算當檢查工具：405×48 ≈ 400×50＝20000，差一個位數馬上看得出來"
+      "五單元易錯步驟拆解：大數分節（幾個萬後面固定接四位）／乘法中間的 0 要乘也要接住進位／角度先說出整體是 90°、180° 還是 360° 再把已知角加總後相減／假分數換帶分數餘數當分子分母不變／公里公尺滿 1000 進位、公尺佔三位",
+      "每單元三拍：步驟拆解 → 錯在哪一步（給錯誤解法找出第幾步走偏）→ 馬上試試",
+      "五個常錯步驟：補四位、乘中間的 0、加總已知角、餘數當分子、滿 1000 進位"
     ],
-    "date": "2026-10-27",
-    "dateEnd": "2026-11-04",
-    "dateAuto": false,
-    "note": "複習週 W9（10/27–10/30）＋W10（11/02–11/04）共 7 節，期中複習第 4 輪（末輪，含原「期中試題疑難解答」）。W9 四節走完一輪並考綜合模擬卷（比照定期評量配分），W10 三節做逐題示範與錯法對照。題目與 數R1-1～數R1-3 不重複，網頁與紙本為平行題本。1600×900 實測最高 807（複習頁翻牌卡原本 993，已以 min-height:168 壓到 777）；四寬度 RWD 無橫向捲動；逐步揭露三項實測通過。紙本：六合一×3（0.前測／4.評量／4b.錯題回鍋卷 20 分鐘限時）＋差異化三份，存 Drive 正本，未進公開 repo。",
+    "date": "2026-10-28",
+    "dateEnd": "2026-10-29",
+    "dateAuto": true,
+    "note": "複習週 W8（10/19–10/23）5 節，期中複習第 2 輪。依預排表三輪循環取【易錯步驟拆解】切法（第 1 輪為觀念重建）。題目與 數R1-1／數R1-2 皆不重複，網頁與紙本為平行題本（高相似 ≥0.8 者皆同型不同數且答案不同）。1600×900 全頁實測 0 溢出、字級漏接 0。紙本六合一（前測／評量）與差異化三份存於 Drive 正本資料夾，未進公開 repo。順帶修正 DS components.css 漏接 .fillq > .q-stem（填充題幹掉回 16px），數R1-2 評量頁同步修。",
     "links": {
       "material": "",
-      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R1-4-期中總複習第4輪/3.review.html"
+      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/3.review.html"
     }
   },
   {
@@ -2000,6 +2030,38 @@
     }
   },
   {
+    "title": "數R1-2 期中總複習第2輪｜L1～L5",
+    "subject": "數學",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "大數位值合成與連續進位：空位補 0、一排 9 加 1",
+      "乘法先估後算：乘以整十要補 0、乘數有 0 的層不可跳過",
+      "角度先判種類再讀量角器；90/180/360 三基準的分割計算",
+      "分數以 1 為分界：真假分數判別、數線走格、同分母比大小",
+      "公里先換同單位再比較與加減（進位與借位）"
+    ],
+    "date": "2026-10-22",
+    "dateEnd": "2026-10-27",
+    "dateAuto": true,
+    "note": "複習週 W7（10/12–10/16）5 節，期中複習第 1 輪。依 PLAN_複習週預排表.md：觀念複習→強化→模擬→訂正→衝刺。題目全部不與 數R1-1 重複；網頁與紙本為平行題本（同範圍不同題）。紙本六合一（前測／評量）與差異化三份存於 Drive 正本資料夾，未進公開 repo。",
+    "links": {
+      "material": "",
+      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/3.review.html"
+    }
+  },
+  {
     "title": "國R1-2 字詞語詞與內容理解深化｜L1～L6",
     "subject": "國語",
     "grade": "四上",
@@ -2028,36 +2090,6 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-國語-國R1-2-字詞語詞與內容理解深化/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-國語-國R1-2-字詞語詞與內容理解深化/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-國語-國R1-2-字詞語詞與內容理解深化/3.review.html"
-    }
-  },
-  {
-    "title": "數R1-3 期中總複習第3輪｜L1～L5",
-    "subject": "數學",
-    "grade": "四上",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "五單元易錯步驟拆解：大數分節（幾個萬後面固定接四位）／乘法中間的 0 要乘也要接住進位／角度先說出整體是 90°、180° 還是 360° 再把已知角加總後相減／假分數換帶分數餘數當分子分母不變／公里公尺滿 1000 進位、公尺佔三位",
-      "每單元三拍：步驟拆解 → 錯在哪一步（給錯誤解法找出第幾步走偏）→ 馬上試試",
-      "五個常錯步驟：補四位、乘中間的 0、加總已知角、餘數當分子、滿 1000 進位"
-    ],
-    "date": "2026-10-19",
-    "dateEnd": "2026-10-29",
-    "dateAuto": false,
-    "note": "複習週 W8（10/19–10/23）5 節，期中複習第 2 輪。依預排表三輪循環取【易錯步驟拆解】切法（第 1 輪為觀念重建）。題目與 數R1-1／數R1-2 皆不重複，網頁與紙本為平行題本（高相似 ≥0.8 者皆同型不同數且答案不同）。1600×900 全頁實測 0 溢出、字級漏接 0。紙本六合一（前測／評量）與差異化三份存於 Drive 正本資料夾，未進公開 repo。順帶修正 DS components.css 漏接 .fillq > .q-stem（填充題幹掉回 16px），數R1-2 評量頁同步修。",
-    "links": {
-      "material": "",
-      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R1-3-期中總複習第3輪/3.review.html"
     }
   },
   {
@@ -2154,38 +2186,6 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-社會-社R1-2-期中總複習第2輪/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-社會-社R1-2-期中總複習第2輪/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-社會-社R1-2-期中總複習第2輪/3.review.html"
-    }
-  },
-  {
-    "title": "數R1-2 期中總複習第2輪｜L1～L5",
-    "subject": "數學",
-    "grade": "四上",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "大數位值合成與連續進位：空位補 0、一排 9 加 1",
-      "乘法先估後算：乘以整十要補 0、乘數有 0 的層不可跳過",
-      "角度先判種類再讀量角器；90/180/360 三基準的分割計算",
-      "分數以 1 為分界：真假分數判別、數線走格、同分母比大小",
-      "公里先換同單位再比較與加減（進位與借位）"
-    ],
-    "date": "2026-10-12",
-    "dateEnd": "2026-10-27",
-    "dateAuto": false,
-    "note": "複習週 W7（10/12–10/16）5 節，期中複習第 1 輪。依 PLAN_複習週預排表.md：觀念複習→強化→模擬→訂正→衝刺。題目全部不與 數R1-1 重複；網頁與紙本為平行題本（同範圍不同題）。紙本六合一（前測／評量）與差異化三份存於 Drive 正本資料夾，未進公開 repo。",
-    "links": {
-      "material": "",
-      "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4上-數學-數R1-2-期中總複習第2輪/3.review.html"
     }
   },
   {
