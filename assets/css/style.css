@@ -2574,6 +2574,10 @@ body.page-teacher main { max-width: 1180px; }
   .tz .who-line .lab { width: 5.5em; }
 }
 @media (max-width: 420px) {
+  /* 頂列一行放得下：標題＋立即更新班網＋登出 */
+  .tz-top { gap: 6px 8px; padding: 8px 10px; }
+  .tz-top h1 { font-size: 1rem; }
+  .tz-top .tz-btn { padding: 5px 10px; font-size: .82rem; min-height: 36px; }
   .tz .o-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .tz .kpi { padding: 10px 12px; } .tz .kpi .v { font-size: 1.6rem; }
   .tz-stat { padding: 10px 12px; gap: 8px; } .tz-stat .n { font-size: 1.4rem; }
