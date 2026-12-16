@@ -58,7 +58,13 @@ test("熱圖：島格五色與每關格（依座號排）", () => {
 });
 
 test("盲點 Top5：本週拿到、還沒克服；上週的不算", () => {
-  assert.deepEqual(V.bsTop, [{ code: "m-x-2-1-B1", n: 2 }, { code: "c-x-1-1-B1", n: 1 }]);
+  assert.deepEqual(V.bsTop, [{ code: "m-x-2-1-B1", n: 2, seats: [1, 3], ok: [] }, { code: "c-x-1-1-B1", n: 1, seats: [3], ok: [] }]);
+});
+
+test("v2.30 盲點座號名單：還沒克服＝本週拿到的座號、已克服＝ok 裡有這張卡的座號", () => {
+  const sv = { "m-x": { 1: v1({}, { "2-1-B1": ["t", "2026-12-01"] }), 2: v1({}, {}, ["2-1-B1"]), 4: v1({}, { "2-1-B1": ["t", "2026-11-20"] }) } };
+  const W = classView({ books: BOOKS, seats: [1, 2, 3, 4], saves: sv, mes: {}, today: TODAY });
+  assert.deepEqual(W.bsTop, [{ code: "m-x-2-1-B1", n: 1, seats: [1], ok: [2] }], "上週拿到的 4 號不算還沒克服");
 });
 
 test("這週需要您看的事：照順序、最多 5 句；練習使用量", () => {
@@ -71,8 +77,8 @@ test("這週需要您看的事：照順序、最多 5 句；練習使用量", ()
   ]);
   assert.deepEqual(V.usage, { after: 6, core: 2, tower: 0 });
   assert.equal(V.tower, null, "沒有人玩過塔＝整塊不顯示");
-  assert.deepEqual(V.week[1], { days: [true, true, true, false, false, false, false], n: 3, streak: 6, due: 0 });
-  assert.deepEqual(V.week[4], { days: [false, false, false, false, false, false, false], n: 0, streak: 0, due: 0 });
+  assert.deepEqual(V.week[1], { days: [true, true, true, false, false, false, false], n: 3, streak: 6, due: 0, u: 7 });
+  assert.deepEqual(V.week[4], { days: [false, false, false, false, false, false, false], n: 0, streak: 0, due: 0, u: 0 });
 });
 
 test("分母為 0：沒有到期卡 pct＝null；沒有學生亮度 0；壞存檔當空檔", () => {
@@ -115,6 +121,10 @@ test("v2.29 百鍊塔三階：各階停住人數、國語層名從題本結構�
   assert.deepEqual(ch.at, [2, 1, 1]);
   assert.equal(ch.played, 2);
   assert.deepEqual(V.tower[1].at.slice(0, 3), [3, 0, 1]);
+  assert.deepEqual(ch.who, [[], [1], [3]], "v2.30：停在各層的座號");
+  assert.deepEqual(ch.none, [2, 4], "v2.30：沒玩過的座號");
+  assert.deepEqual(V.tower[1].who.slice(0, 3), [[], [], [1]]);
+  assert.deepEqual(V.tower[1].none, [2, 3, 4]);
   assert.equal(classView({ books: BOOKS, seats: [1], saves: {}, mes: {}, tws: {}, today: TODAY }).tower, null);
   const S = studentView({ books: BOOKS, seat: 1, saves: {}, me: {}, tw: { ma: [2, 40, 50], ch: [1, 30], xx: [9] }, today: TODAY });
   assert.deepEqual(S.tower, { ma: [2, 40, 50], ch: [1, 30] });

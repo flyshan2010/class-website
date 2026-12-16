@@ -1,6 +1,12 @@
 /**
- * 班網教師專區代理 v2.29（Google Apps Script）── ClassOS v3.5 Phase A＋班級商店兌換＋兌換券執行＋🧪 創造提案＋🔒 兌換條件把關＋🪑 排座＋📰 校刊挑選＋🌌 自學星圖
+ * 班網教師專區代理 v2.30（Google Apps Script）── ClassOS v3.5 Phase A＋班級商店兌換＋兌換券執行＋🧪 創造提案＋🔒 兌換條件把關＋🪑 排座＋📰 校刊挑選＋🌌 自學星圖
  * 取代 apps-script-update-proxy.gs（v1 只有一鍵更新）。
+ *
+ * ── v2.30 升級步驟（2026-12-16，約 1 分鐘）──
+ *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權。
+ *   v2.30 新增（FK 線教師專區改版）：orbit_class 多回座號名單（只有座號）——bsTop[].seats（本週拿到、還沒克服）／bsTop[].ok（已克服）、
+ *   tower[].who（停在各層的座號，who[0]＝玩過但還沒過任何一層）／tower[].none（沒玩過）、week[座號].u（本週三種練習回合數合計）。
+ *   彙整仍由 classview.mjs 自動產生區塊；其他動作不變。
  *
  * ── v2.29 升級步驟（2026-11-28，約 1 分鐘）──
  *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權。
@@ -204,7 +210,7 @@
  */
 
 const REPO = "flyshan2010/class-website";
-const PROXY_VERSION = "2.29"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
+const PROXY_VERSION = "2.30"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
 const NOTION_VERSION = "2022-06-28"; // 收件匣沿用（database_id 端點）
 const NOTION_VERSION_DS = "2025-09-03"; // 兌換流用（data_sources 端點，與 sync-notion.mjs 相同）
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10MB/檔
@@ -3992,21 +3998,23 @@ function cvWk(arr, ws) { // 週計數 [起算日, …]；不是本週＝全 0；
 }
 /**
  * 百鍊之塔（v2.29 三階，P3 §13.4）：tws＝{座號: {ch:[…], ma:[最高過層, 各層最佳秒…], so:[…]}} → 每一階各層停住人數（0＝還沒過任何層）。
- * 回 [{stair, title, names, at, played}]（依 國語、數學、社會；沒有人玩過的階不列）；三階都沒人玩回 null。國社層名從題本結構取。
+ * 回 [{stair, title, names, at, played, who, none}]（依 國語、數學、社會；沒有人玩過的階不列）；三階都沒人玩回 null。國社層名從題本結構取。
+ * v2.30（FK 線）：who[f]＝停在第 f 層的座號（who[0]＝玩過但還沒過任何一層）、none＝沒玩過的座號；at 不變（at[0] 仍含沒玩過）。
  */
 const CV_STAIRS = ["ch", "ma", "so"];
 function cvTower(seats, tws, books) {
   const out = [];
   CV_STAIRS.forEach(function (st) {
     const book = (books || []).find(function (b) { return b.subject === TOWER_STAIR_SUBJ[st]; });
-    const names = towerNames(st, book && book.structure), n = names.length, at = []; let played = 0;
-    for (let i = 0; i <= n; i++) at.push(0);
+    const names = towerNames(st, book && book.structure), n = names.length, at = [], who = [], none = []; let played = 0;
+    for (let i = 0; i <= n; i++) { at.push(0); who.push([]); }
     seats.forEach(function (s) {
       const r = ((tws || {})[s] || {})[st];
-      if (!r) { at[0]++; return; }
-      played++; at[Math.min(n, Math.max(0, r[0] || 0))]++;
+      if (!r) { at[0]++; none.push(s); return; }
+      const f = Math.min(n, Math.max(0, r[0] || 0));
+      played++; at[f]++; who[f].push(s);
     });
-    if (played) out.push({ stair: st, title: TOWER_STAIR_TITLE[st], names: names, at: at, played: played });
+    if (played) out.push({ stair: st, title: TOWER_STAIR_TITLE[st], names: names, at: at, played: played, who: who, none: none });
   });
   return out.length ? out : null;
 }
@@ -4030,7 +4038,7 @@ function classView(a) {
     kpi: {}, todo: [], heat: [], bsTop: [], usage: {}, tower: null, week: {},
   };
   let lit = 0, slots = 0;
-  const stuck = [], bsCount = {}, due = {};
+  const stuck = [], bsCount = {}, bsSeats = {}, bsOk = {}, due = {};
   (a.books || []).forEach(function (book) {
     const isl = cvIslands(book), bySeat = ((a.saves || {})[book.code]) || {};
     const keys = []; isl.forEach(function (x) { x.keys.concat([x.core]).forEach(function (k) { keys.push(k); }); });
@@ -4047,9 +4055,10 @@ function classView(a) {
       });
       Object.keys(m.cd).forEach(function (code) {
         const c = m.cd[code];
-        if (c[0] === "t" && c[1] >= ws) { const full = book.code + "-" + code; bsCount[full] = (bsCount[full] || 0) + 1; }
+        if (c[0] === "t" && c[1] >= ws) { const full = book.code + "-" + code; bsCount[full] = (bsCount[full] || 0) + 1; (bsSeats[full] = bsSeats[full] || []).push(s); }
         if (c[0] === "d" && cvDiff(c[1], today) >= 7) due[s] = (due[s] || 0) + 1;
       });
+      m.ok.forEach(function (code) { const full = book.code + "-" + code; (bsOk[full] = bsOk[full] || []).push(s); }); // v2.30：已克服（不限本週）
     });
     slots += N * keys.length;
     keys.forEach(function (k) { if ((stuckN[k] || 0) >= CV_STUCK_SEATS) stuck.push({ book: book.code, key: k, n: stuckN[k] }); });
@@ -4065,12 +4074,13 @@ function classView(a) {
   let d3 = 0, cwT = 0, cwP = 0, wrA = 0, wrC = 0, wrT = 0;
   const zero = [], good = [];
   seats.forEach(function (s) {
-    const me = mes[s] || {}, wc = cvWeekCount(me.days, today);
-    out.week[s] = { days: weekDays((me.days || []).map(cvDayStr), today), n: wc.cur, streak: me.streak || 0, due: due[s] || 0 };
+    const me = mes[s] || {}, wc = cvWeekCount(me.days, today), wr = cvWk(me.wr, ws);
+    // v2.30（FK 線）：u＝本週三種練習回合數合計（0＝本週三種都沒練）
+    out.week[s] = { days: weekDays((me.days || []).map(cvDayStr), today), n: wc.cur, streak: me.streak || 0, due: due[s] || 0, u: wr[1] + wr[2] + wr[3] };
     if (wc.cur >= 3) d3++;
     if (wc.cur === 0 && wc.prev >= 2) zero.push(s);
     if ((me.streak || 0) >= CV_STREAK_GOOD) good.push(s);
-    const cw = cvWk(me.cw, ws), wr = cvWk(me.wr, ws);
+    const cw = cvWk(me.cw, ws);
     cwT += cw[1]; cwP += cw[2]; wrA += wr[1]; wrC += wr[2]; wrT += wr[3];
   });
 
@@ -4080,7 +4090,8 @@ function classView(a) {
     stuck: { n: stuck.length, levels: stuck },
     due: { pass: cwP, tries: cwT, pct: cwT ? Math.floor(cwP / cwT * 100 + 0.5) : null },
   };
-  out.bsTop = Object.keys(bsCount).map(function (c) { return { code: c, n: bsCount[c] }; })
+  // v2.30（FK 線）：seats＝本週拿到、還沒克服的座號（人數＝n）；ok＝這張卡已克服的座號（克服要等 7 天確認，所以不限本週）
+  out.bsTop = Object.keys(bsCount).map(function (c) { return { code: c, n: bsCount[c], seats: bsSeats[c], ok: bsOk[c] || [] }; })
     .sort(function (x, y) { return y.n - x.n || x.code.localeCompare(y.code, "en", { numeric: true }); }).slice(0, 5);
   out.usage = { after: wrA, core: wrC, tower: wrT };
   out.tower = cvTower(seats, a.tws, a.books);

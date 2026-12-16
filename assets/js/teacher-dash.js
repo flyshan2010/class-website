@@ -1,5 +1,5 @@
 /* 教師專區「📊 全班學習儀表板」（BR 線 P2，老師 2026-10-16 定案；版面照 系統工作流參考資料/學習報告Dashboard_範例/2_…）
- * - 預設收合（避免學生一眼看到），點開才抓 data/teacher-dashboard.json 並解密。
+ * - 預設鎖著（避免學生一眼看到），按「載入本週資料」才抓 data/teacher-dashboard.json 並解密（FK 線 2026-12-16 起改成按鈕，原為 <details> 展開）。
  * - 加密同學生報告（PBKDF2＋AES-GCM），金鑰材料＝「teacher:口令」；口令先用登入教師專區時那一組，
  *   解不開才請老師另輸入（GitHub secret TEACHER_DASH_PW 與代理口令不同時）。
  * - 只顯示座號；「需要關注」一律交給 LearningWatch（assets/js/learning-watch.js，唯一一份規則）。 */
@@ -192,15 +192,19 @@
     return { need: true };
   }
 
-  // 掛到教師專區：<details id="dash-details"> 第一次展開才載入
+  // 掛到教師專區（FK 線 2026-12-16）：學生狀況 → 全班學習儀表板子頁，按「載入本週資料」（#dash-load）才載入；
+  // 舊版外框若仍是 <details id="dash-details">，第一次展開也會載入。open() 給其他程式直接觸發。
   window.TeacherDash = {
     unlock,
     mount() {
       const det = document.getElementById("dash-details"), body = document.getElementById("dash-body");
-      if (!det || !body) return;
+      if (!body) return;
+      const lock = document.getElementById("dash-lock"), btn = document.getElementById("dash-load");
       let loaded = false;
-      det.addEventListener("toggle", () => { if (det.open && !loaded) { loaded = true; load(body); } });
-      document.querySelectorAll('a[href="#sec-dash"]').forEach(a => a.addEventListener("click", () => { det.open = true; }));
+      const open = () => { if (loaded) return; loaded = true; if (lock) lock.hidden = true; load(body); };
+      this.open = open;
+      if (btn) btn.addEventListener("click", open);
+      if (det && det.tagName === "DETAILS") det.addEventListener("toggle", () => { if (det.open) open(); });
     },
   };
 })();
