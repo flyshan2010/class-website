@@ -69,144 +69,268 @@
   };
 
   // ---------- 主面板 ----------
+  // FK 線 2026-12-16 改版（老師定稿範本：系統工作流參考資料/教師專區版面範本_FK線_定稿_2026-12-16.html）：
+  // 頂列（立即更新班網＋上次更新＋登出）→ 4 格待辦摘要 → 4 分頁（待處理／交辦事項／學生狀況／班級事務）。
+  // 只換外框與樣式：元素 id、代理呼叫與業務邏輯照舊；分頁記在 location.hash（#todo／#task／#stu-dash｜orbit｜essay／#tool）。
   let attachments = []; // 已上傳待附掛的檔案連結
+
+  const TABS = [["todo", "🔔 待處理"], ["task", "💬 交辦事項"], ["stu", "📊 學生狀況"], ["tool", "🏫 班級事務"]];
+  const SUBS = [["dash", "📊 全班學習儀表板"], ["orbit", "🌌 自學星圖"], ["essay", "✍️ 作文說明單"]];
+  // 17 個快速鍵分 5 組（依 data/quick-keys.json 的標籤文字；Notion 新增的鍵對不到就放「其他」，不會消失）
+  const QK_GROUPS = [
+    ["紀錄", ["記錄", "上傳作品", "開輔導個案"]],
+    ["經濟", ["買東西", "查餘額", "週結"]],
+    ["成績報告", ["匯入成績", "誰進步最多", "本週學習報告", "週報文案"]],
+    ["班務", ["改聯絡簿", "換座位", "改打掃分配", "改幹部"]],
+    ["教學", ["開新單元", "批改作文", "作文說明單"]],
+  ];
+  const LAUNCH = [
+    ["常用系統", [
+      { icon: "🖥️", label: "班級工作台 ↗", sub: "另開分頁", href: "https://crimson-wind-7a22.changsheng0612.workers.dev/", color: "#5F27CD", ext: true },
+      { icon: "🚀", label: "教學駕駛艙", sub: "上課投影", href: "cockpit.html", color: "#54A0FF" },
+      { icon: "🌅", label: "Morning Launch", sub: "晨間投影", href: "morning-launch.html", color: "#FF9F43" },
+    ]],
+    ["班務頁面", [
+      { icon: "📝", label: "錯題紀錄表", href: "quiz.html", color: "#E17055" }, // 平時卷錯題登記（2026-10-18 從班級管理系統搬來）
+      { icon: "🪑", label: "排座位", href: "seat-plan.html", color: "#2f6f5e" }, // DJ 線 2026-11-07
+      { icon: "📰", label: "校刊挑選", href: "yearbook.html", color: "#a9731a" }, // DL 線 2026-11-08
+    ]],
+  ];
+  const pad2 = n => String(n).padStart(2, "0");
+  const fmtStamp = d => `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  // 卡片標題列統一：標題・數量・ⓘ說明・🔄
+  const cardHead = (title, { badge = "", info = true, refresh = "" } = {}) =>
+    `<div class="tz-head"><h2>${title}</h2>${badge}${info ? `<button type="button" class="tz-info" aria-label="說明">ⓘ</button>` : ""}${
+      refresh ? `<button type="button" class="tz-btn tz-ghost tz-sm" id="${refresh}" aria-label="重新整理" title="重新整理">🔄</button>` : ""}</div>`;
 
   const renderPanel = async () => {
     let quickKeys = [];
     try { quickKeys = (await App.fetchJSON("data/quick-keys.json")).keys || []; } catch {}
-
-    // 左側快速鍵（同首頁 module-card 圖例）：前兩個開外部工具，其餘捲動到本頁區塊
-    const MENU = [
-      { icon: "🖥️", label: "班級工作台", href: "https://crimson-wind-7a22.changsheng0612.workers.dev/", color: "#5F27CD", ext: true },
-      { icon: "🚀", label: "教學駕駛艙", href: "cockpit.html", color: "#54A0FF" },
-      { icon: "🌅", label: "Morning Launch", href: "morning-launch.html", color: "#FF9F43" },
-      { icon: "📊", label: "全班儀表板", href: "#sec-dash", color: "#2a78d6" },
-      { icon: "🌌", label: "自學星圖", href: "#sec-orbit", color: "#4b3fb5" }, // EI 線 P3 第③步 2026-11-28：全班×島、盲點、個人頁（代理 v2.27）
-      { icon: "📝", label: "錯題紀錄表", href: "quiz.html", color: "#E17055" }, // 平時卷錯題登記（2026-10-18 從班級管理系統搬來）
-      { icon: "🪑", label: "排座位", href: "seat-plan.html", color: "#2f6f5e" }, // DJ 線 2026-11-07：建議→微調→確認→更新班網座位表
-      { icon: "📰", label: "校刊挑選", href: "yearbook.html", color: "#a9731a" }, // DL 線 2026-11-08：挑作文→編排→下載 Word→記錄繳交
-      { icon: "✍️", label: "作文說明單", href: "#sec-essay", color: "#c2185b" }, // DM 線 2026-11-09：三版下載＋分層名單（加密）
-      { icon: "💬", label: "一句話交辦", href: "#sec-task", color: "#FF9F43" },
-      { icon: "📋", label: "任務狀態", href: "#sec-status", color: "#48DBFB" },
-      { icon: "🛒", label: "兌換申請", href: "#sec-redeem", color: "#F0932B" },
-      { icon: "🎟️", label: "兌換券執行", href: "#sec-priv", color: "#9B59B6" },
-      { icon: "🧪", label: "提案審核", href: "#sec-proposal", color: "#8E44AD" },
-      { icon: "⚡", label: "班網維護", href: "#sec-site", color: "#10ac84" },
-    ];
+    const keyName = k => String(k.label || "").replace(/^\S+\s+/, "");
+    const qkUsed = new Set();
+    const qkGroups = QK_GROUPS.map(([g, names]) => [g, names.map(n => quickKeys.findIndex(k => keyName(k) === n)).filter(i => i >= 0 && !qkUsed.has(i) && qkUsed.add(i))]);
+    const qkRest = quickKeys.map((_, i) => i).filter(i => !qkUsed.has(i));
+    if (qkRest.length) qkGroups.push(["其他", qkRest]);
 
     main.innerHTML = `
-      <div class="teacher-layout">
-      <aside class="side-menu" aria-label="教師功能選單">
-        ${MENU.map(m => `
-          <a class="module-card" href="${m.href}" style="--mc:${m.color}"${m.ext ? ' target="_blank" rel="noopener"' : ""}>
-            <span class="icon">${m.icon}</span>
-            <span class="label">${m.label}</span>
-          </a>`).join("")}
-      </aside>
-      <div class="teacher-main">
+      <div class="tz" id="tz">
+      <header class="tz-top" id="tz-top">
+        <h1>🧑‍🏫 教師專區</h1>
+        <span class="tz-sync" id="site-synced"></span>
+        <button type="button" id="site-update" class="tz-btn tz-primary">🔄 立即更新班網</button>
+        <a href="#" id="logout" class="tz-btn tz-ghost tz-sm">登出</a>
+        <p class="tz-sync-msg" id="site-update-msg" role="status"></p>
+      </header>
 
-      <section class="card" id="sec-dash" style="--accent:#2a78d6">
-        <details id="dash-details">
-          <summary class="dash-summary"><h2>📊 全班學習儀表板</h2><span class="meta">（預設收合，點開才顯示；只顯示座號）</span></summary>
-          <div class="dash-head"><span class="meta">本週報告、需要關注、紀錄與作文進度</span>
-            <label class="meta">週次 <select id="dash-week" hidden></select></label></div>
-          <div id="dash-body"></div>
-        </details>
-      </section>
-
-      <section class="card" id="sec-orbit" style="--accent:#4b3fb5">
-        <details id="orbit-details">
-          <summary class="dash-summary"><h2>🌌 自學星圖</h2><span class="meta">（預設收合，點開才讀；只顯示座號、不排名）</span></summary>
-          <div id="orbit-body"></div>
-        </details>
-      </section>
-
-      <section class="card" id="sec-essay" style="--accent:#c2185b">
-        <h2>📝 作文說明單</h2>
-        <p class="meta">三版 A3 直書說明單：⬇️ PDF 列印、🌐 網頁版給學生看。做新的一課：在下方「一句話交辦」輸入「作文說明單：第○課〈題目〉」（沒寫文體就照課文文體；附範本就照範本文體）。</p>
-        <div id="essay-body"><p class="empty-hint">載入中…</p></div>
-      </section>
-
-      <section class="card" id="sec-task" style="--accent:#FF9F43">
-        <h2>💬 一句話交辦</h2>
-        <p class="meta">寫一句話（例：「座號12 數學小考粗心 -1」），系統約 1 小時內處理；也可先按快速鍵帶入範本。</p>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
-          ${quickKeys.map((k, i) => `<button class="badge qk-btn" data-i="${i}" style="cursor:pointer;border:none;font-size:.95em;padding:6px 10px">${App.esc(k.label)}</button>`).join("")}
-        </div>
-        <textarea id="task-text" rows="3" placeholder="請輸入要交辦的一句話…"
-          style="width:100%;padding:10px;font-size:1.1em;border:1px solid #ccc;border-radius:8px"></textarea>
-        <div id="attach-list" class="meta"></div>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-          <label class="emotion-draw" style="margin:0;cursor:pointer">📷 附加照片／檔案
-            <input id="file-input" type="file" accept="image/*,.pdf" multiple style="display:none" />
-          </label>
-          <button id="task-send" class="emotion-draw" style="margin:0">🚀 送出任務</button>
-        </div>
-        <p class="meta" id="task-msg"></p>
-      </section>
-
-      <section class="card" id="sec-status" style="--accent:#48DBFB">
-        <h2>📋 任務狀態（最近 20 筆）</h2>
-        <p class="meta">「待審」項目請點進 Notion 檢查後勾發布。</p>
-        <div id="task-list"><p class="empty-hint">載入中…</p></div>
-        <button id="task-refresh" class="emotion-draw" style="margin-top:8px">🔄 重新整理</button>
-      </section>
-
-      <section class="card" id="sec-redeem" style="--accent:#F0932B">
-        <h2>🛒 兌換申請</h2>
-        <p class="meta">學生在小小銀行送出的商店兌換申請。核可＝自動扣崑山幣＋商店庫存−1；處理完按「立即更新班網」，存摺與庫存才會更新到站上。</p>
-        <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-          <button id="rd-tab-pending" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px">🕐 待處理</button>
-          <button id="rd-tab-all" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px;opacity:.75">📜 購買明細（最近 50 筆）</button>
-        </div>
-        <div id="redeem-list"><p class="empty-hint">載入中…</p></div>
-        <p class="meta">完整明細與搜尋請開 <a href="https://app.notion.com/p/c482ee9f57e549d09993a0c173fe9fb0" target="_blank" rel="noopener">Notion「🛒 兌換申請」</a>。</p>
-      </section>
-
-      <section class="card" id="sec-priv" style="--accent:#9B59B6">
-        <h2>🎟️ 兌換券執行</h2>
-        <p class="meta">學生換到的券全在這裡——特權券與文具／食物兌換券都算。學生要用時按「✅ 使用一次」扣掉次數；
-          扣完自動移出清單。按錯了按「↩️ 撤銷」還原；不執行也不退幣按「🚫 作廢」；<strong>要把幣還給學生按「💰 退費」</strong>
-          （幣立刻回到帳本、庫存加回、券收回）。<strong>這裡即時生效</strong>，學生存摺要等按「立即更新班網」才會更新。</p>
-        <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center">
-          <button id="pv-tab-holding" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px">🎟️ 持有中</button>
-          <button id="pv-tab-history" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px;opacity:.75">📜 使用歷史</button>
-          <input id="pv-filter" type="number" min="1" max="99" placeholder="座號篩選"
-                 style="width:110px;padding:8px;border:1px solid #ccc;border-radius:8px" />
-          <button id="pv-refresh" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px">🔄 重新整理</button>
-        </div>
-        <div id="priv-list"><p class="empty-hint">載入中…</p></div>
-      </section>
-
-      <section class="card" id="sec-proposal" style="--accent:#8E44AD">
-        <h2>🧪 提案審核</h2>
-        <p class="meta">學生在班網「🧪 創造提案」線上填的計畫書（表一）與成果回報單（表二）。
-          <strong>計畫通過＝帳本獎勵金 +10</strong>（XP 與幣一起）、<strong>成果通過＝+20 並自動頒 🏷️ 命名權券</strong>；同一件不會重複發。
-          「修改／不通過／延長／未通過」要寫理由，學生在提案頁看得到。<strong>這裡即時生效</strong>；存摺、報告要按「立即更新班網」才更新。</p>
-        <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-          <button id="pp-tab-review" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px">🔔 待審核</button>
-          <button id="pp-tab-all" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px;opacity:.75">📜 本學年全部</button>
-          <button id="pp-refresh" class="emotion-draw" style="margin:0;width:auto;padding:8px 18px">🔄 重新整理</button>
-        </div>
-        <div id="proposal-list"><p class="empty-hint">載入中…</p></div>
-        <p class="meta">系統只記流程、不判品質——成果好不好由你決定。完整資料在
-          <a href="https://app.notion.com/p/6c81bf751d4f402bb3421b81726d64ba" target="_blank" rel="noopener">Notion「🧪 創造提案」</a>。</p>
-      </section>
-
-      <section class="card" id="sec-site" style="--accent:#10ac84">
-        <h2>⚡ 班網維護</h2>
-        <button id="site-update" class="emotion-draw">🔄 立即更新班網</button>
-        <p class="meta" id="site-update-msg"></p>
-        <p class="meta" style="margin-top:6px"><a href="#" id="logout">登出教師專區</a></p>
-      </section>
-
+      <div class="tz-summary">
+        <button type="button" class="tz-stat zero" style="--c:var(--orange)" data-go="todo:sec-redeem"><span class="n" id="cnt-redeem">…</span><span class="t">🛒 兌換申請<br>待處理</span></button>
+        <button type="button" class="tz-stat zero" style="--c:var(--purple)" data-go="todo:sec-proposal"><span class="n" id="cnt-proposal">…</span><span class="t">🧪 創造提案<br>待審核</span></button>
+        <button type="button" class="tz-stat zero" style="--c:var(--pink)" data-go="task:sec-status"><span class="n" id="cnt-review">…</span><span class="t">📋 交辦任務<br>待你確認</span></button>
+        <button type="button" class="tz-stat zero" style="--c:var(--mint)" data-go="task:sec-status"><span class="n" id="cnt-fail">…</span><span class="t">⚠️ 任務失敗<br>需重送</span></button>
       </div>
+
+      <div class="tz-tabs" id="tz-tabs" role="tablist">
+        ${TABS.map(([p, label]) => `<button type="button" class="tz-tab" role="tab" data-p="${p}" aria-selected="false">${label}${p === "todo" ? `<span class="cnt" id="cnt-todo" hidden></span>` : ""}</button>`).join("")}
+      </div>
+
+      <!-- 🔔 待處理：要按鈕決定的事全放這裡 -->
+      <section class="tz-panel" id="p-todo">
+        <div class="tz-grid2">
+          <div>
+            <section class="card" id="sec-redeem" style="--accent:var(--orange)">
+              ${cardHead("🛒 兌換申請", { badge: `<span class="tz-badge b-wait" id="redeem-badge" hidden></span>`, refresh: "rd-refresh" })}
+              <div class="tz-help">學生在小小銀行送出的商店兌換申請。核可＝自動扣崑山幣＋商店庫存 −1；處理完按右上「立即更新班網」，存摺與庫存才會更新到站上。</div>
+              <div class="tz-seg"><button type="button" id="rd-tab-pending" class="on">🕐 待處理</button><button type="button" id="rd-tab-all">📜 購買明細（最近 50 筆）</button></div>
+              <div id="redeem-list"><p class="empty-hint">載入中…</p></div>
+              <p class="tz-more">完整明細與搜尋 → <a href="https://app.notion.com/p/c482ee9f57e549d09993a0c173fe9fb0" target="_blank" rel="noopener">Notion「🛒 兌換申請」</a></p>
+            </section>
+
+            <section class="card" id="sec-proposal" style="--accent:var(--purple)">
+              ${cardHead("🧪 提案審核", { badge: `<span class="tz-badge b-wait" id="proposal-badge" hidden></span>`, refresh: "pp-refresh" })}
+              <div class="tz-help">學生在班網「🧪 創造提案」線上填的計畫書（表一）與成果回報單（表二）。<strong>計畫通過＝帳本獎勵金 +10</strong>（XP 與幣一起）、<strong>成果通過＝+20 並自動頒 🏷️ 命名權券</strong>；同一件不會重複發。
+                「修改／不通過／延長／未通過」要寫理由，學生在提案頁看得到。<strong>這裡即時生效</strong>；存摺、報告要按「立即更新班網」才更新。</div>
+              <div class="tz-seg"><button type="button" id="pp-tab-review" class="on">🔔 待審核</button><button type="button" id="pp-tab-all">📜 本學年全部</button></div>
+              <div id="proposal-list"><p class="empty-hint">載入中…</p></div>
+              <p class="tz-more">系統只記流程、不判品質——成果好不好由你決定。完整資料 → <a href="https://app.notion.com/p/6c81bf751d4f402bb3421b81726d64ba" target="_blank" rel="noopener">Notion「🧪 創造提案」</a></p>
+            </section>
+          </div>
+
+          <section class="card" id="sec-priv" style="--accent:#9B59B6">
+            ${cardHead("🎟️ 兌換券執行", { badge: `<span class="tz-badge" id="priv-badge" hidden></span>`, refresh: "pv-refresh" })}
+            <div class="tz-help">學生換到的券全在這裡——特權券與文具／食物兌換券都算。學生要用時按「✅ 使用一次」扣掉次數；扣完自動移出清單。
+              少用的鈕收在「⋯」：按錯了按「↩️ 撤銷」還原；不執行也不退幣按「🚫 作廢」；<strong>要把幣還給學生按「💰 退費」</strong>（幣立刻回到帳本、庫存加回、券收回）。
+              <strong>這裡即時生效</strong>，學生存摺要等按「立即更新班網」才會更新。</div>
+            <div class="tz-toolbar">
+              <div class="tz-seg"><button type="button" id="pv-tab-holding" class="on">🎟️ 持有中</button><button type="button" id="pv-tab-history">📜 使用歷史</button></div>
+              <input id="pv-filter" type="number" min="1" max="99" placeholder="座號篩選" aria-label="座號篩選" />
+            </div>
+            <div id="priv-list"><p class="empty-hint">載入中…</p></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 💬 交辦事項：左寫、右看結果 -->
+      <section class="tz-panel" id="p-task">
+        <div class="tz-grid2">
+          <section class="card" id="sec-task" style="--accent:var(--orange)">
+            ${cardHead("💬 一句話交辦")}
+            <div class="tz-help">寫一句話（例：「座號12 數學小考粗心 -1」），系統約 1 小時內處理；可先按下方快速鍵帶入範本。
+              做新的作文說明單：按「📝 作文說明單」，輸入「作文說明單：第○課〈題目〉」（沒寫文體就照課文文體；附範本就照範本文體）。</div>
+            <textarea id="task-text" rows="4" placeholder="請輸入要交辦的一句話…"></textarea>
+            <div class="tz-qk">
+              ${qkGroups.map(([g, idx]) => `<div class="tz-qk-group"><span class="g">${App.esc(g)}</span>${idx.map(i =>
+                `<button type="button" class="tz-chip qk-btn" data-i="${i}">${App.esc(quickKeys[i].label)}</button>`).join("")}</div>`).join("")}
+            </div>
+            <div id="attach-list" class="tz-meta"></div>
+            <div class="tz-send-row">
+              <label class="tz-btn tz-ghost">📷 附加照片／檔案
+                <input id="file-input" type="file" accept="image/*,.pdf" multiple hidden />
+              </label>
+              <button type="button" id="task-send" class="tz-btn tz-primary">🚀 送出任務</button>
+            </div>
+            <p class="tz-meta" id="task-msg" role="status"></p>
+          </section>
+
+          <section class="card" id="sec-status" style="--accent:var(--cyan)">
+            ${cardHead("📋 任務狀態", { info: true, refresh: "task-refresh" })}
+            <div class="tz-help">「待審」項目請點「開 Notion 審核」檢查後勾發布；「失敗」的看錯誤說明，修正後重新交辦。預設只列要你處理的（待審＋失敗）。</div>
+            <div class="tz-seg"><button type="button" id="ts-tab-mine" class="on">要我處理</button><button type="button" id="ts-tab-all">最近 20 筆</button></div>
+            <div id="task-list"><p class="empty-hint">載入中…</p></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 📊 學生狀況：三個子頁，一次只看一個 -->
+      <section class="tz-panel" id="p-stu">
+        <div class="tz-seg tz-big" id="stu-seg">${SUBS.map(([k, label]) => `<button type="button" data-sub="${k}">${label}</button>`).join("")}</div>
+
+        <section class="card tz-sub" id="sec-dash" style="--accent:#2a78d6" hidden>
+          <div class="tz-head"><h2>📊 全班學習儀表板</h2><span class="tz-badge">只顯示座號・不排名</span>
+            <label class="tz-week">週次 <select id="dash-week" hidden></select></label></div>
+          <div class="tz-locked" id="dash-lock">🔒 資料加密，點了才載入<br><button type="button" class="tz-btn tz-primary" id="dash-load">載入本週資料</button></div>
+          <div id="dash-details"><div id="dash-body"></div></div>
+        </section>
+
+        <section class="card tz-sub" id="sec-orbit" style="--accent:#4b3fb5" hidden>
+          <div class="tz-head"><h2>🌌 自學星圖</h2><span class="tz-badge">只顯示座號・不排名</span><span class="tz-meta" id="orbit-meta"></span>
+            <button type="button" class="tz-info" aria-label="說明">ⓘ</button><button type="button" class="tz-btn tz-ghost tz-sm" id="orbit-reload" aria-label="重新整理" title="重新整理">🔄</button></div>
+          <div class="tz-help">數字由代理算好（每 60 秒更新一次）；每格一個結論，點開才有明細。個人頁只給個別指導用，學生、家長看不到。名單只列座號、依座號排，不排名。</div>
+          <div class="tz-locked" id="orbit-lock">🔒 點了才讀取（第一次約 5–15 秒）<br><button type="button" class="tz-btn tz-primary" id="orbit-load">載入自學星圖</button></div>
+          <div id="orbit-details"><div id="orbit-body"></div></div>
+        </section>
+
+        <section class="card tz-sub" id="sec-essay" style="--accent:#c2185b" hidden>
+          ${cardHead("✍️ 作文說明單", { badge: `<span class="tz-badge" id="essay-count" hidden></span>` })}
+          <div class="tz-help">三版 A3 直書說明單：⬇️ PDF 列印、🌐 網頁版給學生看。預設只展開「📌 下一篇」；排序、篩選記在這台電腦。
+            做新的一課：到「💬 交辦事項」按「📝 作文說明單」快速鍵（輸入「作文說明單：第○課〈題目〉」；沒寫文體就照課文文體；附範本就照範本文體）。</div>
+          <div id="essay-body"><p class="empty-hint">載入中…</p></div>
+        </section>
+      </section>
+
+      <!-- 🏫 班級事務：其他頁面捷徑 -->
+      <section class="tz-panel tz-launch" id="p-tool">
+        ${LAUNCH.map(([h, items]) => `<h3>${h}</h3><div class="tz-launch-grid">${items.map(m => `
+          <a class="tz-tile" href="${m.href}" style="--mc:${m.color}"${m.ext ? ' target="_blank" rel="noopener"' : ""}>
+            <span class="i">${m.icon}</span><span class="l">${m.label}${m.sub ? `<small>${m.sub}</small>` : ""}</span></a>`).join("")}</div>`).join("")}
+      </section>
       </div>`;
 
-    // 📊 全班學習儀表板（assets/js/teacher-dash.js）：預設收合，展開才解密載入
+    const tz = document.getElementById("tz");
+
+    // ---------- 頂列高度 → 分頁列與卡片的黏住位置（頂列手機會換行，高度不固定） ----------
+    const topEl = document.getElementById("tz-top"), tabsEl = document.getElementById("tz-tabs");
+    const setStick = () => {
+      tz.style.setProperty("--tz-top", topEl.offsetHeight + "px");
+      tz.style.setProperty("--tz-stick", (topEl.offsetHeight + tabsEl.offsetHeight) + "px");
+    };
+    setStick();
+    if (window.ResizeObserver) new ResizeObserver(setStick).observe(topEl);
+
+    // ---------- 分頁＋學生狀況子頁（記在 #hash，重新整理不跳回第一頁） ----------
+    let curTab = "todo", curSub = "dash", autoDefault = !location.hash;
+    const subMounted = {};
+    const showSub = k => {
+      curSub = k;
+      tz.querySelectorAll("#stu-seg button").forEach(b => b.classList.toggle("on", b.dataset.sub === k));
+      tz.querySelectorAll(".tz-sub").forEach(c => { c.hidden = c.id !== "sec-" + k; });
+      // 作文說明單第一次切到才載入；儀表板、星圖要按「載入」（資料加密／要打代理，避免投影時被看到）
+      if (k === "essay" && !subMounted.essay && window.EssaySheets) { subMounted.essay = true; window.EssaySheets.mount(); }
+    };
+    const showTab = (p, sub) => {
+      curTab = p;
+      tz.querySelectorAll(".tz-tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.p === p)));
+      tz.querySelectorAll(".tz-panel").forEach(x => x.classList.toggle("on", x.id === "p-" + p));
+      if (p === "stu") showSub(sub || curSub);
+      history.replaceState(null, "", "#" + (p === "stu" ? "stu-" + curSub : p));
+    };
+    const scrollToCard = id => setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 30);
+    // 舊網址 #sec-xxx（手冊、其他頁的連結）也認得：跳到該卡所在分頁
+    const SEC_SUB = { "sec-dash": "dash", "sec-orbit": "orbit", "sec-essay": "essay" };
+    const fromHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      const m = h.match(/^stu-(dash|orbit|essay)$/);
+      if (m) return { p: "stu", sub: m[1] };
+      if (TABS.some(t => t[0] === h)) return { p: h };
+      if (SEC_SUB[h]) return { p: "stu", sub: SEC_SUB[h] };
+      const el = /^sec-/.test(h) && document.getElementById(h), panel = el && el.closest(".tz-panel");
+      if (panel) return { p: panel.id.slice(2), scroll: h };
+      return null;
+    };
+    const applyHash = () => {
+      const r = fromHash();
+      if (!r) return false;
+      showTab(r.p, r.sub);
+      if (r.scroll) scrollToCard(r.scroll);
+      return true;
+    };
+    if (!applyHash()) showTab("todo");
+    window.addEventListener("hashchange", () => { autoDefault = false; applyHash(); });
+    const go = (p, id) => { autoDefault = false; showTab(p); if (id) scrollToCard(id); };
+    tz.querySelectorAll(".tz-tab").forEach(t => t.addEventListener("click", () => { autoDefault = false; showTab(t.dataset.p); }));
+    tz.querySelectorAll("#stu-seg button").forEach(b => b.addEventListener("click", () => { autoDefault = false; showTab("stu", b.dataset.sub); }));
+    tz.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+      const [p, id] = b.dataset.go.split(":");
+      if (id === "sec-status") setTaskView("mine");
+      go(p, id);
+    }));
+    // ⓘ 說明：預設收起
+    tz.addEventListener("click", e => {
+      const b = e.target.closest(".tz-info");
+      if (b) b.closest(".card").querySelector(".tz-help")?.classList.toggle("on");
+    });
+    // 「⋯」選單：點外面就收起
+    document.addEventListener("click", e => {
+      tz.querySelectorAll("details.tz-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; });
+    });
+
+    // ---------- 待辦摘要數字（點了跳到該分頁該卡） ----------
+    const counts = { redeem: null, proposal: null, review: null, fail: null };
+    const setCount = (k, n) => {
+      counts[k] = n;
+      const el = document.getElementById("cnt-" + k);
+      el.textContent = n == null ? "?" : n;
+      el.closest(".tz-stat").classList.toggle("zero", !n);
+      const todo = (counts.redeem || 0) + (counts.proposal || 0), cnt = document.getElementById("cnt-todo");
+      cnt.textContent = todo; cnt.hidden = !todo;
+      // 沒開網址 #、也還沒點過分頁：待處理兩項都 0 就改開「交辦事項」（有待辦時預設開「待處理」）
+      if (autoDefault && counts.redeem !== null && counts.proposal !== null) {
+        autoDefault = false;
+        if (!todo && curTab === "todo") showTab("task");
+      }
+    };
+    const setBadge = (id, text) => { const b = document.getElementById(id); b.textContent = text; b.hidden = !text; };
+
+    // 頂列：班網上次更新時間
+    App.fetchJSON("data/synced-at.json").then(({ at }) => {
+      document.getElementById("site-synced").textContent = `班網上次更新 ${fmtStamp(new Date(at))}`;
+    }).catch(() => {});
+
+    // 📊 全班學習儀表板（assets/js/teacher-dash.js）：按「載入本週資料」才解密
     if (window.TeacherDash) window.TeacherDash.mount();
     if (window.OrbitTeacher) window.OrbitTeacher.mount(api); // 🌌 自學星圖（assets/js/orbit-teacher.js，代理 orbit_class／orbit_student）
-    if (window.EssaySheets) window.EssaySheets.mount();
 
     // 快速鍵：帶入範本，游標停在「＿」處
     const ta = document.getElementById("task-text");
@@ -262,7 +386,7 @@
         .catch(() => ({ ok: false, error: "連線失敗" }));
       if (res.ok) {
         ta.value = ""; attachments = []; renderAttach();
-        msg.textContent = "✅ 已收到，約 1 小時內處理。可在下方任務狀態追蹤。";
+        msg.textContent = "✅ 已收到，約 1 小時內處理。可在右邊「任務狀態」的「最近 20 筆」追蹤。";
         loadTasks();
       } else msg.textContent = `❌ ${res.error || "送出失敗"}`;
     });
@@ -333,29 +457,60 @@
         `<span class="meta" style="display:block;line-height:1.9">${v.rows.map(r => App.esc(r)).join("<br />")}</span></details>`;
     };
 
-    // 任務狀態清單（待審置頂＋醒目標記）
+    // 任務狀態清單（預設只列要我處理的：待審＋失敗；待審置頂＋醒目標記）
     const STATUS_STYLE = {
       "待審": "background:#ffe8cc;color:#b35c00", "待處理": "background:#fff3bf;color:#8a6d00",
       "處理中": "background:#d0ebff;color:#1864ab", "已完成": "background:#d3f9d8;color:#2b8a3e",
       "失敗": "background:#ffe3e3;color:#c92a2a", "已取消": "background:#eee;color:#666",
     };
-    const loadTasks = async () => {
+    const MINE = ["待審", "失敗"];
+    let taskView = "mine", tasks = null, tasksErr = "";
+    const renderTasks = () => {
       const box = document.getElementById("task-list");
-      await hwReady;
-      const res = await api("list_tasks", { limit: 20 }).catch(() => ({ ok: false }));
-      if (!res.ok) { box.innerHTML = `<p class="empty-hint">載入失敗：${App.esc(res.error || "連線問題")}</p>`; return; }
-      if (!res.tasks.length) { box.innerHTML = '<p class="empty-hint">目前沒有任務</p>'; return; }
-      const sorted = [...res.tasks.filter(t => t.status === "待審"), ...res.tasks.filter(t => t.status !== "待審")];
+      if (tasksErr) { box.innerHTML = `<p class="empty-hint">載入失敗：${App.esc(tasksErr)}</p>`; return; }
+      if (!tasks) { box.innerHTML = '<p class="empty-hint">載入中…</p>'; return; }
+      const list = taskView === "mine" ? tasks.filter(t => MINE.includes(t.status)) : tasks;
+      if (!list.length) {
+        box.innerHTML = `<p class="empty-hint">${taskView === "mine" ? "目前沒有要你處理的任務 🎉（看「最近 20 筆」）" : "目前沒有任務"}</p>`;
+        return;
+      }
+      const sorted = [...list.filter(t => t.status === "待審"), ...list.filter(t => t.status !== "待審")];
       box.innerHTML = sorted.map(t => `
-        <div style="margin:10px 0;${t.status === "待審" ? "border-left:4px solid #ff9f43;padding-left:8px;background:#fff9f2" : ""}">
-          <span class="badge" style="${STATUS_STYLE[t.status] || ""}">${App.esc(t.status || "—")}</span>
-          ${t.status === "待審" ? "🔔 " : ""}${taskBody(t.text)}
-          <span class="meta">${App.fmtDateShort(String(t.created).slice(0, 10))}</span>
-          ${t.output_url ? ` <a href="${App.esc(t.output_url)}" target="_blank" rel="noopener">產出</a>` : ""}
-          ${t.status === "待審" && t.page_url ? ` <a href="${App.esc(t.page_url)}" target="_blank" rel="noopener"><strong>去審核 →</strong></a>` : ""}
-          ${t.error ? `<br /><span class="meta" style="color:#c92a2a">${App.esc(t.error)}</span>` : ""}
+        <div class="tz-row${t.status === "待審" ? " hot" : ""}">
+          <span class="tz-badge" style="${STATUS_STYLE[t.status] || ""}">${App.esc(t.status || "—")}</span>
+          <span class="what">${t.status === "待審" ? "🔔 " : ""}${taskBody(t.text)}
+            <small>${App.fmtDateShort(String(t.created).slice(0, 10))}</small>
+            ${t.error ? `<small class="tz-err">${App.esc(t.error)}</small>` : ""}</span>
+          <span class="acts">
+            ${t.output_url ? `<a class="tz-btn tz-ghost tz-sm" href="${App.esc(t.output_url)}" target="_blank" rel="noopener">產出 ↗</a>` : ""}
+            ${t.status === "待審" && t.page_url ? `<a class="tz-btn tz-ok tz-sm" href="${App.esc(t.page_url)}" target="_blank" rel="noopener">開 Notion 審核 ↗</a>` : ""}
+          </span>
         </div>`).join("");
     };
+    const tsMine = document.getElementById("ts-tab-mine"), tsAll = document.getElementById("ts-tab-all");
+    const setTaskView = view => {
+      taskView = view;
+      tsMine.classList.toggle("on", view === "mine");
+      tsAll.classList.toggle("on", view === "all");
+      renderTasks();
+    };
+    const loadTasks = async () => {
+      document.getElementById("task-list").innerHTML = '<p class="empty-hint">載入中…</p>';
+      await hwReady;
+      const res = await api("list_tasks", { limit: 20 }).catch(() => ({ ok: false }));
+      if (!res.ok) {
+        tasksErr = res.error || "連線問題"; tasks = null;
+        setCount("review", null); setCount("fail", null);
+      } else {
+        tasksErr = ""; tasks = res.tasks || [];
+        setCount("review", tasks.filter(t => t.status === "待審").length);
+        setCount("fail", tasks.filter(t => t.status === "失敗").length);
+      }
+      tsMine.textContent = `要我處理（${tasks ? tasks.filter(t => MINE.includes(t.status)).length : "?"}）`;
+      renderTasks();
+    };
+    tsMine.addEventListener("click", () => setTaskView("mine"));
+    tsAll.addEventListener("click", () => setTaskView("all"));
     document.getElementById("task-refresh").addEventListener("click", loadTasks);
     loadTasks();
 
@@ -369,29 +524,39 @@
     const loadRedeems = async () => {
       const box = document.getElementById("redeem-list");
       box.innerHTML = '<p class="empty-hint">載入中…</p>';
-      const params = redeemView === "pending" ? { status: "待處理", limit: 30 } : { status: "all", limit: 50 };
+      const view = redeemView;
+      const params = view === "pending" ? { status: "待處理", limit: 30 } : { status: "all", limit: 50 };
       const res = await api("list_redeems", params).catch(() => ({ ok: false }));
-      if (!res.ok) { box.innerHTML = `<p class="empty-hint">載入失敗：${App.esc(res.error || "連線問題")}</p>`; return; }
-      if (!res.items.length) {
-        box.innerHTML = `<p class="empty-hint">${redeemView === "pending" ? "目前沒有待處理的申請 🎉" : "還沒有任何兌換紀錄"}</p>`;
+      if (!res.ok) {
+        box.innerHTML = `<p class="empty-hint">載入失敗：${App.esc(res.error || "連線問題")}</p>`;
+        if (view === "pending") { setCount("redeem", null); setBadge("redeem-badge", ""); }
         return;
       }
-      box.innerHTML = res.items.map(r => `
-        <p style="${r.status === "待處理" ? "border-left:4px solid #f0932b;padding-left:8px;background:#fff9f2" : ""}">
-          <span class="badge" style="${RD_STATUS_STYLE[r.status] || ""}">${App.esc(r.status || "—")}</span>
-          <strong>座號 ${r.seat}</strong>　${App.esc(r.item)}　🪙 ${r.price} 幣
-          <span class="meta">${App.fmtDateShort(String(r.created).slice(0, 10))}</span>
-          ${r.status === "待處理" ? `
-            ${r.blocked
-              ? `<button class="badge" disabled style="border:none;background:#f1f3f5;color:#999;cursor:not-allowed">🔒 未達條件</button>`
-              : `<button class="badge rd-approve" data-id="${App.esc(r.page_id)}" style="cursor:pointer;border:none;background:#d3f9d8;color:#2b8a3e">✅ 核可</button>`}
-            <button class="badge rd-reject" data-id="${App.esc(r.page_id)}" style="cursor:pointer;border:none;background:#ffe3e3;color:#c92a2a">❌ 駁回</button>
-            ${r.blocked ? `<br /><span class="meta" style="color:#c92a2a">🔒 ${App.esc(r.reason || "")}</span>` : ""}
-            ${typeof r.balance === "number" ? `<br /><span class="meta" style="${r.overspend ? "color:#c92a2a;font-weight:700" : ""}">🪙 餘額 ${r.balance} 幣${
-              r.pending_sum > r.price ? `　·　這位同學待處理合計 ${r.pending_sum} 幣` : ""}${
-              r.overspend ? "　⚠️ 合計已超過餘額，不可能全部核可——請和他確認要留哪幾項" : ""}</span>` : ""}` : ""}
-          ${r.note ? `<br /><span class="meta">${App.esc(r.note)}</span>` : ""}
-        </p>`).join("");
+      if (view === "pending") { setCount("redeem", res.items.length); setBadge("redeem-badge", res.items.length ? `待處理 ${res.items.length}` : ""); }
+      if (!res.items.length) {
+        box.innerHTML = `<p class="empty-hint">${view === "pending" ? "目前沒有待處理的申請 🎉" : "還沒有任何兌換紀錄"}</p>`;
+        return;
+      }
+      box.innerHTML = res.items.map(r => {
+        const pending = r.status === "待處理";
+        const info = [
+          typeof r.balance === "number" && pending ? `🪙 餘額 ${r.balance} 幣` : "",
+          pending && r.pending_sum > r.price ? `這位同學待處理合計 ${r.pending_sum} 幣` : "",
+          App.fmtDateShort(String(r.created).slice(0, 10)),
+        ].filter(Boolean).join("・");
+        return `
+        <div class="tz-row${pending ? " hot" : ""}">
+          <span class="who">${pad2(r.seat)} 號</span>
+          <span class="what">${view === "all" ? `<span class="tz-badge" style="${RD_STATUS_STYLE[r.status] || ""}">${App.esc(r.status || "—")}</span> ` : ""}${App.esc(r.item)}　${r.price} 幣
+            <small${r.overspend ? ' class="tz-err"' : ""}>${info}${r.overspend ? "　⚠️ 合計已超過餘額，不可能全部核可——請和他確認要留哪幾項" : ""}</small>
+            ${pending && r.blocked ? `<small class="tz-err">🔒 ${App.esc(r.reason || "")}</small>` : ""}
+            ${r.note ? `<small>${App.esc(r.note)}</small>` : ""}</span>
+          ${pending ? `<span class="acts">${r.blocked
+            ? `<button type="button" class="tz-btn tz-sm" disabled>🔒 未達條件</button>`
+            : `<button type="button" class="tz-btn tz-ok tz-sm rd-approve" data-id="${App.esc(r.page_id)}">✅ 核可</button>`}
+            <button type="button" class="tz-btn tz-danger tz-sm rd-reject" data-id="${App.esc(r.page_id)}">駁回</button></span>` : ""}
+        </div>`;
+      }).join("");
 
       document.querySelectorAll(".rd-approve").forEach(btn => btn.addEventListener("click", async () => {
         btn.disabled = true; btn.textContent = "⏳ 處理中…";
@@ -402,8 +567,8 @@
           } else { loadRedeems(); return; }
         }
         if (res.ok) alert(`✅ 已核可：座號 ${res.seat} 兌換「${res.item}」，扣 ${res.price} 幣，餘額 ${res.balance} 幣${res.stock_msg || ""}${
-          res.item === "創造提案權" ? "\n🧪 學生現在就能到小小銀行商店的「✏️ 我的創造提案」開始寫，送出後會出現在下方「🧪 提案審核」。"
-          : res.uses ? `\n🎟️ 已發特權券 ${res.uses} 次，之後在「特權執行」區塊扣次數。` : ""}\n記得按「立即更新班網」讓存摺更新。`);
+          res.item === "創造提案權" ? "\n🧪 學生現在就能到小小銀行商店的「✏️ 我的創造提案」開始寫，送出後會出現在「🧪 提案審核」。"
+          : res.uses ? `\n🎟️ 已發特權券 ${res.uses} 次，之後在「🎟️ 兌換券執行」扣次數。` : ""}\n記得按「立即更新班網」讓存摺更新。`);
         else alert(`❌ ${res.error || "核可失敗"}`);
         loadRedeems();
         if (res.ok && res.uses) loadPrivs();
@@ -421,15 +586,16 @@
     const rdTabAll = document.getElementById("rd-tab-all");
     const setRedeemView = view => {
       redeemView = view;
-      rdTabPending.style.opacity = view === "pending" ? "1" : ".75";
-      rdTabAll.style.opacity = view === "all" ? "1" : ".75";
+      rdTabPending.classList.toggle("on", view === "pending");
+      rdTabAll.classList.toggle("on", view === "all");
       loadRedeems();
     };
     rdTabPending.addEventListener("click", () => setRedeemView("pending"));
     rdTabAll.addEventListener("click", () => setRedeemView("all"));
+    document.getElementById("rd-refresh").addEventListener("click", loadRedeems);
     loadRedeems();
 
-    // 特權執行：持有中（使用一次／撤銷／作廢）＋使用歷史
+    // 兌換券執行：持有中（使用一次；「⋯」收撤銷／作廢／退費）＋使用歷史
     let storeIcons = {};
     try {
       const st = await App.fetchJSON("data/store.json");
@@ -437,57 +603,58 @@
     } catch {}
     const privIcon = name => storeIcons[name] || "🎟️";
 
+    const PRIV_SHOW = 5; // 預設先列 5 張，其餘按「還有 N 張 ▾」展開
     let privView = "holding";
     let privItems = [];
+    let privAll = false;
     const privBox = () => document.getElementById("priv-list");
 
     const renderPrivs = () => {
       const box = privBox();
       const seatFilter = Number(document.getElementById("pv-filter").value) || 0;
-      const items = seatFilter ? privItems.filter(p => p.seat === seatFilter) : privItems;
+      const items = (seatFilter ? privItems.filter(p => p.seat === seatFilter) : privItems)
+        .slice().sort((a, b) => a.seat - b.seat);
       if (!items.length) {
         box.innerHTML = `<p class="empty-hint">${seatFilter ? `座號 ${seatFilter} ` : ""}${
           privView === "holding" ? "目前沒有持有中的特權券" : "還沒有用完或作廢的特權券"}</p>`;
         return;
       }
-      const bySeat = {};
-      items.forEach(p => (bySeat[p.seat] ||= []).push(p));
+      const seats = new Set(items.map(p => p.seat));
       const totalTickets = items.reduce((n, p) => n + (privView === "holding" ? p.remaining : 1), 0);
-
+      const shown = seatFilter || privAll ? items : items.slice(0, PRIV_SHOW);
+      const menu = p => {
+        const opts = [
+          p.used > 0 ? `<button type="button" class="pv-undo" data-id="${App.esc(p.page_id)}">↩️ 撤銷（按錯還原）</button>` : "",
+          p.remaining > 0 ? `<button type="button" class="pv-void" data-id="${App.esc(p.page_id)}">🚫 作廢（不退幣）</button>` : "",
+          p.remaining > 0 ? `<button type="button" class="pv-refund tz-danger-txt" data-id="${App.esc(p.page_id)}" data-price="${p.price}" data-seat="${p.seat}" data-item="${App.esc(p.item)}">💰 退費</button>` : "",
+        ].join("");
+        return opts ? `<details class="tz-menu"><summary class="tz-btn tz-ghost tz-sm" aria-label="更多動作">⋯</summary><div class="tz-menu-list">${opts}</div></details>` : "";
+      };
       box.innerHTML = `
-        <p class="meta">${privView === "holding"
-          ? `目前 ${Object.keys(bySeat).length} 位同學持有 ${items.length} 張券、共 ${totalTickets} 次可用`
+        <p class="tz-meta">${privView === "holding"
+          ? `目前 ${seats.size} 位同學持有 ${items.length} 張券、共 ${totalTickets} 次可用`
           : `共 ${items.length} 筆`}</p>
-        ${Object.keys(bySeat).map(Number).sort((a, b) => a - b).map(seat => `
-          <div style="border-left:4px solid #9B59B6;padding:6px 0 6px 10px;margin-bottom:10px">
-            <p style="margin:0 0 4px"><strong>座號 ${seat}</strong>
-              <span class="meta">${bySeat[seat].length} 張券</span></p>
-            ${bySeat[seat].map(p => `
-              <p style="margin:2px 0">
-                ${privIcon(p.item)} ${App.esc(p.item)}
-                ${p.category === "小物" ? `<span class="badge" style="background:#fde7f3;color:#a61e69">小物</span>` : ""}
-                ${privView === "holding"
-                  ? `<span class="badge" style="background:#f3e5f8;color:#6c3483">剩 ${p.remaining}/${p.total} 次</span>`
-                  : `<span class="badge" style="background:#eee;color:#666">已用完／作廢</span>`}
-                <span class="meta">取得 ${App.fmtDateShort(String(p.got).slice(0, 10))}${
-                  p.last_used ? `　最近 ${App.fmtDateShort(p.last_used)}` : ""}</span>
-                ${p.remaining > 0 && p.item === "創造提案權" ? `
-                  <span class="badge" style="background:#e5dbff;color:#5f3dc4">✏️ 學生開始線上填寫時自動核銷</span>` : ""}
-                ${p.remaining > 0 && p.item === "命名權" ? `
-                  <span class="meta" style="display:block;color:#6c3483">🏷️ 名字由學生自己取（提案表二的「命名候選」欄）；老師把名稱實際改到 Notion 之後再按「使用一次」核銷。</span>` : ""}
-                ${p.remaining > 0 && p.item !== "創造提案權" ? (p.usable === false ? `
-                  <button class="badge" disabled style="border:none;background:#f1f3f5;color:#999;cursor:not-allowed">🔒 現在不能用</button>
-                  <span class="meta" style="color:#c92a2a">${App.esc(p.reason || "")}</span>` : `
-                  <button class="badge pv-use" data-id="${App.esc(p.page_id)}" data-item="${App.esc(p.item)}" style="cursor:pointer;border:none;background:#d3f9d8;color:#2b8a3e">✅ 使用一次</button>
-`) : ""}
-                ${p.remaining > 0 ? `
-                  <button class="badge pv-void" data-id="${App.esc(p.page_id)}" style="cursor:pointer;border:none;background:#f1f3f5;color:#666">🚫 作廢</button>
-                  <button class="badge pv-refund" data-id="${App.esc(p.page_id)}" data-price="${p.price}" data-seat="${p.seat}" data-item="${App.esc(p.item)}" style="cursor:pointer;border:none;background:#ffe3e3;color:#c92a2a">💰 退費</button>` : ""}
-                ${p.used > 0 ? `
-                  <button class="badge pv-undo" data-id="${App.esc(p.page_id)}" style="cursor:pointer;border:none;background:#fff3bf;color:#8a6d00">↩️ 撤銷</button>` : ""}
-                ${p.log ? `<br /><span class="meta">${App.esc(p.log.split("\n")[0])}</span>` : ""}
-              </p>`).join("")}
-          </div>`).join("")}`;
+        ${shown.map(p => `
+          <div class="tz-row">
+            <span class="who">${pad2(p.seat)} 號</span>
+            <span class="what">${privIcon(p.item)} ${App.esc(p.item)}
+              ${p.category === "小物" ? `<span class="tz-badge" style="background:#fde7f3;color:#a61e69">小物</span>` : ""}
+              <small>${privView === "holding" ? `剩 ${p.remaining}/${p.total} 次` : "已用完／作廢"}・取得 ${App.fmtDateShort(String(p.got).slice(0, 10))}${
+                p.last_used ? `・最近 ${App.fmtDateShort(p.last_used)}` : ""}</small>
+              ${p.remaining > 0 && p.item === "創造提案權" ? `<small style="color:#5f3dc4">✏️ 學生開始線上填寫時自動核銷</small>` : ""}
+              ${p.remaining > 0 && p.item === "命名權" ? `<small style="color:#6c3483">🏷️ 名字由學生自己取（提案表二的「命名候選」欄）；老師把名稱實際改到 Notion 之後再按「使用一次」核銷。</small>` : ""}
+              ${p.remaining > 0 && p.item !== "創造提案權" && p.usable === false ? `<small class="tz-err">🔒 現在不能用：${App.esc(p.reason || "")}</small>` : ""}
+              ${p.log ? `<small>${App.esc(p.log.split("\n")[0])}</small>` : ""}</span>
+            <span class="acts">
+              ${p.remaining > 0 && p.item !== "創造提案權" && p.usable !== false
+                ? `<button type="button" class="tz-btn tz-ok tz-sm pv-use" data-id="${App.esc(p.page_id)}" data-item="${App.esc(p.item)}">✅ 使用一次</button>` : ""}
+              ${menu(p)}
+            </span>
+          </div>`).join("")}
+        ${shown.length < items.length ? `<p class="tz-more"><button type="button" class="tz-link" id="pv-more">還有 ${items.length - shown.length} 張 ▾</button></p>`
+          : privAll && items.length > PRIV_SHOW && !seatFilter ? `<p class="tz-more"><button type="button" class="tz-link" id="pv-more">收起 ▴</button></p>` : ""}`;
+      const more = document.getElementById("pv-more");
+      if (more) more.addEventListener("click", () => { privAll = !privAll; renderPrivs(); });
 
       const act = async (btn, action, params, okMsg) => {
         btn.disabled = true; btn.textContent = "⏳";
@@ -496,7 +663,7 @@
         else if (!res.duplicate) alert(`❌ ${res.error || "操作失敗"}`);
         return res;
       };
-      document.querySelectorAll(".pv-use").forEach(btn => btn.addEventListener("click", async () => {
+      box.querySelectorAll(".pv-use").forEach(btn => btn.addEventListener("click", async () => {
         // 命名權：按「使用一次」跳輸入框，老師把學生提的名字打進去才核銷（老師 2026-09-12 指示）。
         // 券的行使結果就是那個名字——不記下來，券用掉了也查不到當初命名什麼；空白不送，誤觸也不會吃掉券。
         // 代理端同樣要求命名權必須帶 note（fail-closed，前端繞不過）。
@@ -519,13 +686,13 @@
         }
         loadPrivs();
       }));
-      document.querySelectorAll(".pv-undo").forEach(btn => btn.addEventListener("click", async () => {
+      box.querySelectorAll(".pv-undo").forEach(btn => btn.addEventListener("click", async () => {
         if (!confirm("要把這張券的次數加回去嗎？（用於按錯）")) return;
         await act(btn, "undo_privilege", { page_id: btn.dataset.id },
           r => `↩️ 已還原：座號 ${r.seat}「${r.item}」剩 ${r.remaining} 次`);
         loadPrivs();
       }));
-      document.querySelectorAll(".pv-void").forEach(btn => btn.addEventListener("click", async () => {
+      box.querySelectorAll(".pv-void").forEach(btn => btn.addEventListener("click", async () => {
         const reason = prompt("作廢原因（會記在使用紀錄，例：學期末結清、條件未達成）：", "");
         if (reason === null) return;
         await act(btn, "void_privilege", { page_id: btn.dataset.id, reason },
@@ -533,7 +700,7 @@
         loadPrivs();
       }));
       // 退費：券收回＋幣退回帳本＋庫存加回。動錢，所以先讓老師看到金額再確認一次。
-      document.querySelectorAll(".pv-refund").forEach(btn => btn.addEventListener("click", async () => {
+      box.querySelectorAll(".pv-refund").forEach(btn => btn.addEventListener("click", async () => {
         const { price, seat, item } = btn.dataset;
         if (!confirm(`要退 ${price} 幣給座號 ${seat} 嗎？\n「${item}」這張券會收回，庫存加回 1。`)) return;
         const reason = prompt("退費原因（會記在帳本事由與使用紀錄）：", "老師退費");
@@ -546,18 +713,20 @@
 
     const loadPrivs = async () => {
       privBox().innerHTML = '<p class="empty-hint">載入中…</p>';
-      const res = await api("list_privileges", privView === "holding" ? { view: "holding" } : { view: "history", limit: 50 })
+      const view = privView;
+      const res = await api("list_privileges", view === "holding" ? { view: "holding" } : { view: "history", limit: 50 })
         .catch(() => ({ ok: false }));
       if (!res.ok) { privBox().innerHTML = `<p class="empty-hint">載入失敗：${App.esc(res.error || "連線問題")}</p>`; return; }
       privItems = res.items;
+      if (view === "holding") setBadge("priv-badge", privItems.length ? `持有中 ${privItems.length} 張` : "");
       renderPrivs();
     };
     const pvHolding = document.getElementById("pv-tab-holding");
     const pvHistory = document.getElementById("pv-tab-history");
     const setPrivView = view => {
-      privView = view;
-      pvHolding.style.opacity = view === "holding" ? "1" : ".75";
-      pvHistory.style.opacity = view === "history" ? "1" : ".75";
+      privView = view; privAll = false;
+      pvHolding.classList.toggle("on", view === "holding");
+      pvHistory.classList.toggle("on", view === "history");
       loadPrivs();
     };
     pvHolding.addEventListener("click", () => setPrivView("holding"));
@@ -590,12 +759,13 @@
         const stage = p.status === "計畫審核中" ? "plan" : p.status === "成果審核中" ? "result" : "";
         const hasResult = PP_RESULT.some(k => rs[k]);
         return `
-        <details class="pp-review" ${stage ? "open" : ""} style="border-left:4px solid ${PP_COLOR[p.status] || "#8395A7"};padding:6px 0 6px 10px;margin-bottom:12px">
-          <summary style="cursor:pointer">
-            <span class="badge" style="background:${PP_COLOR[p.status] || "#8395A7"};color:#fff">${App.esc(p.status)}</span>
-            <strong>座號 ${p.seat}</strong>　${App.esc(pl["提案名稱"] || "（未命名）")}
-            <span class="meta">${p.submitted ? `送出 ${App.fmtDateShort(p.submitted.slice(0, 10))}` : `建立 ${App.fmtDateShort(p.created.slice(0, 10))}`}
-              ${p.xp_plan ? "・計畫XP已發" : ""}${p.xp_result ? "・成果XP已發" : ""}${p.naming ? "・🏷️ 命名權已頒" : ""}</span>
+        <details class="pp-review tz-fold${stage ? " hot" : ""}" style="--pc:${PP_COLOR[p.status] || "#8395A7"}">
+          <summary>
+            <span class="who">${pad2(p.seat)} 號</span>
+            <span class="what"><span class="tz-badge" style="background:var(--pc);color:#fff">${App.esc(p.status)}</span> ${App.esc(pl["提案名稱"] || "（未命名）")}
+              <small>${p.submitted ? `送出 ${App.fmtDateShort(p.submitted.slice(0, 10))}` : `建立 ${App.fmtDateShort(p.created.slice(0, 10))}`}${
+                p.xp_plan ? "・計畫XP已發" : ""}${p.xp_result ? "・成果XP已發" : ""}${p.naming ? "・🏷️ 命名權已頒" : ""}</small></span>
+            <span class="tz-fold-hint" data-open="${stage ? "展開審核 ▸" : "展開 ▸"}"></span>
           </summary>
           <div class="pp-review-grid">
             <div><h4 style="margin:6px 0">📝 表一｜計畫書</h4>
@@ -603,23 +773,21 @@
               ${pl["試行起"] ? `<p style="margin:4px 0"><strong>試行期間：</strong>${App.esc(pl["試行起"])} ～ ${App.esc(pl["試行迄"])}</p>` : ""}
               ${pl["記錄方式"].length ? `<p style="margin:4px 0"><strong>記錄方式：</strong>${pl["記錄方式"].map(App.esc).join("、")}</p>` : ""}
               <p style="margin:4px 0"><strong>護欄自檢：</strong>${pl["護欄自檢"].length}／5 ${pl["護欄自檢"].length === 5 ? "✅" : "⚠️"}</p>
-              ${p.plan_comment ? `<p class="meta" style="white-space:pre-line">👩‍🏫 計畫意見：${App.esc(p.plan_comment)}</p>` : ""}
+              ${p.plan_comment ? `<p class="tz-meta" style="white-space:pre-line">👩‍🏫 計畫意見：${App.esc(p.plan_comment)}</p>` : ""}
             </div>
             ${hasResult ? `<div><h4 style="margin:6px 0">📊 表二｜成果回報</h4>
               ${ppRows(rs, PP_RESULT)}
-              ${p.result_comment ? `<p class="meta" style="white-space:pre-line">👩‍🏫 成果回饋：${App.esc(p.result_comment)}</p>` : ""}
+              ${p.result_comment ? `<p class="tz-meta" style="white-space:pre-line">👩‍🏫 成果回饋：${App.esc(p.result_comment)}</p>` : ""}
             </div>` : ""}
           </div>
           ${stage ? `
-          <textarea class="pp-comment-input" rows="2" maxlength="800" placeholder="${stage === "plan" ? "理由／建議（修改、不通過必填；通過可不填）" : "理由／回饋（延長、未通過必填；通過可不填）"}"
-            style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:6px"></textarea>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <textarea class="pp-comment-input" rows="2" maxlength="800" placeholder="${stage === "plan" ? "理由／建議（修改、不通過必填；通過可不填）" : "理由／回饋（延長、未通過必填；通過可不填）"}"></textarea>
+          <div class="pp-decide-row">
             ${(stage === "plan"
-              ? [["通過", `✅ 通過（+${ppXp.plan}）`, "#d3f9d8", "#2b8a3e"], ["修改", "✏️ 修改後再交", "#fff3bf", "#8a6d00"], ["不通過", "❌ 不通過", "#ffe3e3", "#c92a2a"]]
-              : [["通過", `🏷️ 通過（+${ppXp.result}＋命名權）`, "#d3f9d8", "#2b8a3e"], ["延長", "⏳ 延長試行", "#fff3bf", "#8a6d00"], ["未通過", "❌ 未通過", "#ffe3e3", "#c92a2a"]]
-            ).map(([d, label, bg, fg]) => `<button class="badge pp-decide" data-id="${App.esc(p.id)}" data-stage="${stage}" data-decision="${d}"
-                data-seat="${p.seat}" data-name="${App.esc(pl["提案名稱"] || "未命名")}" data-paid="${stage === "plan" ? p.xp_plan : p.xp_result}"
-                style="cursor:pointer;border:none;background:${bg};color:${fg};padding:6px 12px">${label}</button>`).join("")}
+              ? [["通過", `✅ 通過（+${ppXp.plan}）`, "tz-ok"], ["修改", "✏️ 修改後再交", "tz-ghost"], ["不通過", "不通過", "tz-danger"]]
+              : [["通過", `🏷️ 通過（+${ppXp.result}＋命名權）`, "tz-ok"], ["延長", "⏳ 延長試行", "tz-ghost"], ["未通過", "未通過", "tz-danger"]]
+            ).map(([d, label, cls]) => `<button type="button" class="tz-btn ${cls} tz-sm pp-decide" data-id="${App.esc(p.id)}" data-stage="${stage}" data-decision="${d}"
+                data-seat="${p.seat}" data-name="${App.esc(pl["提案名稱"] || "未命名")}" data-paid="${stage === "plan" ? p.xp_plan : p.xp_result}">${label}</button>`).join("")}
           </div>` : ""}
         </details>`;
       }).join("");
@@ -651,17 +819,23 @@
       const box = document.getElementById("proposal-list");
       box.innerHTML = '<p class="empty-hint">載入中…</p>';
       const res = await api("proposal_list").catch(() => ({ ok: false }));
-      if (!res.ok) { box.innerHTML = `<p class="empty-hint">載入失敗：${App.esc(res.error || "連線問題（代理可能還沒升級到 v2.4）")}</p>`; return; }
+      if (!res.ok) {
+        box.innerHTML = `<p class="empty-hint">載入失敗：${App.esc(res.error || "連線問題（代理可能還沒升級到 v2.4）")}</p>`;
+        setCount("proposal", null); setBadge("proposal-badge", "");
+        return;
+      }
       ppItems = res.items;
       ppXp = { plan: res.xp_plan || 10, result: res.xp_result || 20 };
+      const n = ppItems.filter(p => PP_REVIEW.includes(p.status)).length;
+      setCount("proposal", n); setBadge("proposal-badge", n ? `待審 ${n}` : "");
       renderProposals();
     };
     const ppTabReview = document.getElementById("pp-tab-review");
     const ppTabAll = document.getElementById("pp-tab-all");
     const setPpView = view => {
       ppView = view;
-      ppTabReview.style.opacity = view === "review" ? "1" : ".75";
-      ppTabAll.style.opacity = view === "all" ? "1" : ".75";
+      ppTabReview.classList.toggle("on", view === "review");
+      ppTabAll.classList.toggle("on", view === "all");
       renderProposals();
     };
     ppTabReview.addEventListener("click", () => setPpView("review"));
@@ -682,6 +856,7 @@
     document.getElementById("logout").addEventListener("click", e => {
       e.preventDefault();
       sessionStorage.removeItem("teacherPw");
+      history.replaceState(null, "", location.pathname);
       renderLogin("已登出");
     });
   };

@@ -279,6 +279,8 @@
       if (!el) return;
       let sheets = [];
       try { sheets = (await App.fetchJSON("data/essay-sheets.json")).sheets || []; } catch { /* 下面顯示空 */ }
+      const cnt = document.getElementById("essay-count"); // 教師專區卡片標題列的篇數（FK 線 2026-12-16）
+      if (cnt) { cnt.textContent = `${sheets.length} 篇`; cnt.hidden = !sheets.length; }
       if (!sheets.length) { el.innerHTML = `<p class="empty-hint">還沒有已上線的作文說明單。</p>`; return; }
       if (!SORTERS[ui.sort]) ui.sort = "dateAsc";
       el.innerHTML = `<style>${CSS}</style>
