@@ -2458,6 +2458,14 @@ body.page-teacher main { max-width: 1180px; }
 .tz-fold.hot { background: #fff9f2; border-radius: 10px; padding: 8px; border-left: 4px solid var(--pc); }
 .tz-fold > summary { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; list-style: none; cursor: pointer; }
 .tz-fold > summary::-webkit-details-marker { display: none; }
+/* 兌換券持有中：一人一列（2026-12-16 版型 B） */
+.tz-toolbar input#pv-filter { width: 8.5em; }
+.pv-chips { flex: 1; display: flex; gap: 4px; flex-wrap: wrap; min-width: 150px; }
+.pv-chip { background: #f6f4ee; border-radius: 99px; padding: 2px 9px; font-size: .8rem; white-space: nowrap; }
+.pv-stu-body { padding: 4px 0 0 3.6em; }
+.pv-stu-body .tz-row:first-child { border-top: 0; }
+.pv-stu .tz-fold-hint { margin-left: 0; }
+@media (max-width: 560px) { .pv-stu-body { padding-left: 0; } }
 .tz-fold-hint { margin-left: auto; font-size: .8rem; color: var(--sky); white-space: nowrap; }
 .tz-fold-hint::after { content: attr(data-open); } .tz-fold[open] .tz-fold-hint::after { content: "收合 ▴"; }
 .tz-fold .pp-comment-input { width: 100%; padding: 8px; border: 2px solid var(--line); border-radius: 10px; margin-top: 6px; font: inherit; }
