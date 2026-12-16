@@ -162,7 +162,7 @@
               <strong>這裡即時生效</strong>，學生存摺要等按「立即更新班網」才會更新。</div>
             <div class="tz-toolbar">
               <div class="tz-seg"><button type="button" id="pv-tab-holding" class="on">🎟️ 持有中</button><button type="button" id="pv-tab-history">📜 使用歷史</button></div>
-              <input id="pv-filter" type="number" min="1" max="99" placeholder="座號篩選" aria-label="座號篩選" />
+              <input id="pv-filter" type="search" placeholder="座號或券名" aria-label="用座號或券名篩選" />
             </div>
             <div id="priv-list"><p class="empty-hint">載入中…</p></div>
           </section>
@@ -607,15 +607,19 @@
     let privView = "holding";
     let privItems = [];
     let privAll = false;
+    const privOpen = new Set(); // 持有中：已點開的座號（按完「使用」重新載入後仍保持展開）
     const privBox = () => document.getElementById("priv-list");
 
     const renderPrivs = () => {
       const box = privBox();
-      const seatFilter = Number(document.getElementById("pv-filter").value) || 0;
-      const items = (seatFilter ? privItems.filter(p => p.seat === seatFilter) : privItems)
-        .slice().sort((a, b) => a.seat - b.seat);
+      // 篩選：純數字＝座號（「7」「7號」），其他＝券名關鍵字（例：「午餐」）
+      const q = document.getElementById("pv-filter").value.trim();
+      const seatQ = /^\d+\s*號?$/.test(q) ? parseInt(q, 10) : 0;
+      const seatFilter = q ? 1 : 0; // 有篩選就全部列出、不折疊
+      const items = (q ? privItems.filter(p => seatQ ? p.seat === seatQ : String(p.item).includes(q)) : privItems)
+        .slice().sort((a, b) => a.seat - b.seat || String(a.got).localeCompare(String(b.got)));
       if (!items.length) {
-        box.innerHTML = `<p class="empty-hint">${seatFilter ? `座號 ${seatFilter} ` : ""}${
+        box.innerHTML = `<p class="empty-hint">${q ? `「${App.esc(q)}」` : ""}${
           privView === "holding" ? "目前沒有持有中的特權券" : "還沒有用完或作廢的特權券"}</p>`;
         return;
       }
@@ -630,7 +634,70 @@
         ].join("");
         return opts ? `<details class="tz-menu"><summary class="tz-btn tz-ghost tz-sm" aria-label="更多動作">⋯</summary><div class="tz-menu-list">${opts}</div></details>` : "";
       };
-      box.innerHTML = `
+      // 持有中：以學生為單位（老師 2026-12-16 選版型 B）——一人一列，收起時看券名摘要，點開才操作。
+      // 同一人同種券併成一行標「×N」；「使用一次」扣最早取得、現在能用的那張；「⋯」逐張列出（多張時標取得日）。
+      const holdingHTML = () => {
+        const bySeat = new Map();
+        items.forEach(p => {
+          if (!bySeat.has(p.seat)) bySeat.set(p.seat, new Map());
+          const g = bySeat.get(p.seat);
+          if (!g.has(p.item)) g.set(p.item, []);
+          g.get(p.item).push(p);
+        });
+        const d = p => App.fmtDateShort(String(p.got).slice(0, 10));
+        const canUse = p => p.remaining > 0 && p.item !== "創造提案權" && p.usable !== false;
+        const groupRow = ts => {
+          const p0 = ts[0], n = ts.length;
+          const rem = ts.reduce((k, p) => k + p.remaining, 0), tot = ts.reduce((k, p) => k + p.total, 0);
+          const target = ts.find(canUse);
+          const locked = !target && p0.item !== "創造提案權" ? ts.find(p => p.remaining > 0 && p.usable === false) : null;
+          const lastUsed = ts.map(p => p.last_used).filter(Boolean).sort().pop();
+          const logs = ts.map(p => p.log && p.log.split("\n")[0]).filter(Boolean);
+          const opts = ts.map(p => {
+            const tag = n > 1 ? `（${d(p)} 取得）` : "";
+            return [
+              p.used > 0 ? `<button type="button" class="pv-undo" data-id="${App.esc(p.page_id)}">↩️ 撤銷（按錯還原）${tag}</button>` : "",
+              p.remaining > 0 ? `<button type="button" class="pv-void" data-id="${App.esc(p.page_id)}">🚫 作廢（不退幣）${tag}</button>` : "",
+              p.remaining > 0 ? `<button type="button" class="pv-refund tz-danger-txt" data-id="${App.esc(p.page_id)}" data-price="${p.price}" data-seat="${p.seat}" data-item="${App.esc(p.item)}">💰 退費${tag}</button>` : "",
+            ].join("");
+          }).join("");
+          return `
+          <div class="tz-row">
+            <span class="what">${privIcon(p0.item)} ${App.esc(p0.item)}
+              ${n > 1 ? `<span class="tz-badge" style="background:#e7f1ff;color:#1864ab;font-weight:bold">×${n}</span>` : ""}
+              ${p0.category === "小物" ? `<span class="tz-badge" style="background:#fde7f3;color:#a61e69">小物</span>` : ""}
+              <small>剩 ${rem}/${tot} 次・取得 ${ts.map(d).join("、")}${lastUsed ? `・最近 ${App.fmtDateShort(lastUsed)}` : ""}</small>
+              ${p0.item === "創造提案權" ? `<small style="color:#5f3dc4">✏️ 學生開始線上填寫時自動核銷</small>` : ""}
+              ${p0.item === "命名權" ? `<small style="color:#6c3483">🏷️ 名字由學生自己取（提案表二的「命名候選」欄）；老師把名稱實際改到 Notion 之後再按「使用一次」核銷。</small>` : ""}
+              ${locked ? `<small class="tz-err">🔒 現在不能用：${App.esc(locked.reason || "")}</small>` : ""}
+              ${logs.map(l => `<small>${App.esc(l)}</small>`).join("")}</span>
+            <span class="acts">
+              ${target ? `<button type="button" class="tz-btn tz-ok tz-sm pv-use" data-id="${App.esc(target.page_id)}" data-item="${App.esc(target.item)}">✅ 使用一次</button>` : ""}
+              ${opts ? `<details class="tz-menu"><summary class="tz-btn tz-ghost tz-sm" aria-label="更多動作">⋯</summary><div class="tz-menu-list">${opts}</div></details>` : ""}
+            </span>
+          </div>`;
+        };
+        const openAll = privAll || !!q;
+        return `
+        <p class="tz-meta">目前 ${seats.size} 位同學持有 ${items.length} 張券、共 ${totalTickets} 次可用
+          ${q ? "" : `・<button type="button" class="tz-link" id="pv-expand">${privAll ? "全部收合 ▴" : "全部展開 ▾"}</button>`}</p>
+        ${[...bySeat].map(([seat, g]) => {
+          const groups = [...g.values()];
+          const cnt = groups.reduce((k, ts) => k + ts.length, 0);
+          const chips = groups.map(ts => {
+            const lock = !ts.some(canUse) && ts[0].item !== "創造提案權";
+            return `<span class="pv-chip">${privIcon(ts[0].item)} ${App.esc(String(ts[0].item).replace(/券$/, ""))}${ts.length > 1 ? ` ×${ts.length}` : ""}${lock ? " 🔒" : ""}</span>`;
+          }).join("");
+          return `
+          <details class="tz-fold pv-stu" data-seat="${seat}"${openAll || privOpen.has(seat) ? " open" : ""}>
+            <summary><span class="who">${pad2(seat)} 號</span><span class="pv-chips">${chips}</span>
+              <span class="tz-badge" style="background:#e7f1ff;color:#1864ab">${cnt} 張</span>
+              <span class="tz-fold-hint" data-open="展開 ▸"></span></summary>
+            <div class="pv-stu-body">${groups.map(groupRow).join("")}</div>
+          </details>`;
+        }).join("")}`;
+      };
+      box.innerHTML = privView === "holding" ? holdingHTML() : `
         <p class="tz-meta">${privView === "holding"
           ? `目前 ${seats.size} 位同學持有 ${items.length} 張券、共 ${totalTickets} 次可用`
           : `共 ${items.length} 筆`}</p>
@@ -655,6 +722,12 @@
           : privAll && items.length > PRIV_SHOW && !seatFilter ? `<p class="tz-more"><button type="button" class="tz-link" id="pv-more">收起 ▴</button></p>` : ""}`;
       const more = document.getElementById("pv-more");
       if (more) more.addEventListener("click", () => { privAll = !privAll; renderPrivs(); });
+      const expand = document.getElementById("pv-expand");
+      if (expand) expand.addEventListener("click", () => { privAll = !privAll; if (!privAll) privOpen.clear(); renderPrivs(); });
+      box.querySelectorAll(".pv-stu").forEach(el => el.addEventListener("toggle", () => {
+        const s = Number(el.dataset.seat);
+        if (el.open) privOpen.add(s); else privOpen.delete(s);
+      }));
 
       const act = async (btn, action, params, okMsg) => {
         btn.disabled = true; btn.textContent = "⏳";
