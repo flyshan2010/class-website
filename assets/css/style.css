@@ -603,6 +603,15 @@ main {
   .weekly-layout .weekly-aside .weekly-index { flex-direction: row; }
 }
 .weekly-index { display: flex; flex-wrap: wrap; gap: 8px; }
+.weekly-month { display: flex; align-items: flex-start; gap: 12px; margin-top: 8px; }
+.weekly-month-label { flex: 0 0 3.2em; padding-top: 6px; font-weight: 700; color: var(--purple); }
+.weekly-month .weekly-index { flex: 1; }
+@media (max-width: 480px) {
+  .weekly-month { flex-direction: column; gap: 4px; }
+  .weekly-month-label { flex: none; padding-top: 0; }
+  .weekly-month .weekly-index { flex: 0 0 auto; gap: 6px; }
+  .weekly-month .weekly-index a { padding: 5px 10px; font-size: 0.7778rem; }
+}
 .weekly-index a {
   padding: 6px 16px;
   border-radius: 999px;
