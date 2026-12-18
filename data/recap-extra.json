@@ -188,14 +188,26 @@
           "人際技巧": 3.9,
           "負責任決策": 3.8
         }
+      },
+      {
+        "week": 16,
+        "period": "四上第16週(12/14-12/18)",
+        "n": 27,
+        "avg": {
+          "自我覺察": 3.2,
+          "自我管理": 2.2,
+          "社會覺察": 3.8,
+          "人際技巧": 3.9,
+          "負責任決策": 3.7
+        }
       }
     ]
   },
   "economy": {
     "totals": {
-      "supply": 17610,
-      "txCount": 4918,
-      "spend": 15861
+      "supply": 18494,
+      "txCount": 5177,
+      "spend": 16681
     },
     "weeks": [
       {
@@ -366,12 +378,12 @@
       {
         "week": 16,
         "label": "四上第16週(12/14-12/18)",
-        "salary": 0,
-        "reward": 0,
-        "penalty": 0,
+        "salary": 1179,
+        "reward": 525,
+        "penalty": 275,
         "interest": 0,
-        "spend": 1115,
-        "spendCount": 17,
+        "spend": 1660,
+        "spendCount": 24,
         "adjust": 0
       }
     ]
