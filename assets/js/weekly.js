@@ -138,14 +138,43 @@
       </div>
     </section>`;
 
+  // 歷週索引：依月份分組＋短標籤「第16週 12/14-18」（老師 2026-12-18）
+  // 月份取該週起始日；標籤解析不出來就照原週次全名顯示，不吃掉任何一週
+  const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+  const cnNum = s => {
+    if (/^\d+$/.test(s)) return +s;
+    const m = s.match(/^([一二三四五六七八九])?十([一二三四五六七八九])?$/);
+    if (m) return (m[1] ? CN[m[1]] : 1) * 10 + (m[2] ? CN[m[2]] : 0);
+    return CN[s] || 0;
+  };
+  const shortLabel = w => {
+    const t = w.week || "";
+    const n = (t.match(/第([0-9一二三四五六七八九十]+)週/) || [])[1];
+    const r = t.match(/[(（](\d+)\/(\d+)-(\d+)\/(\d+)[)）]/);
+    if (!n || !r || !cnNum(n)) return { month: "", text: t };
+    const range = r[1] === r[3] ? `${r[1]}/${r[2]}-${r[4]}` : `${r[1]}/${r[2]}-${r[3]}/${r[4]}`;
+    return { month: r[1], text: `第${cnNum(n)}週 ${range}` };
+  };
+  const indexHtml = () => {
+    const groups = [];
+    data.forEach((w, i) => {
+      const { month, text } = shortLabel(w);
+      let g = groups[groups.length - 1];
+      if (!g || g.month !== month) groups.push(g = { month, items: [] });
+      g.items.push(`<a href="#w${i}" title="${App.esc(w.week)}">${App.esc(text)}</a>`);
+    });
+    return groups.map(g => `<div class="weekly-month">
+        <span class="weekly-month-label">${g.month ? g.month + "月" : "其他"}</span>
+        <div class="weekly-index">${g.items.join("")}</div>
+      </div>`).join("");
+  };
+
   document.getElementById("main").innerHTML = `
     <h2 class="page-title"><span class="dot"></span>📰 班級週報</h2>
     ${data.length ? `
     <div class="card weekly-nav" style="border-top-color:var(--purple)">
       <strong>歷週索引：</strong>
-      <div class="weekly-index" style="margin-top:6px">
-        ${data.map((w, i) => `<a href="#w${i}">${App.esc(w.week)}</a>`).join("")}
-      </div>
+      ${indexHtml()}
     </div>
     <div class="weekly-main">${data.map(poster).join("")}</div>
     ` : '<p class="empty-hint">第一期週報即將出刊，敬請期待！</p>'}`;
