@@ -603,27 +603,34 @@ main {
   .weekly-layout .weekly-aside .weekly-index { flex-direction: row; }
 }
 .weekly-index { display: flex; flex-wrap: wrap; gap: 8px; }
-/* 歷週索引方案 C（2026-12-18）：最新一期按鈕＋往期週次小圓；下方一次只顯示一期 */
-.wk-latest {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 16px; border-radius: 14px; background: var(--purple); color: #fff; margin-bottom: 12px;
+/* 歷週索引方案 A（2026-12-18）：依月份分列的週次小方格；下方一次只顯示一期 */
+.wk-index-title { font-weight: 700; margin: 0 0 8px; }
+.wk-index-title span { margin-left: 10px; font-weight: 400; font-size: 0.7778rem; color: var(--ink-soft); }
+.wk-month-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.wk-month-row:first-of-type { border-top: 0; }
+.wk-month-row .m { flex: 0 0 2.6em; font-size: 0.8333rem; color: var(--ink-soft); }
+.wk-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.wk-tile {
+  position: relative; min-width: 58px; padding: 5px 8px 4px; border-radius: 10px; text-align: center; white-space: nowrap;
+  background: #f3effd; line-height: 1.15; border: 2px solid transparent;
 }
-.wk-latest:hover { text-decoration: none; filter: brightness(1.08); }
-.wk-latest b { font-size: 1rem; white-space: nowrap; }
-@media (max-width: 480px) { .wk-latest { padding: 10px 12px; } .wk-latest b { font-size: 0.9444rem; } .wk-latest span { font-size: 0.7778rem; } }
-.wk-latest span { font-size: 0.8333rem; opacity: .9; white-space: nowrap; }
-.wk-latest.is-active { box-shadow: 0 0 0 3px rgba(95, 39, 205, .22); }
-.wk-past-title { font-size: 0.7778rem; color: var(--ink-soft); margin: 0 0 6px; }
-.wk-past { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.wk-past-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.wk-past-group .m { font-size: 0.7222rem; color: var(--ink-soft); margin-right: 2px; }
-.wk-dot {
-  min-width: 32px; height: 32px; padding: 0 6px; border-radius: 999px;
-  display: inline-grid; place-items: center;
-  background: #f3effd; color: var(--purple); font-weight: 700; font-size: 0.8333rem;
+.wk-tile b { display: block; font-size: 1.0556rem; color: var(--purple); }
+.wk-tile b.wk-tile-wide { font-size: 0.7778rem; padding: 4px 2px; }
+.wk-tile small { display: block; font-size: 0.6667rem; color: var(--ink-soft); }
+.wk-tile i {
+  position: absolute; top: -8px; right: -6px; padding: 0 5px; border-radius: 999px;
+  background: var(--pink); color: #fff; font-style: normal; font-size: 0.6111rem; line-height: 1.5;
 }
-.wk-dot:hover { background: var(--purple); color: #fff; text-decoration: none; }
-.wk-dot.is-active { background: var(--purple); color: #fff; }
+.wk-tile:hover { text-decoration: none; border-color: var(--purple); }
+.wk-tile.is-active { background: var(--purple); }
+.wk-tile.is-active b, .wk-tile.is-active small { color: #fff; }
+@media (max-width: 480px) {
+  .wk-index-title span { display: block; margin: 2px 0 0; }
+  .wk-month-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .wk-tile { min-width: 0; padding: 4px 6px 3px; }
+  .wk-tiles { gap: 6px 5px; }
+  .wk-tile small { font-size: 0.6111rem; }
+}
 .wk-pager { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0 4px; }
 .wk-pager a {
   padding: 8px 16px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow);

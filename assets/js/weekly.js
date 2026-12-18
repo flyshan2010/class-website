@@ -138,7 +138,7 @@
       </div>
     </section>`;
 
-  // 歷週索引（方案 C，老師 2026-12-18）：最新一期一條醒目按鈕＋往期週次小圓（依月份）
+  // 歷週索引（方案 A，老師 2026-12-18）：依月份分列的週次小方格，大字週次＋小字日期
   // 週次解析不出來就照原週次全名顯示，不吃掉任何一週
   const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
   const cnNum = s => {
@@ -154,18 +154,22 @@
     if (!n || !r || !cnNum(n)) return { month: "", n: "", short: t, full: "" };
     return { month: r[1], n: cnNum(n), short: `第${cnNum(n)}週`, full: `${r[1]}/${r[2]}-${r[3]}/${r[4]}` };
   };
+  const rangeShort = full => {
+    const m = full.match(/^(\d+)\/(\d+)-(\d+)\/(\d+)$/);
+    return !m ? full : m[1] === m[3] ? `${m[1]}/${m[2]}-${m[4]}` : full;
+  };
   const indexHtml = () => {
-    const [latest, ...past] = data.map((w, i) => ({ i, w, ...shortLabel(w) }));
     const groups = [];
-    past.forEach(it => {
+    data.map((w, i) => ({ i, w, ...shortLabel(w) })).forEach(it => {
       let g = groups[groups.length - 1];
       if (!g || g.month !== it.month) groups.push(g = { month: it.month, items: [] });
       g.items.push(it);
     });
-    const dot = it => `<a class="wk-dot${it.n ? "" : " wk-dot-wide"}" href="#w${it.i}" data-wi="${it.i}" title="${App.esc(it.w.week)}">${it.n || App.esc(it.short)}</a>`;
-    return `<a class="wk-latest" href="#w0" data-wi="0"><b>📰 最新：${App.esc(latest.short)}</b><span>${App.esc(latest.full)} ›</span></a>`
-      + (past.length ? `<p class="wk-past-title">往期週報（點週次）</p>
-      <div class="wk-past">${groups.map(g => `<div class="wk-past-group">${g.month ? `<span class="m">${g.month}月</span>` : ""}${g.items.map(dot).join("")}</div>`).join("")}</div>` : "");
+    const tile = it => `<a class="wk-tile${it.i === 0 ? " wk-tile-latest" : ""}" href="#w${it.i}" data-wi="${it.i}" title="${App.esc(it.w.week)}">`
+      + (it.n ? `<b>${it.n}</b><small>${App.esc(rangeShort(it.full))}</small>` : `<b class="wk-tile-wide">${App.esc(it.short)}</b>`)
+      + (it.i === 0 ? `<i>最新</i>` : "") + `</a>`;
+    return `<p class="wk-index-title">歷週索引<span>點週次切換・紫色＝正在看的那一期</span></p>`
+      + groups.map(g => `<div class="wk-month-row"><span class="m">${g.month ? `${g.month}月` : ""}</span><div class="wk-tiles">${g.items.map(tile).join("")}</div></div>`).join("");
   };
 
   document.getElementById("main").innerHTML = `
