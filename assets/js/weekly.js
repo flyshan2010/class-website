@@ -138,8 +138,8 @@
       </div>
     </section>`;
 
-  // 歷週索引：依月份分組＋短標籤「第16週 12/14-18」（老師 2026-12-18）
-  // 月份取該週起始日；標籤解析不出來就照原週次全名顯示，不吃掉任何一週
+  // 歷週索引（方案 C，老師 2026-12-18）：最新一期一條醒目按鈕＋往期週次小圓（依月份）
+  // 週次解析不出來就照原週次全名顯示，不吃掉任何一週
   const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
   const cnNum = s => {
     if (/^\d+$/.test(s)) return +s;
@@ -151,32 +151,30 @@
     const t = w.week || "";
     const n = (t.match(/第([0-9一二三四五六七八九十]+)週/) || [])[1];
     const r = t.match(/[(（](\d+)\/(\d+)-(\d+)\/(\d+)[)）]/);
-    if (!n || !r || !cnNum(n)) return { month: "", text: t };
-    const range = r[1] === r[3] ? `${r[1]}/${r[2]}-${r[4]}` : `${r[1]}/${r[2]}-${r[3]}/${r[4]}`;
-    return { month: r[1], text: `第${cnNum(n)}週 ${range}` };
+    if (!n || !r || !cnNum(n)) return { month: "", n: "", short: t, full: "" };
+    return { month: r[1], n: cnNum(n), short: `第${cnNum(n)}週`, full: `${r[1]}/${r[2]}-${r[3]}/${r[4]}` };
   };
   const indexHtml = () => {
+    const [latest, ...past] = data.map((w, i) => ({ i, w, ...shortLabel(w) }));
     const groups = [];
-    data.forEach((w, i) => {
-      const { month, text } = shortLabel(w);
+    past.forEach(it => {
       let g = groups[groups.length - 1];
-      if (!g || g.month !== month) groups.push(g = { month, items: [] });
-      g.items.push(`<a href="#w${i}" title="${App.esc(w.week)}">${App.esc(text)}</a>`);
+      if (!g || g.month !== it.month) groups.push(g = { month: it.month, items: [] });
+      g.items.push(it);
     });
-    return groups.map(g => `<div class="weekly-month">
-        <span class="weekly-month-label">${g.month ? g.month + "月" : "其他"}</span>
-        <div class="weekly-index">${g.items.join("")}</div>
-      </div>`).join("");
+    const dot = it => `<a class="wk-dot${it.n ? "" : " wk-dot-wide"}" href="#w${it.i}" data-wi="${it.i}" title="${App.esc(it.w.week)}">${it.n || App.esc(it.short)}</a>`;
+    return `<a class="wk-latest" href="#w0" data-wi="0"><b>📰 最新：${App.esc(latest.short)}</b><span>${App.esc(latest.full)} ›</span></a>`
+      + (past.length ? `<p class="wk-past-title">往期週報（點週次）</p>
+      <div class="wk-past">${groups.map(g => `<div class="wk-past-group">${g.month ? `<span class="m">${g.month}月</span>` : ""}${g.items.map(dot).join("")}</div>`).join("")}</div>` : "");
   };
 
   document.getElementById("main").innerHTML = `
     <h2 class="page-title"><span class="dot"></span>📰 班級週報</h2>
     ${data.length ? `
     <div class="card weekly-nav" style="border-top-color:var(--purple)">
-      <strong>歷週索引：</strong>
       ${indexHtml()}
     </div>
-    <div class="weekly-main">${data.map(poster).join("")}</div>
+    <div class="weekly-main" id="weekly-main"></div>
     ` : '<p class="empty-hint">第一期週報即將出刊，敬請期待！</p>'}`;
 
   // 等比縮放：畫布固定 1280×720，依容器寬度縮放，版面永遠一致
@@ -223,29 +221,48 @@
   };
 
   const relayout = () => { fitStages(); fitText(); };
-  relayout();
-  // 版面／字體載入完成後寬度才會定案，用 ResizeObserver 盯住，避免一次性計算算到舊寬度
-  if (window.ResizeObserver) {
-    const ro = new ResizeObserver(relayout);
-    document.querySelectorAll(".wk-stage").forEach(s => ro.observe(s));
-  }
+
+  // 一次只顯示一期（老師 2026-12-18）：網址 #wN 決定顯示哪一期，預設最新一期 w0；
+  // 每次切換都重畫海報，所以尺寸監看、圖片載入、作品摺疊的事件要跟著重新綁定
+  const mainEl = document.getElementById("weekly-main");
+  const obs = window.ResizeObserver ? new ResizeObserver(relayout) : null;
+  const current = () => {
+    const m = location.hash.match(/^#w(\d+)$/);
+    const i = m ? +m[1] : 0;
+    return i < data.length ? i : 0;
+  };
+  const pager = i => {
+    const lbl = j => App.esc(shortLabel(data[j]).short);
+    const prev = i < data.length - 1 ? `<a class="wk-pager-prev" href="#w${i + 1}">‹ 上一期｜${lbl(i + 1)}</a>` : "<span></span>";
+    const next = i > 0 ? `<a class="wk-pager-next" href="#w${i - 1}">${i === 1 ? "最新一期" : "下一期"}｜${lbl(i - 1)} ›</a>` : "<span></span>";
+    return `<nav class="wk-pager">${prev}${next}</nav>`;
+  };
+  const show = scroll => {
+    if (!mainEl) return;
+    const i = current();
+    mainEl.innerHTML = poster(data[i], i) + (data.length > 1 ? pager(i) : "");
+    document.querySelectorAll(".weekly-nav [data-wi]").forEach(a => a.classList.toggle("is-active", +a.dataset.wi === i));
+    relayout();
+    if (obs) {
+      obs.disconnect();
+      mainEl.querySelectorAll(".wk-stage, .wk-poster").forEach(el => obs.observe(el));
+    }
+    mainEl.querySelectorAll(".wk-photos img").forEach(img => img.addEventListener("load", relayout));
+    // 摺疊作品展開／收合會改變海報高度；Safari 展開後高度較晚定案，點擊後再補算數次
+    mainEl.querySelectorAll(".wk-essay-fold").forEach(d => {
+      d.addEventListener("toggle", relayout);
+      d.querySelector("summary").addEventListener("click", () => {
+        [0, 100, 400, 1000].forEach(ms => setTimeout(relayout, ms));
+      });
+    });
+    if (scroll) mainEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  show(/^#w\d+$/.test(location.hash));
+  addEventListener("hashchange", () => show(true));
   addEventListener("resize", relayout);
   // 海報版 ↔ 堆疊版切換的明確觸發點（只靠 resize 事件在某些情況不會補算）
   matchMedia("(max-width: 719px)").addEventListener("change", relayout);
   if (document.fonts?.ready) document.fonts.ready.then(relayout);
-  document.querySelectorAll(".wk-photos img").forEach(img => img.addEventListener("load", relayout));
-  // 摺疊作品展開／收合會改變海報高度；stage 高度是 JS 算的，必須在此重算，否則內容被截掉
-  // 某些瀏覽器（Safari）展開後內容高度要晚一點才定案、toggle 事件也可能先於排版：點擊後再補算數次，並直接盯海報本身的尺寸
-  document.querySelectorAll(".wk-essay-fold").forEach(d => {
-    d.addEventListener("toggle", relayout);
-    d.querySelector("summary").addEventListener("click", () => {
-      [0, 100, 400, 1000].forEach(ms => setTimeout(relayout, ms));
-    });
-  });
-  if (window.ResizeObserver) {
-    const po = new ResizeObserver(relayout);
-    document.querySelectorAll(".wk-poster").forEach(el => po.observe(el));
-  }
 
   document.getElementById("main").addEventListener("click", e => {
     if (e.target.tagName !== "IMG") return;

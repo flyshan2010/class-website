@@ -603,15 +603,33 @@ main {
   .weekly-layout .weekly-aside .weekly-index { flex-direction: row; }
 }
 .weekly-index { display: flex; flex-wrap: wrap; gap: 8px; }
-.weekly-month { display: flex; align-items: flex-start; gap: 12px; margin-top: 8px; }
-.weekly-month-label { flex: 0 0 3.2em; padding-top: 6px; font-weight: 700; color: var(--purple); }
-.weekly-month .weekly-index { flex: 1; }
-@media (max-width: 480px) {
-  .weekly-month { flex-direction: column; gap: 4px; }
-  .weekly-month-label { flex: none; padding-top: 0; }
-  .weekly-month .weekly-index { flex: 0 0 auto; gap: 6px; }
-  .weekly-month .weekly-index a { padding: 5px 10px; font-size: 0.7778rem; }
+/* 歷週索引方案 C（2026-12-18）：最新一期按鈕＋往期週次小圓；下方一次只顯示一期 */
+.wk-latest {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 16px; border-radius: 14px; background: var(--purple); color: #fff; margin-bottom: 12px;
 }
+.wk-latest:hover { text-decoration: none; filter: brightness(1.08); }
+.wk-latest b { font-size: 1rem; white-space: nowrap; }
+@media (max-width: 480px) { .wk-latest { padding: 10px 12px; } .wk-latest b { font-size: 0.9444rem; } .wk-latest span { font-size: 0.7778rem; } }
+.wk-latest span { font-size: 0.8333rem; opacity: .9; white-space: nowrap; }
+.wk-latest.is-active { box-shadow: 0 0 0 3px rgba(95, 39, 205, .22); }
+.wk-past-title { font-size: 0.7778rem; color: var(--ink-soft); margin: 0 0 6px; }
+.wk-past { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.wk-past-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.wk-past-group .m { font-size: 0.7222rem; color: var(--ink-soft); margin-right: 2px; }
+.wk-dot {
+  min-width: 32px; height: 32px; padding: 0 6px; border-radius: 999px;
+  display: inline-grid; place-items: center;
+  background: #f3effd; color: var(--purple); font-weight: 700; font-size: 0.8333rem;
+}
+.wk-dot:hover { background: var(--purple); color: #fff; text-decoration: none; }
+.wk-dot.is-active { background: var(--purple); color: #fff; }
+.wk-pager { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0 4px; }
+.wk-pager a {
+  padding: 8px 16px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow);
+  color: var(--purple); font-weight: 700; font-size: 0.8889rem;
+}
+.wk-pager a:hover { text-decoration: none; background: #f3effd; }
 .weekly-index a {
   padding: 6px 16px;
   border-radius: 999px;
