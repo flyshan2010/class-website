@@ -184,6 +184,8 @@ export function contentFromRecords(recs) {
 export const SEL_ABILITIES = ["自我覺察", "自我管理", "社會覺察", "人際技巧", "負責任決策"];
 const SEL_CATS = ["生活指導", "人際互動", "生活技能", "亮點"];
 const ACADEMIC = ["國語", "數學", "社會", "英語", "自然"]; // 亮點類這些科目＝課業，不算 SEL
+const ACADEMIC_DESC = ["成績優異", "期中考", "期末考", "普測", "小考"]; // 科目空白但內容是課業（f56 第 9、11 週真資料）
+const CLASS_AWARD = ["全班", "榮譽競賽"]; // 全班一起得的獎（生活榮譽競賽）不是個人表現，正式報告也沒算（f56 第 1、10、12 週）
 const REFLECT = ["說出感受", "反省", "承認錯誤"];
 const CARE = ["幫助", "協助", "同理", "關心", "安慰"];
 const OWN = ["主動承擔", "修復", "選擇"];
@@ -198,7 +200,7 @@ export function selAbilities(r, opt = V11) {
   if (r.category === "作業") return opt.hwMakeup && r.pn === "＋" && r.desc.includes(HW_MAKEUP) ? ["自我覺察"] : [];
   const cat = has(r, HELP) ? "人際互動" : r.category; // 老師 09-25：協助發作業／協助老師歸人際互動
   if (!SEL_CATS.includes(cat)) return [];
-  if (cat === "亮點") return ACADEMIC.includes(subjectKey(r.subject)) ? [] : ["自我覺察"];
+  if (cat === "亮點") return ACADEMIC.includes(subjectKey(r.subject)) || has(r, ACADEMIC_DESC) || has(r, CLASS_AWARD) ? [] : ["自我覺察"];
   const out = [];
   if (cat === "人際互動") { out.push("人際技巧"); if (has(r, CARE)) out.push("社會覺察"); }
   else if (cat === "生活技能" || has(r, SUPPORT)) out.push("負責任決策");
