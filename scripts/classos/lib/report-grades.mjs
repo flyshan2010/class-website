@@ -181,6 +181,9 @@ export function contentFromRecords(recs) {
 //   ② 整週好習慣算正向：本週沒有任何沒潔牙＝自我管理 +1 級（+0.5 分）、本週沒有遲到＝再 +1 級；整週請假不給。
 //   ③「作業補交完成」（檢核台正向）算自我覺察 +1 級（察覺自己沒做到並補上）。
 // 補刷不加分：檢核台補刷完點 ✓＝視同有潔牙，不留紀錄，系統分不出來（routine.js 2026-09-12 起兩態）。
+// 老師 2026-12-19 再定歸類：生活指導（到校、作業清點、潔牙）＝自我管理；生活技能（打掃、午餐）＝負責任決策。
+//   作業清點的紀錄類別是「作業」：未交、沒訂正等負向每筆 −1 級；本週有「作業完成」且沒有任何作業負向＝整週好習慣 +1 級。
+//   「作業完成」每天一筆是本分，不逐筆加（逐筆加全班都會滿分）。
 export const SEL_ABILITIES = ["自我覺察", "自我管理", "社會覺察", "人際技巧", "負責任決策"];
 const SEL_CATS = ["生活指導", "人際互動", "生活技能", "亮點"];
 const ACADEMIC = ["國語", "數學", "社會", "英語", "自然"]; // 亮點類這些科目＝課業，不算 SEL
@@ -192,12 +195,16 @@ const OWN = ["主動承擔", "修復", "選擇"];
 const SUPPORT = ["打掃支援", "午餐支援"];             // SKILL：支援＝負責任決策 +0.5
 const HW_MAKEUP = "作業補交完成";
 const LEAVE = "到校請假";
-const V11 = { dedupeTeeth: true, weeklyHabits: true, hwMakeup: true };
+const V11 = { dedupeTeeth: true, weeklyHabits: true, hwMakeup: true, hwSelf: true };
+const hwNeg = r => r.category === "作業" && r.pn === "－" && !SETTLE.test(r.desc);
 
 /** 一筆紀錄歸入哪些能力（空陣列＝不計）。 */
 export function selAbilities(r, opt = V11) {
   if (!r.pn || SETTLE.test(r.desc)) return [];
-  if (r.category === "作業") return opt.hwMakeup && r.pn === "＋" && r.desc.includes(HW_MAKEUP) ? ["自我覺察"] : [];
+  if (r.category === "作業") {
+    if (r.pn === "＋") return opt.hwMakeup && r.desc.includes(HW_MAKEUP) ? ["自我覺察"] : [];
+    return opt.hwSelf ? ["自我管理"] : [];                 // 作業清點負向（未交、沒訂正、甲下）
+  }
   const cat = has(r, HELP) ? "人際互動" : r.category; // 老師 09-25：協助發作業／協助老師歸人際互動
   if (!SEL_CATS.includes(cat)) return [];
   if (cat === "亮點") return ACADEMIC.includes(subjectKey(r.subject)) || has(r, ACADEMIC_DESC) || has(r, CLASS_AWARD) ? [] : ["自我覺察"];
@@ -237,6 +244,7 @@ export function sel(recs, days, prev = {}, opt = V11) {
     if (days.some(d => !leave.has(d))) {
       if (!inWeek.some(r => r.pn === "－" && has(r, TEETH))) habits.push("本週天天潔牙");
       if (!inWeek.some(r => r.pn === "－" && has(r, LATE))) habits.push("本週天天準時到校");
+      if (opt.hwSelf && inWeek.some(r => r.category === "作業" && r.desc === "作業完成") && !inWeek.some(hwNeg)) habits.push("本週作業都交齊");
       for (const _ of habits) add("自我管理", 1);
     }
   }
