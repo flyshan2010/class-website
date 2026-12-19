@@ -9,9 +9,11 @@
  *   ③ 有整週好習慣的學生，SEL 觀察有寫到（潔牙／準時／作業交齊）
  * ⓪ 同一套「程式判、報告照抄」的四等第＋生活技能分數照抄率（看備料與照抄這兩段平常穩不穩；期考週內容評量改看成績庫，不比）
  * week 填「近N週」＝最近 N 個已結束的週次各驗一次。
+ * 指紋：程式算的全班五能力分數（座號由小到大）做 sha256 前 12 碼，本機重產的結果算同一個指紋就能比，不必把分數印出來。
  * 永遠只讀（只 import queryAll）。⚠️ PUBLIC repo：只印週次、人數與筆數，不印座號、姓名、事件描述。
  */
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { queryAll, DS } from "./lib/notion.mjs";
 import { weekDays, sel, gradeStudent, SEL_ABILITIES } from "./lib/report-grades.mjs";
 
@@ -56,12 +58,13 @@ for (const W of targets) {
   let noReport = 0, noPrev = 0, cells = 0, same = 0, gCells = 0, gSame = 0;
   const diff = Object.fromEntries(SEL_ABILITIES.map(a => [a, 0])), gDiff = Object.fromEntries([...GRADE_KEYS, "生活技能分數"].map(k => [k, 0]));
   let carryCells = 0, carryOk = 0, habitStu = 0, habitCited = 0, habitMiss = 0, lateRecs = 0, gBadStu = 0, gBadLate = 0;
-  const habitCount = {};
+  const habitCount = {}, fp = [];
   for (const s of roster) {
     const recs = logs.filter(p => rel(p, "學生").includes(s.id)).map(rec);
     const prev = scores(repOf(prevW?.標籤, s.id));
     if (!prev) noPrev++;
     const mine = sel(recs, days, prev ?? {});
+    fp.push([s.seat, mine.分數]);
     // 沒計入項目的能力＝程式用上週分數（或 3）；上週分數故意設成 99 再跑一次，回 99 的就是沒計入項目
     const probe = sel(recs, days, Object.fromEntries(SEL_ABILITIES.map(a => [a, 99])));
     const rp = repOf(label, s.id), act = scores(rp);
@@ -94,5 +97,8 @@ for (const W of targets) {
   console.log(`⓪ 四等第＋生活技能照抄：${ok(gCells > 0 && gSame === gCells)} ${gSame}/${gCells} 格相同｜不同：` + Object.entries(gDiff).map(([k, v]) => `${k} ${v}`).join("、") + `｜查無本週報告 ${noReport} 位｜報告建好後才補登 ${lateRecs} 筆；等第不同的 ${gBadStu} 位中有補登 ${gBadLate} 位`);
   console.log(`① SEL 分數照抄：${ok(cells > 0 && same === cells)} ${same}/${cells} 格相同｜不同：` + SEL_ABILITIES.map(a => `${a} ${diff[a]}`).join("、"));
   console.log(`② 上週分數：${ok(noPrev === 0 && carryOk === carryCells)} 查無上週五能力分數 ${noPrev} 位｜沒計入項目而沿用上週的 ${carryCells} 格，報告＝上週 ${carryOk} 格`);
+  fp.sort((a, b) => a[0] - b[0]);
+  const h = x => createHash("sha256").update(x).digest("hex").slice(0, 12);
+  console.log(`🔑 程式指紋：全部 ${h(fp.map(([k, v]) => `${k}:${SEL_ABILITIES.map(a => v[a]).join(",")}`).join(";"))}｜` + SEL_ABILITIES.map(a => `${a} ${h(fp.map(([, v]) => v[a]).join(""))}`).join("、"));
   console.log(`③ 整週好習慣：${ok(habitStu > 0 && habitMiss === 0)} 有好習慣 ${habitStu} 位（${Object.entries(habitCount).map(([k, v]) => `${k} ${v}`).join("、") || "無"}）｜SEL 觀察有寫到 ${habitCited} 位、沒寫到 ${habitMiss} 位`);
 }
