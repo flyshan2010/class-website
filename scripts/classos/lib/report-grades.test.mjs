@@ -223,3 +223,11 @@ test("SEL：打掃、午餐（生活技能）歸負責任決策", () => {
   assert.equal(S([R(MON, "生活技能", "＋", 1, "午餐支援")]).負責任決策, 4);
   assert.equal(S([R(MON, "生活技能", "－", 1, "打掃未達標")]).自我管理, 4);  // 不影響自我管理
 });
+
+test("SEL：生活技能裡的抽屜、桌面（管自己東西）歸自我管理；餐車桌面仍歸負責任決策", () => {
+  const n = (desc, pn = "＋") => selAbilities({ category: "生活技能", subject: null, pn, level: null, desc });
+  assert.deepEqual(n("抽屜擺放整齊"), ["自我管理"]);
+  assert.deepEqual(n("桌面未整理", "－"), ["自我管理"]);
+  assert.deepEqual(n("吃完後帶大家把餐車桌面整理乾淨"), ["負責任決策"]);
+  assert.deepEqual(n("打掃未達標", "－"), ["負責任決策"]);
+});

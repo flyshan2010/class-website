@@ -182,6 +182,7 @@ export function contentFromRecords(recs) {
 //   ③「作業補交完成」（檢核台正向）算自我管理 +1 級（老師同日改裁定：原本算自我覺察，改歸作業清點＝自我管理）。
 // 補刷不加分：檢核台補刷完點 ✓＝視同有潔牙，不留紀錄，系統分不出來（routine.js 2026-09-12 起兩態）。
 // 老師 2026-12-19 再定歸類：生活指導（到校、作業清點、潔牙）＝自我管理；生活技能（打掃、午餐）＝負責任決策。
+//   例外：生活技能裡管自己東西的（抽屜擺放整齊、桌面未整理）＝自我管理；「餐車桌面」是午餐服務，仍算負責任決策。
 //   作業清點的紀錄類別是「作業」：未交、沒訂正等負向每筆 −1 級；本週有「作業完成」且沒有任何作業負向＝整週好習慣 +1 級。
 //   「作業完成」每天一筆是本分，不逐筆加（逐筆加全班都會滿分）。
 export const SEL_ABILITIES = ["自我覺察", "自我管理", "社會覺察", "人際技巧", "負責任決策"];
@@ -193,6 +194,7 @@ const REFLECT = ["說出感受", "反省", "承認錯誤"];
 const CARE = ["幫助", "協助", "同理", "關心", "安慰"];
 const OWN = ["主動承擔", "修復", "選擇"];
 const SUPPORT = ["打掃支援", "午餐支援"];             // SKILL：支援＝負責任決策 +0.5
+const PERSONAL = /抽屜|(?<!餐車)桌面/;               // 老師 2026-12-19：生活技能裡管自己東西的（抽屜擺放整齊、桌面未整理）改算自我管理
 const HW_MAKEUP = "作業補交完成";
 const LEAVE = "到校請假";
 const V11 = { dedupeTeeth: true, weeklyHabits: true, hwMakeup: true, hwSelf: true };
@@ -210,7 +212,7 @@ export function selAbilities(r, opt = V11) {
   if (cat === "亮點") return ACADEMIC.includes(subjectKey(r.subject)) || has(r, ACADEMIC_DESC) || has(r, CLASS_AWARD) ? [] : ["自我覺察"];
   const out = [];
   if (cat === "人際互動") { out.push("人際技巧"); if (has(r, CARE)) out.push("社會覺察"); }
-  else if (cat === "生活技能" || has(r, SUPPORT)) out.push("負責任決策");
+  else if ((cat === "生活技能" && !PERSONAL.test(r.desc)) || has(r, SUPPORT)) out.push("負責任決策");
   else { out.push("自我管理"); if (has(r, OWN)) out.push("負責任決策"); }
   if (has(r, REFLECT)) out.push("自我覺察");
   return out;
