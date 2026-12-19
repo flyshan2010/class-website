@@ -1,5 +1,5 @@
 /**
- * 全班潔牙達成率（老師 2026-12-19 定：一週 ≥80% → 在學每人 +5 幣；第一版只試算、不入帳，U44）。
+ * 全班潔牙達成率（老師 2026-12-19 定：一週 ≥75% → 在學每人 +5 幣；原 80%，同日改 75%；第一版只試算、不入帳，U44）。
  * 週結試算 f24 與歷史試算 f58 共用這一支（U83：同一套判斷只寫一處）。
  *   沒潔牙＝該生當天有負向紀錄、描述含「潔牙」或「含氟」（含氟日檢核台只出含氟卡＝當天的潔牙，
  *          class-manager routine.js；不算進來的話含氟日會變成全班 100%）。同一人同一天只算一次
@@ -7,7 +7,7 @@
  *   應潔牙＝在學人數 × 工作日 −「到校請假」的人次。
  * 紀錄格式：{ date: "YYYY-MM-DD", pn: "＋"|"－"|"中性", desc, students: [學生頁 id] }
  */
-export const TEETH_TARGET = 80, TEETH_PAY = 5;
+export const TEETH_TARGET = 75, TEETH_PAY = 5;
 
 export function classTeethRate(recs, rosterIds, days) {
   const inRoster = new Set(rosterIds), dayset = new Set(days);

@@ -18,9 +18,9 @@ test("潔牙達成率：同人同天兩筆只算一次、請假不算應潔牙�
   assert.equal(pct(r.rate), "85.7%"); assert.equal(r.hit, true);
 });
 
-test("潔牙達成率：剛好 80% 達標、79.x% 不達標", () => {
-  const ids = ["a", "b", "c", "d", "e"];
-  const five = ids.map((s, i) => R(D[i], "－", "沒潔牙", s));
-  assert.equal(classTeethRate(five, ids, D).hit, true);            // 1−5/25＝80%
+test("潔牙達成率：剛好 75% 達標、70% 不達標", () => {
+  const ids = ["a", "b", "c", "d"];
+  const five = D.slice(0, 5).map((d, i) => R(d, "－", "沒潔牙", ids[i % 4]));
+  assert.equal(classTeethRate(five, ids, D).hit, true);            // 1−5/20＝75%
   assert.equal(classTeethRate([...five, R(D[0], "－", "沒潔牙", "b")], ids, D).hit, false);
 });
