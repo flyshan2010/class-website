@@ -179,6 +179,10 @@ test("SEL 映射：亮點分課業／非課業、人際協助兩項都計、支�
   assert.deepEqual(n("亮點", "數學競賽佳作", "數學"), []);
   assert.deepEqual(n("亮點", "跳繩比賽第一名", "其他"), ["自我覺察"]);
   assert.deepEqual(n("亮點", "閱讀心得佳作"), ["自我覺察"]);
+  assert.deepEqual(n("亮點", "全班獲得第一週生活榮譽競賽－秩序獎勵班級"), []);
+  assert.deepEqual(n("亮點", "生活榮譽競賽秩序獎—班級領導組額外獎金"), []);
+  assert.deepEqual(n("亮點", "115上期中考獲校內成績優異獎"), []);
+  assert.deepEqual(n("亮點", "校內四年級英語單字普測第一名"), []);
   assert.deepEqual(n("人際互動", "協助同學搬桌椅"), ["人際技巧", "社會覺察"]);
   assert.deepEqual(n("課堂表現", "協助發作業"), ["人際技巧", "社會覺察"]);
   assert.deepEqual(n("生活指導", "打掃支援"), ["負責任決策"]);
