@@ -57,8 +57,8 @@ for (const w of weeks) {
       ? Object.fromEntries(SEL_ABILITIES.map(a => [a, scoreOf(rp, a)])) : null;
     const v11 = sel(recs, days, prevNew[s.seat] ?? {});
     prevNew[s.seat] = v11.分數;
-    if (v11.整週好習慣.includes("本週天天潔牙")) habitsTeeth++;
-    if (v11.整週好習慣.includes("本週天天準時到校")) habitsLate++;
+    if (v11.整週好習慣.some(h => h.includes("潔牙"))) habitsTeeth++;
+    if (v11.整週好習慣.some(h => h.includes("準時"))) habitsLate++;
     if (v11.整週好習慣.includes("本週作業都交齊")) habitsHw++;
     n++;
     const v10 = sel(recs, days, prevAct[s.seat] ?? {}, V10).分數;

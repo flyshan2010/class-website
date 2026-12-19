@@ -46,7 +46,8 @@ const reports = (await queryAll(DS.reports)).filter(p => (sel1(p, "報告類型"
 const repOf = (wl, id) => reports.find(p => String(val(p, "期間")) === wl && anyRel(p, id));
 const rec = p => ({ date: (P(p, "日期")?.date?.start ?? "").slice(0, 10), category: sel1(p, "類別"), subject: sel1(p, "科目") || null,
   polarity: sel1(p, "正負向"), level: num(p, "程度"), desc: txt(p, "事件描述"), score: num(p, "分數") });
-const HABIT_WORDS = { 本週天天潔牙: /潔牙|刷牙/, 本週天天準時到校: /準時/, 本週作業都交齊: /交齊|都有交|按時交/ };
+const HABIT_WORDS = [[/潔牙/, /潔牙|刷牙/], [/準時/, /準時/], [/交齊/, /交齊|都有交|按時交/]];
+const wordsOf = h => HABIT_WORDS.find(([k]) => k.test(h))?.[1];
 const GRADE_KEYS = ["上課參與", "作業成績", "生活常規", "內容評量"];
 const ok = b => (b ? "✅" : "❌");
 
@@ -90,7 +91,7 @@ for (const W of targets) {
     if (mine.整週好習慣.length) {
       habitStu++;
       const note = String(val(rp, "SEL 觀察"));
-      if (mine.整週好習慣.some(h => HABIT_WORDS[h]?.test(note))) habitCited++; else habitMiss++;
+      if (mine.整週好習慣.some(h => wordsOf(h)?.test(note))) habitCited++; else habitMiss++;
       for (const h of mine.整週好習慣) habitCount[h] = (habitCount[h] ?? 0) + 1;
     }
   }

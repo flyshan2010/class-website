@@ -243,3 +243,10 @@ test("SEL：社會覺察＝發現同學有狀況主動幫；人際技巧＝日�
   const v10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false, hwSelf: false };
   assert.deepEqual(n("主動協助發作業", "＋", v10), ["人際技巧", "社會覺察"]);
 });
+
+test("SEL：有請假的週，整週好習慣分數照給、字改成「到校的每一天」", () => {
+  const r = sel([leave(D[3]), leave(D[4])], D);
+  assert.equal(r.分數.自我管理, 4);
+  assert.deepEqual(r.整週好習慣, ["本週到校的每一天都有潔牙", "本週到校的每一天都準時"]);
+  assert.deepEqual(sel(D.map(leave), D).整週好習慣, []);          // 整週請假仍不給
+});
