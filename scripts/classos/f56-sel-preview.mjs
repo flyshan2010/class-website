@@ -33,7 +33,12 @@ const roster = (await queryAll(DS.roster)).filter(p => P(p, "在學")?.checkbox)
 const labels = new Set(weeks.map(w => w.標籤));
 const logs = (await queryAll(DS.log)).filter(p => labels.has(txt(p, "週次")));
 const reports = (await queryAll(DS.reports)).filter(p => (sel1(p, "報告類型") || txt(p, "報告類型") || "每週") === "每週");
-const periodOf = p => txt(p, "期間") || sel1(p, "期間");
+const val = (p, k) => { const v = P(p, k); if (!v) return ""; return v.type === "formula" ? (v.formula.string ?? v.formula.number ?? "")
+  : v.type === "select" ? (v.select?.name ?? "") : v.type === "number" ? v.number : txt(p, k); };
+const periodOf = p => String(val(p, "期間"));
+const anyRel = (p, id) => Object.values(p.properties ?? {}).some(v => (v.relation ?? []).some(r => r.id === id));
+const scoreOf = (p, a) => { const v = val(p, `${a}分數`); return v === "" || v === null ? NaN : Number(v); };
+if (reports[0]) console.log("報告欄位型別：" + ["期間", ...SEL_ABILITIES.map(a => `${a}分數`)].map(k => `${k}=${P(reports[0], k)?.type ?? "無"}`).join("、"));
 console.log(`紀錄 ${logs.length} 筆｜學生 ${roster.length} 位｜每週報告 ${reports.length} 份`);
 
 const rec = p => ({ date: day(p), category: sel1(p, "類別"), subject: sel1(p, "科目") || null,
@@ -47,9 +52,9 @@ for (const w of weeks) {
   let habitsTeeth = 0, habitsLate = 0, n = 0;
   for (const s of roster) {
     const recs = logs.filter(p => txt(p, "週次") === w.標籤 && rel(p, "學生").includes(s.id)).map(rec);
-    const rp = reports.find(p => periodOf(p) === w.標籤 && rel(p, "學生").includes(s.id));
-    const act = rp && SEL_ABILITIES.every(a => Number.isFinite(num(rp, `${a}分數`)))
-      ? Object.fromEntries(SEL_ABILITIES.map(a => [a, num(rp, `${a}分數`)])) : null;
+    const rp = reports.find(p => periodOf(p) === w.標籤 && anyRel(p, s.id));
+    const act = rp && SEL_ABILITIES.every(a => Number.isFinite(scoreOf(rp, a)))
+      ? Object.fromEntries(SEL_ABILITIES.map(a => [a, scoreOf(rp, a)])) : null;
     const v11 = sel(recs, days, prevNew[s.seat] ?? {});
     prevNew[s.seat] = v11.分數;
     if (v11.整週好習慣.includes("本週天天潔牙")) habitsTeeth++;
