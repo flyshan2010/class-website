@@ -2,7 +2,7 @@
 // 題目＝SPEC_學習報告評分標準v2 §4 的範例，答案寫死；規則一漂這裡就紅。只用虛構事件，不含學生資料。
 import test from "node:test";
 import assert from "node:assert/strict";
-import { weekDays, applyNegatives, participation, homework, life, lifeSkillScore, contentGrade, contentFromRecords, gradeStudent } from "./report-grades.mjs";
+import { weekDays, applyNegatives, participation, homework, life, lifeSkillScore, contentGrade, contentFromRecords, gradeStudent, sel, selAbilities } from "./report-grades.mjs";
 
 const D = weekDays("2026-09-21"); // 週一～週五 09-21～09-25
 const [MON, TUE, WED, THU, FRI] = D;
@@ -133,4 +133,70 @@ test("4-1 課堂作答：＋ 照常進量尺，－ 不扣量尺、不數乙丙�
   assert.equal(participation([...D.map(hand), ...wrong5], D).grade, "特優");                      // 答錯不壓掉舉手
   assert.equal(participation([ans(MON, "＋")], D).score, 6);                                     // 答對當天 +2
   assert.equal(participation([...wrong5, talk(MON), talk(TUE), talk(WED), talk(THU), talk(FRI)], D).grade, "乙"); // 真班規照數
+});
+
+// ── SEL 五能力 v11（老師 2026-12-19 裁定）──
+const late = d => R(d, "生活指導", "－", 1, "上學遲到");
+const leave = d => R(d, "事務通知", "中性", null, "到校請假");
+const S = (recs, prev, opt) => sel(recs, D, prev, opt).分數;
+
+test("SEL：整週沒潔牙紀錄、沒遲到＝自我管理 3＋0.5＋0.5＝4，其他能力 3", () => {
+  const r = sel([], D);
+  assert.deepEqual(r.分數, { 自我覺察: 3, 自我管理: 4, 社會覺察: 3, 人際技巧: 3, 負責任決策: 3 });
+  assert.deepEqual(r.整週好習慣, ["本週天天潔牙", "本週天天準時到校"]);
+});
+
+test("SEL：同一天沒潔牙兩筆只扣一次；2 天沒潔牙、沒遲到＝3−1＋0.5＝2.5→3", () => {
+  assert.equal(S([...noTeeth(MON)]).自我管理, 3);                 // 3−0.5＋0.5（準時）＝3
+  assert.equal(S([...noTeeth(MON), ...noTeeth(WED)]).自我管理, 3); // 3−1＋0.5＝2.5→3（.5 進位）
+  assert.equal(S([...noTeeth(MON), ...noTeeth(WED), ...noTeeth(FRI)]).自我管理, 2); // 3−1.5＋0.5＝2
+});
+
+test("SEL：舊規則（v10）同一天扣兩次、沒有整週正向", () => {
+  const v10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false };
+  assert.equal(S([...noTeeth(MON), ...noTeeth(WED)], {}, v10).自我管理, 1); // 3−2＝1
+  assert.equal(S([], { 自我管理: 2 }, v10).自我管理, 2);                     // 沒紀錄沿用上週
+});
+
+test("SEL：遲到一次就沒有準時那 +0.5；整週請假不給整週正向", () => {
+  assert.equal(S([late(TUE)]).自我管理, 3);          // 3−0.5＋0.5（潔牙）＝3
+  const allLeave = D.map(leave);
+  const r = sel(allLeave, D, { 自我管理: 2 });
+  assert.deepEqual(r.整週好習慣, []);
+  assert.equal(r.分數.自我管理, 2);                   // 沒有計入項目 → 沿用上週
+  assert.deepEqual(sel([leave(MON), leave(TUE)], D).整週好習慣.length, 2); // 請假兩天仍算
+});
+
+test("SEL：作業補交完成＝自我覺察 +0.5；作業完成不算", () => {
+  const mk = d => R(d, "作業", "＋", null, "作業補交完成");
+  assert.equal(S([mk(MON)]).自我覺察, 4);             // 3.5→4
+  assert.equal(S([mk(MON), mk(TUE)]).自我覺察, 4);
+  assert.equal(S([done(MON)], { 自我覺察: 2 }).自我覺察, 2);
+});
+
+test("SEL 映射：亮點分課業／非課業、人際協助兩項都計、支援歸負責任決策", () => {
+  const n = (cat, desc, subject = null) => selAbilities({ category: cat, subject, pn: "＋", level: null, desc });
+  assert.deepEqual(n("亮點", "數學競賽佳作", "數學"), []);
+  assert.deepEqual(n("亮點", "跳繩比賽第一名", "其他"), ["自我覺察"]);
+  assert.deepEqual(n("亮點", "閱讀心得佳作"), ["自我覺察"]);
+  assert.deepEqual(n("人際互動", "協助同學搬桌椅"), ["人際技巧", "社會覺察"]);
+  assert.deepEqual(n("課堂表現", "協助發作業"), ["人際技巧", "社會覺察"]);
+  assert.deepEqual(n("生活指導", "打掃支援"), ["負責任決策"]);
+  assert.deepEqual(n("生活指導", "主動承擔收拾責任"), ["自我管理", "負責任決策"]);
+  assert.deepEqual(n("生活指導", "主動承認錯誤並反省"), ["自我管理", "自我覺察"]);
+  assert.deepEqual(n("課堂表現", "舉手回答"), []);
+  assert.deepEqual(selAbilities({ category: "生活指導", pn: null, desc: "打掃缺席" }), []);
+});
+
+test("SEL：亮點程度空白當 1；分數夾 1–5", () => {
+  const hl = R(MON, "亮點", "＋", null, "跳繩比賽第一名", { subject: "其他" });
+  assert.equal(S([hl]).自我覺察, 4);
+  const many = [1, 2, 3, 4, 5].map(() => R(MON, "人際互動", "－", 3, "推人"));
+  assert.equal(S(many).人際技巧, 1);
+});
+
+test("gradeStudent：帶出 SEL 與上週沿用", () => {
+  const g = gradeStudent([], D, { 社會覺察: 5 });
+  assert.equal(g.SEL.社會覺察, 5);
+  assert.equal(g.SEL.自我管理, 4);
 });
