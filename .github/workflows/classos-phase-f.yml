@@ -26,6 +26,7 @@ on:
           - "[常用] f54-term-exam-apply（寫入期考到學期成績庫○○期考，payload 填 115上期中 <f53 指紋>；老師確認待審後才 execute）"
           - "[常用・只讀] f55-post-exam-analysis（試後分析：三科錯題統計 artifact＋收件匣小組補救名單，payload 填 115上期中）"
           - "[常用・只讀] f43-personal-tiers（學習報告各科個人一句：級距／作業提醒／請假判定，需填 week）"
+          - "[驗收用・只讀] f57-sel-acceptance（某週學習報告 SEL 驗收：分數照抄、上週分數接上、整週好習慣寫進觀察，需填 week）"
           - "[驗收用・只讀] f56-sel-preview（SEL 五能力 v11 試算：本學年每週全班平均，正式報告 vs 舊規則 vs 新規則）"
           - "[驗收用・只讀] f46-plus-one-audit（學習報告 +1 盡本分亮點句：程式判資格 vs 正式報告，需填 week）"
           - "[驗收用・只讀] f42-sim-leave-homework（請假×作業缺交提醒判斷模擬，第4–5週）"
