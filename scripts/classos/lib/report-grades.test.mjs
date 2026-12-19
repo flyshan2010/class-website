@@ -167,10 +167,11 @@ test("SEL：遲到一次就沒有準時那 +0.5；整週請假不給整週正向
   assert.deepEqual(sel([leave(MON), leave(TUE)], D).整週好習慣.length, 2); // 請假兩天仍算
 });
 
-test("SEL：作業補交完成＝自我覺察 +0.5；作業完成不算", () => {
+test("SEL：作業補交完成＝自我管理 +0.5（不算自我覺察）", () => {
   const mk = d => R(d, "作業", "＋", null, "作業補交完成");
-  assert.equal(S([mk(MON)]).自我覺察, 4);             // 3.5→4
-  assert.equal(S([mk(MON), mk(TUE)]).自我覺察, 4);
+  assert.equal(S([mk(MON)]).自我覺察, 3);
+  assert.equal(S([mk(MON)]).自我管理, 5);                       // 3＋0.5（潔牙）＋0.5（準時）＋0.5（補交）＝4.5→5
+  assert.equal(S([noHw(MON), mk(TUE)]).自我管理, 4);            // 未交 −0.5、補交 +0.5 抵銷；沒有交齊 +0.5 → 3＋1＝4
   assert.equal(S([done(MON)], { 自我覺察: 2 }).自我覺察, 2);
 });
 
