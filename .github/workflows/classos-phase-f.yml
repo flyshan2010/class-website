@@ -12,7 +12,7 @@ on:
         type: choice
         options:
           - "[常用] f29-settle-week-rewards（補結某一週的獎懲入帳，需填 week；f24 只試算不入帳）"
-          - "[常用] f31-settle-week-salary（週結薪水類①③④⑤入帳，需填 week 與 payload；金額來自 f24 試算的逐人明細）"
+          - "[常用] f31-settle-week-salary（週結薪水類①③④⑤＋⑧潔牙達成獎勵入帳，需填 week 與 payload；金額來自 f24 試算的逐人明細）"
           - "[常用] f32-publish-week-reports（某一週學習報告發布前檢查＋勾發布，需填 week；有一份不過就整批不勾）"
           - "[常用] f03-backfill-year（回填學年，同步被護欄擋下時跑這支）"
           - "[常用] f27-prune-dangling-relations（清死關聯・只做學生名冊・可填 seat 單人試跑）"
@@ -101,7 +101,7 @@ on:
         default: ""
         type: string
       payload:
-        description: 「f48／f50／f53／f55」填 115上期中／115上期末；「f49／f51／f54」再加 f48／f50／f53 指紋，如 115上期中 a1b2c3d4；「f44／f45」填 revert＝退回舊址；「f52」填 override <批次>；「f31」座號→金額 JSON，如 {"job":{"1":25},"clean":{},"lunch":{},"routine":{}}（金額抄自 f24 試算的「薪水類逐人明細」）
+        description: 「f48／f50／f53／f55」填 115上期中／115上期末；「f49／f51／f54」再加 f48／f50／f53 指紋，如 115上期中 a1b2c3d4；「f44／f45」填 revert＝退回舊址；「f52」填 override <批次>；「f31」座號→金額 JSON，如 {"job":{"1":25},"clean":{},"lunch":{},"routine":{},"teeth":{}}（整行複製 f24 試算印的「f31 payload」）
         required: false
         default: ""
         type: string
