@@ -55,7 +55,7 @@ for (const W of targets) {
   console.log(`\n📅 驗收 ${label}｜上週 ${prevW?.標籤 ?? "（無）"}｜在學 ${roster.length} 位｜本週紀錄 ${logs.length} 筆`);
   let noReport = 0, noPrev = 0, cells = 0, same = 0, gCells = 0, gSame = 0;
   const diff = Object.fromEntries(SEL_ABILITIES.map(a => [a, 0])), gDiff = Object.fromEntries([...GRADE_KEYS, "生活技能分數"].map(k => [k, 0]));
-  let carryCells = 0, carryOk = 0, habitStu = 0, habitCited = 0, habitMiss = 0;
+  let carryCells = 0, carryOk = 0, habitStu = 0, habitCited = 0, habitMiss = 0, lateRecs = 0, gBadStu = 0, gBadLate = 0;
   const habitCount = {};
   for (const s of roster) {
     const recs = logs.filter(p => rel(p, "學生").includes(s.id)).map(rec);
@@ -67,12 +67,17 @@ for (const W of targets) {
     const rp = repOf(label, s.id), act = scores(rp);
     if (!rp) { noReport++; continue; }
     const g = gradeStudent(recs, days, prev ?? {});
+    // 報告建好之後才補登的紀錄（程式看得到、當時寫報告的看不到）
+    const late = logs.filter(p => rel(p, "學生").includes(s.id) && p.created_time > rp.created_time).length;
+    lateRecs += late;
+    const gBefore = gCells - gSame;
     for (const k of GRADE_KEYS) {
       if (k === "內容評量" && g.需人工) continue;
       gCells++; if (String(val(rp, k)) === String(g[k])) gSame++; else gDiff[k]++;
     }
     const ls = val(rp, "生活技能分數");
     if (ls !== "" && ls !== null) { gCells++; if (Number(ls) === g.生活技能分數) gSame++; else gDiff.生活技能分數++; }
+    if (gCells - gSame > gBefore) { gBadStu++; if (late) gBadLate++; }
     if (!act) continue;
     for (const a of SEL_ABILITIES) {
       cells++;
@@ -86,7 +91,7 @@ for (const W of targets) {
       for (const h of mine.整週好習慣) habitCount[h] = (habitCount[h] ?? 0) + 1;
     }
   }
-  console.log(`⓪ 四等第＋生活技能照抄：${ok(gCells > 0 && gSame === gCells)} ${gSame}/${gCells} 格相同｜不同：` + Object.entries(gDiff).map(([k, v]) => `${k} ${v}`).join("、") + `｜查無本週報告 ${noReport} 位`);
+  console.log(`⓪ 四等第＋生活技能照抄：${ok(gCells > 0 && gSame === gCells)} ${gSame}/${gCells} 格相同｜不同：` + Object.entries(gDiff).map(([k, v]) => `${k} ${v}`).join("、") + `｜查無本週報告 ${noReport} 位｜報告建好後才補登 ${lateRecs} 筆；等第不同的 ${gBadStu} 位中有補登 ${gBadLate} 位`);
   console.log(`① SEL 分數照抄：${ok(cells > 0 && same === cells)} ${same}/${cells} 格相同｜不同：` + SEL_ABILITIES.map(a => `${a} ${diff[a]}`).join("、"));
   console.log(`② 上週分數：${ok(noPrev === 0 && carryOk === carryCells)} 查無上週五能力分數 ${noPrev} 位｜沒計入項目而沿用上週的 ${carryCells} 格，報告＝上週 ${carryOk} 格`);
   console.log(`③ 整週好習慣：${ok(habitStu > 0 && habitMiss === 0)} 有好習慣 ${habitStu} 位（${Object.entries(habitCount).map(([k, v]) => `${k} ${v}`).join("、") || "無"}）｜SEL 觀察有寫到 ${habitCited} 位、沒寫到 ${habitMiss} 位`);
