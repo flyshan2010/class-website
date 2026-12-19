@@ -191,13 +191,17 @@ const ACADEMIC = ["國語", "數學", "社會", "英語", "自然"]; // 亮點�
 const ACADEMIC_DESC = ["成績優異", "期中考", "期末考", "普測", "小考"]; // 科目空白但內容是課業（f56 第 9、11 週真資料）
 const CLASS_AWARD = ["全班", "榮譽競賽"]; // 全班一起得的獎（生活榮譽競賽）不是個人表現，正式報告也沒算（f56 第 1、10、12 週）
 const REFLECT = ["說出感受", "反省", "承認錯誤"];
-const CARE = ["幫助", "協助", "同理", "關心", "安慰"];
+const CARE = ["幫助", "協助", "同理", "關心", "安慰"]; // v10 舊規則用：含這些就人際技巧＋社會覺察兩項都計
+// 老師 2026-12-19：人際互動一筆只歸一項——同學出了意外、受傷、心情不好、缺東西，自己發現後主動去幫＝社會覺察；
+//   其餘（日常幫忙、服務、合作、教同學、協助發作業／老師）＝人際技巧（預設）。負向：嘲笑、取笑、排擠＝社會覺察，其餘＝人際技巧。
+const AWARE = ["翻倒", "打翻", "弄濕", "受傷", "跌倒", "摔", "保健室", "擦藥", "關心", "安慰", "同理", "口渴", "善後", "借"];
+const AWARE_NEG = ["嘲笑", "取笑", "排擠"];
 const OWN = ["主動承擔", "修復", "選擇"];
 const SUPPORT = ["打掃支援", "午餐支援"];             // SKILL：支援＝負責任決策 +0.5
 const PERSONAL = /抽屜|(?<!餐車)桌面/;               // 老師 2026-12-19：生活技能裡管自己東西的（抽屜擺放整齊、桌面未整理）改算自我管理
 const HW_MAKEUP = "作業補交完成";
 const LEAVE = "到校請假";
-const V11 = { dedupeTeeth: true, weeklyHabits: true, hwMakeup: true, hwSelf: true };
+const V11 = { dedupeTeeth: true, weeklyHabits: true, hwMakeup: true, hwSelf: true, splitSocial: true };
 const hwNeg = r => r.category === "作業" && r.pn === "－" && !SETTLE.test(r.desc);
 
 /** 一筆紀錄歸入哪些能力（空陣列＝不計）。 */
@@ -211,7 +215,10 @@ export function selAbilities(r, opt = V11) {
   if (!SEL_CATS.includes(cat)) return [];
   if (cat === "亮點") return ACADEMIC.includes(subjectKey(r.subject)) || has(r, ACADEMIC_DESC) || has(r, CLASS_AWARD) ? [] : ["自我覺察"];
   const out = [];
-  if (cat === "人際互動") { out.push("人際技巧"); if (has(r, CARE)) out.push("社會覺察"); }
+  if (cat === "人際互動") {
+    if (!opt.splitSocial) { out.push("人際技巧"); if (has(r, CARE)) out.push("社會覺察"); }
+    else out.push(!has(r, HELP) && has(r, r.pn === "＋" ? AWARE : AWARE_NEG) ? "社會覺察" : "人際技巧");
+  }
   else if ((cat === "生活技能" && !PERSONAL.test(r.desc)) || has(r, SUPPORT)) out.push("負責任決策");
   else { out.push("自我管理"); if (has(r, OWN)) out.push("負責任決策"); }
   if (has(r, REFLECT)) out.push("自我覺察");
