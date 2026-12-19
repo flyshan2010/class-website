@@ -20,7 +20,7 @@ const rel = (p, k) => (P(p, k)?.relation ?? []).map(r => r.id);
 const day = p => (P(p, "日期")?.date?.start ?? "").slice(0, 10);
 const r1 = x => Math.floor(x * 10 + 0.5 + 1e-9) / 10;
 const avg = xs => (xs.length ? r1(xs.reduce((a, b) => a + b, 0) / xs.length) : "—");
-const V10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false };
+const V10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false, hwSelf: false };
 
 const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
 const terms = (await readJSON("weeks.json")).學期 ?? [];
@@ -49,7 +49,7 @@ const rows = [];
 for (const w of weeks) {
   const days = weekDays(w.起);
   const acc = { 正式: {}, v10: {}, v11: {} };
-  let habitsTeeth = 0, habitsLate = 0, n = 0;
+  let habitsTeeth = 0, habitsLate = 0, habitsHw = 0, n = 0;
   for (const s of roster) {
     const recs = logs.filter(p => txt(p, "週次") === w.標籤 && rel(p, "學生").includes(s.id)).map(rec);
     const rp = reports.find(p => periodOf(p) === w.標籤 && anyRel(p, s.id));
@@ -59,6 +59,7 @@ for (const w of weeks) {
     prevNew[s.seat] = v11.分數;
     if (v11.整週好習慣.includes("本週天天潔牙")) habitsTeeth++;
     if (v11.整週好習慣.includes("本週天天準時到校")) habitsLate++;
+    if (v11.整週好習慣.includes("本週作業都交齊")) habitsHw++;
     n++;
     const v10 = sel(recs, days, prevAct[s.seat] ?? {}, V10).分數;
     for (const a of SEL_ABILITIES) {
@@ -68,14 +69,14 @@ for (const w of weeks) {
     }
     if (act) prevAct[s.seat] = act;
   }
-  rows.push({ w: w.標籤, n, teeth: habitsTeeth, late: habitsLate, acc });
+  rows.push({ w: w.標籤, n, teeth: habitsTeeth, late: habitsLate, hw: habitsHw, acc });
 }
 
 const head = SEL_ABILITIES.join("｜");
 console.log(`\n每週全班平均（${head}）｜整週潔牙人數／整週準時人數`);
-for (const { w, n, teeth, late, acc } of rows) {
+for (const { w, n, teeth, late, hw, acc } of rows) {
   const line = k => SEL_ABILITIES.map(a => avg(acc[k][a] ?? [])).join(" ");
-  console.log(`${w}｜正式 ${line("正式")}｜v10 ${line("v10")}｜v11 ${line("v11")}｜潔牙 ${teeth}/${n} 準時 ${late}/${n}`);
+  console.log(`${w}｜正式 ${line("正式")}｜v10 ${line("v10")}｜v11 ${line("v11")}｜潔牙 ${teeth}/${n} 準時 ${late}/${n} 作業 ${hw}/${n}`);
 }
 console.log("\n程式 v10 與正式報告逐格吻合率：" + SEL_ABILITIES.map(a => `${a} ${agree[a][1] ? Math.floor(agree[a][0] * 100 / agree[a][1] + 0.5) : "—"}%（${agree[a][1]} 格）`).join("｜"));
 const last = rows.at(-1);

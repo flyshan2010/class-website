@@ -153,7 +153,7 @@ test("SEL：同一天沒潔牙兩筆只扣一次；2 天沒潔牙、沒遲到＝
 });
 
 test("SEL：舊規則（v10）同一天扣兩次、沒有整週正向", () => {
-  const v10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false };
+  const v10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false, hwSelf: false };
   assert.equal(S([...noTeeth(MON), ...noTeeth(WED)], {}, v10).自我管理, 1); // 3−2＝1
   assert.equal(S([], { 自我管理: 2 }, v10).自我管理, 2);                     // 沒紀錄沿用上週
 });
@@ -203,4 +203,22 @@ test("gradeStudent：帶出 SEL 與上週沿用", () => {
   const g = gradeStudent([], D, { 社會覺察: 5 });
   assert.equal(g.SEL.社會覺察, 5);
   assert.equal(g.SEL.自我管理, 4);
+});
+
+test("SEL：作業清點歸自我管理——交齊＋0.5、未交／沒訂正每筆 −0.5、作業完成不逐筆加", () => {
+  const all = D.map(done);
+  const r = sel(all, D);
+  assert.deepEqual(r.整週好習慣, ["本週天天潔牙", "本週天天準時到校", "本週作業都交齊"]);
+  assert.equal(r.分數.自我管理, 5);                                  // 3＋1.5＝4.5→5
+  assert.equal(S([...all, noHw(WED)]).自我管理, 4);                  // 3＋1−0.5＝3.5→4（沒有交齊那 +0.5）
+  assert.equal(S([...all, noHw(WED), R(THU, "作業", "－", 1, "作業沒有訂正")]).自我管理, 3); // 3＋1−1＝3
+  assert.deepEqual(sel([], D).整週好習慣.length, 2);                  // 沒有清點紀錄＝不給交齊
+  assert.equal(S([R(MON, "作業", "＋", null, "第3週作業完成獎勵")]).自我管理, 4); // 週結寫回不算
+});
+
+test("SEL：打掃、午餐（生活技能）歸負責任決策", () => {
+  assert.equal(S([R(MON, "生活技能", "－", 1, "打掃未達標")]).負責任決策, 3); // 2.5→3
+  assert.equal(S([R(MON, "生活技能", "－", 1, "打掃未達標"), R(TUE, "生活技能", "－", 1, "打掃未達標")]).負責任決策, 2);
+  assert.equal(S([R(MON, "生活技能", "＋", 1, "午餐支援")]).負責任決策, 4);
+  assert.equal(S([R(MON, "生活技能", "－", 1, "打掃未達標")]).自我管理, 4);  // 不影響自我管理
 });
