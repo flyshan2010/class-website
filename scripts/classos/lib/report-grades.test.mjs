@@ -175,7 +175,7 @@ test("SEL：作業補交完成＝自我管理 +0.5（不算自我覺察）", () 
   assert.equal(S([done(MON)], { 自我覺察: 2 }).自我覺察, 2);
 });
 
-test("SEL 映射：亮點分課業／非課業、人際協助兩項都計、支援歸負責任決策", () => {
+test("SEL 映射：亮點分課業／非課業、人際一筆只歸一項、支援歸負責任決策", () => {
   const n = (cat, desc, subject = null) => selAbilities({ category: cat, subject, pn: "＋", level: null, desc });
   assert.deepEqual(n("亮點", "數學競賽佳作", "數學"), []);
   assert.deepEqual(n("亮點", "跳繩比賽第一名", "其他"), ["自我覺察"]);
@@ -184,8 +184,8 @@ test("SEL 映射：亮點分課業／非課業、人際協助兩項都計、支�
   assert.deepEqual(n("亮點", "生活榮譽競賽秩序獎—班級領導組額外獎金"), []);
   assert.deepEqual(n("亮點", "115上期中考獲校內成績優異獎"), []);
   assert.deepEqual(n("亮點", "校內四年級英語單字普測第一名"), []);
-  assert.deepEqual(n("人際互動", "協助同學搬桌椅"), ["人際技巧", "社會覺察"]);
-  assert.deepEqual(n("課堂表現", "協助發作業"), ["人際技巧", "社會覺察"]);
+  assert.deepEqual(n("人際互動", "協助同學搬桌椅"), ["人際技巧"]);
+  assert.deepEqual(n("課堂表現", "協助發作業"), ["人際技巧"]);
   assert.deepEqual(n("生活指導", "打掃支援"), ["負責任決策"]);
   assert.deepEqual(n("生活指導", "主動承擔收拾責任"), ["自我管理", "負責任決策"]);
   assert.deepEqual(n("生活指導", "主動承認錯誤並反省"), ["自我管理", "自我覺察"]);
@@ -230,4 +230,16 @@ test("SEL：生活技能裡的抽屜、桌面（管自己東西）歸自我管�
   assert.deepEqual(n("桌面未整理", "－"), ["自我管理"]);
   assert.deepEqual(n("吃完後帶大家把餐車桌面整理乾淨"), ["負責任決策"]);
   assert.deepEqual(n("打掃未達標", "－"), ["負責任決策"]);
+});
+
+test("SEL：社會覺察＝發現同學有狀況主動幫；人際技巧＝日常幫忙合作；一筆只歸一項；v10 舊規則兩項都計", () => {
+  const n = (desc, pn = "＋", opt) => selAbilities({ category: "人際互動", subject: null, pn, level: null, desc }, opt);
+  for (const d of ["主動協助清理午餐翻倒的湯", "中午帶跌倒的同學去保健室", "協助同學處理被水弄濕的簿本", "主動關心安慰同學", "座號22 主動提供口渴同學水", "借聯絡簿給還沒抄完的同學抄", "多次主動協助同學善後"])
+    assert.deepEqual(n(d), ["社會覺察"], d);
+  for (const d of ["主動協助發作業", "協助老師將作文分類", "主動協助同學訂正考卷", "主動協助收拾同學未收拾的桌遊器具", "主動提醒旁邊同學午餐時間要把餐具拿出來", "主動協助處理未倒水桶"])
+    assert.deepEqual(n(d), ["人際技巧"], d);
+  assert.deepEqual(n("取笑同學的作品", "－"), ["社會覺察"]);
+  assert.deepEqual(n("未經同學同意拿他人零食，已訓誡並要求道歉", "－"), ["人際技巧"]);
+  const v10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false, hwSelf: false };
+  assert.deepEqual(n("主動協助發作業", "＋", v10), ["人際技巧", "社會覺察"]);
 });
