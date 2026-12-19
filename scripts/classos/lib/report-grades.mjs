@@ -229,7 +229,7 @@ export function selAbilities(r, opt = V11) {
 const selScore = h => Math.min(5, Math.max(1, Math.floor((h + 7) / 2)));
 
 /** 一位學生本週 SEL 五能力。prev＝上週分數（沒有就 3）；該能力本週沒有任何計入項目 → 沿用上週。
- *  回傳 { 分數: {能力: 1–5}, 整週好習慣: ["本週天天潔牙", …] }（後者給 SEL 觀察引用當證據）。 */
+ *  回傳 { 分數: {能力: 1–5}, 整週好習慣: ["本週天天潔牙", …] }（有請假的週改「本週到校的每一天都有潔牙／準時」）（後者給 SEL 觀察引用當證據）。 */
 export function sel(recs, days, prev = {}, opt = V11) {
   const rs = norm(recs);
   const h = Object.fromEntries(SEL_ABILITIES.map(a => [a, null]));
@@ -251,8 +251,10 @@ export function sel(recs, days, prev = {}, opt = V11) {
     const inWeek = rs.filter(r => set.has(r.date));
     const leave = new Set(inWeek.filter(r => r.desc.includes(LEAVE)).map(r => r.date));
     if (days.some(d => !leave.has(d))) {
-      if (!inWeek.some(r => r.pn === "－" && has(r, TEETH))) habits.push("本週天天潔牙");
-      if (!inWeek.some(r => r.pn === "－" && has(r, LATE))) habits.push("本週天天準時到校");
+      // 有請假的週：分數照給，字改成「到校的每一天」，報告不寫成天天（老師 2026-12-19）
+      const each = days.some(d => leave.has(d)) ? "本週到校的每一天都" : "本週天天";
+      if (!inWeek.some(r => r.pn === "－" && has(r, TEETH))) habits.push(each === "本週天天" ? "本週天天潔牙" : each + "有潔牙");
+      if (!inWeek.some(r => r.pn === "－" && has(r, LATE))) habits.push(each === "本週天天" ? "本週天天準時到校" : each + "準時");
       if (opt.hwSelf && inWeek.some(r => r.category === "作業" && r.desc === "作業完成") && !inWeek.some(hwNeg)) habits.push("本週作業都交齊");
       for (const _ of habits) add("自我管理", 1);
     }
