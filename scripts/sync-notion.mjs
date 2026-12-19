@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { webcrypto as crypto } from "node:crypto";
 import { uniqueMaskNames } from "./lib/mask-name.mjs";
+import { aggregateSel } from "./lib/sel-recap.mjs";
 import { analyzeEssays } from "./lib/essay-analysis.mjs";
 import { buildDutyData } from "./lib/build-duties.mjs";
 import { GOAL_TIER, backersNeededOf, goalBackersNeeded, inWindow, goalPrefix, tallyGoal } from "./lib/class-goal.mjs";
@@ -1781,24 +1782,10 @@ const SEL_MIN_N = 5; // 該週已發布報告少於 5 位不出 SEL 聚合（避
 
 async function syncRecapExtras() {
   try {
-    // 全班 SEL 平均（每週；只取已發布的「每週」報告且該列有 SEL 分數）
-    const selByWeek = {};
+    // 全班 SEL 平均（每週；只取已發布的「每週」報告且該列有 SEL 分數）＋基準線（前 3 週平均，跨學期延續）
     const reportRows = (await queryDataSource(DS.reports)).map(props)
       .filter(r => r["發布"] && (r["報告類型"] || "每週") === "每週");
-    for (const r of reportRows) {
-      if (!SEL_ABILITIES.some(a => r[`${a}分數`] !== "")) continue;
-      const w = periodWeek(r["期間"]);
-      if (w >= 9998) continue;
-      const g = selByWeek[w] ||= { week: w, period: r["期間"], n: 0,
-        sum: Object.fromEntries(SEL_ABILITIES.map(a => [a, 0])) };
-      g.n++;
-      for (const a of SEL_ABILITIES) g.sum[a] += Number(r[`${a}分數`]) || 0;
-    }
-    const selWeeks = Object.values(selByWeek)
-      .filter(g => g.n >= SEL_MIN_N)
-      .sort((a, b) => a.week - b.week)
-      .map(g => ({ week: g.week, period: g.period, n: g.n,
-        avg: Object.fromEntries(SEL_ABILITIES.map(a => [a, Math.round((g.sum[a] / g.n) * 10) / 10])) }));
+    const { weeks: selWeeks, baseline: selBaseline } = aggregateSel(reportRows, { abilities: SEL_ABILITIES, minN: SEL_MIN_N });
 
     // 班級經濟大事記（帳本週次聚合；只有全班總額與筆數）
     const roster = (await queryDataSource(DS.roster)).map(props)
@@ -1826,12 +1813,12 @@ async function syncRecapExtras() {
     }
     const ecoWeeks = Object.values(ecoByWeek).sort((a, b) => a.week - b.week);
     await save("recap-extra.json", {
-      sel: { abilities: SEL_ABILITIES, minN: SEL_MIN_N, weeks: selWeeks },
+      sel: { abilities: SEL_ABILITIES, minN: SEL_MIN_N, baseline: selBaseline, weeks: selWeeks },
       economy: { totals, weeks: ecoWeeks },
     });
   } catch (e) {
     console.warn(`⚠️ recap-extra 同步略過（${e.message}）`); // 防禦：聚合出錯不拖垮其他同步
-    await save("recap-extra.json", { sel: { abilities: SEL_ABILITIES, minN: SEL_MIN_N, weeks: [] }, economy: { totals: { supply: 0, txCount: 0, spend: 0 }, weeks: [] } });
+    await save("recap-extra.json", { sel: { abilities: SEL_ABILITIES, minN: SEL_MIN_N, baseline: null, weeks: [] }, economy: { totals: { supply: 0, txCount: 0, spend: 0 }, weeks: [] } });
   }
 }
 

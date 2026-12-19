@@ -59,7 +59,10 @@
   const selRadar = () => {
     if (!selWeeks.length) return "";
     const abilities = extra.sel.abilities;
-    const first = selWeeks[0], last = selWeeks[selWeeks.length - 1];
+    const last = selWeeks[selWeeks.length - 1];
+    // 虛線＝基準線（本學年前 3 週平均，下學期延續上學期）；舊資料沒有 baseline 時退回第一週
+    const bl = extra.sel.baseline;
+    const first = bl ? { avg: bl.avg, period: bl.label } : selWeeks[0];
     const cx = 130, cy = 118, r = 78;
     const pt = (i, ratio) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / abilities.length;
@@ -71,7 +74,7 @@
       const [x, y] = pt(i, 1.28);
       return `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="12" fill="#57606f">${App.esc(a)}</text>`;
     }).join("");
-    const same = first.week === last.week;
+    const same = selWeeks.length < 2;
     return `
     <section class="card" style="--accent:#5F27CD">
       <h2>🧠 全班 SEL 成長雷達</h2>
