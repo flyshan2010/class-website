@@ -18,6 +18,8 @@
  *   本週工作天數＝上課日扣掉校外活動日與休業式（2026-10-06 老師裁定，原本寫死 5；判定正本 lib/school-days.mjs）
  *   ⑤ 班級常規獎勵 達成天數 × 1 ＋ 本週工作天全到再 +3（例外管理：有常規未達成紀錄才扣那天）
  *   ⑥ 作業完成獎勵 本週無作業類負向紀錄、且至少 1 天有「作業完成」tally → +5（一週一筆；本週無該 tally 一律不給）
+ *   ⑧ 全班潔牙達成率 一週 ≥80% → 在學每人 +5（老師 2026-12-19 定；**試算觀察期：只顯示、不計入合計、不入帳**，
+ *                  幾輪穩定、老師說要開始發才接進 f31；判斷正本 lib/teeth-rate.mjs）
  * 消費類（購物／兌換／捐款／臨時加減幣）是當天結，不在週結範圍。
  *
  * 午餐輪值輪次 =（該學期週次 −1）% 完整輪替週數 + 1，下學期從第 1 輪重新起算。
@@ -36,6 +38,7 @@ import { evaluate, loadFixedBase } from "./lib/price.mjs";
 import { weekInfo } from "./lib/school-days.mjs";
 import { oncePerDay, pairsOfPage } from "./lib/once-per-day.mjs";
 import { settleInboxDecision } from "./lib/settle-inbox.mjs";
+import { classTeethRate, pct, TEETH_TARGET, TEETH_PAY } from "./lib/teeth-rate.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const readJSON = async f => JSON.parse(await readFile(path.join(ROOT, "data", f), "utf8"));
@@ -327,6 +330,11 @@ const badFine = [...cleanBad.entries()].filter(([s, n]) => n >= CLEAN_BAD_LIMIT 
 const badTotal = badFine.length * CLEAN_BAD_FINE;
 const seatList = set => [...set].sort((a, b) => a - b).join("、");
 
+// ⑧ 全班潔牙達成率（試算觀察期：不計入合計、不入帳）───────────────────
+const teeth = classTeethRate(weekLogs.map(l => ({
+  date: (l.properties?.["日期"]?.date?.start ?? "").slice(0, 10), pn: sel(l, "正負向"), desc: titleOf(l), students: relIds(l, "學生"),
+})), roster.map(r => r.id), wk.workDays);
+
 // ── 防重複：①③④⑤ 本週是否已經入過帳（2026-09-04 新增）────────────
 /* ② 靠「紀錄id×學生id」防重複，①③④⑤ 原本完全沒有防線——只要公式跑得出來就照列，
    於是 09-04 手動發完薪水後，同日的試算又把同一筆 1115 幣列成「尚未入帳」。
@@ -448,6 +456,8 @@ const lines = [
     + (badWb.size ? `｜已寫回紀錄庫、改由②入帳：座號 ${seatList(badWb)}` : ""),
   `　　　　　　　　合計 ${total} 幣`
   + (due === total ? "" : `\n　　　　　　　　**本次實際待入帳 ${due} 幣**（其餘已入帳，見上方 ⚠️）`),
+  `⑧ 全班潔牙達成率（試算觀察・**不計入合計、不入帳**）　${pct(teeth.rate)}（沒潔牙 ${teeth.miss}／應潔牙 ${teeth.due} 人次）`
+  + `｜門檻 ${TEETH_TARGET}% → ${teeth.hit ? `達標，正式實施時每人 +${TEETH_PAY}、全班 ${TEETH_PAY * roster.length} 幣` : "未達標"}`,
   `確認無誤 → 在 Claude Code 說「週結」即入帳（**只入「待入帳」的部分**）；有問題就先改資料再說一次。`,
   ...inflLines,
 ];
