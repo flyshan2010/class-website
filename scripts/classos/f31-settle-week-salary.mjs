@@ -1,5 +1,5 @@
 /**
- * f31｜週結薪水類（①職務 ③打掃 ④午餐 ⑤常規獎勵）入帳
+ * f31｜週結薪水類（①職務 ③打掃 ④午餐 ⑤常規獎勵）＋⑧ 全班潔牙達成獎勵 入帳
  * ───────────────────────────────────────────────────────────────
  * 背景（2026-09-18）：② 獎懲有 f29 可以入帳，①③④⑤ 一直是 Claude Code 用 MCP 逐筆手建
  *   （第2週 160 筆就是這樣進去的）。逐人金額只有 f24 試算算得出來，手建這一段等於
@@ -10,12 +10,15 @@
  *   公式因此仍然只有 f24 一份正本，不會兩邊各改各的漂掉（U58）。
  *
  * 冪等：鍵＝（事由前綴 × 學生頁 id），與 f24 的防重複判定同一套事由格式：
- *   第N週薪水（職務）／第N週打掃薪水／第N週午餐工作薪水／第N週班級常規獎勵。
+ *   第N週薪水（職務）／第N週打掃薪水／第N週午餐工作薪水／第N週班級常規獎勵／第N週全班潔牙達成獎勵（⑧，2026-12-19 起）。
  *   已經有同前綴同學生的帳列 → 那個人那一類跳過（不是整類跳過：補漏才補得進來）。
+ *   只認日期落在「該週起日～迄日＋7 天」的帳列（2026-12-19 補）：下學期又有「第1週…」，
+ *   不限日期會把上學期同週次的帳列當成已入帳，整週靜默不發。
  *
  * 用法：GitHub Actions → ClassOS Phase F 工具 → task=f31-settle-week-salary
  *       week=四上第3週(9/14-9/18)（必填，逐字等於 weeks.json 的「標籤」）
- *       payload={"job":{"1":25,…},"clean":{…},"lunch":{…},"routine":{…}}（必填，座號→金額）
+ *       payload={"job":{"1":25,…},"clean":{…},"lunch":{…},"routine":{…},"teeth":{…}}（必填，座號→金額；
+ *               直接整行複製 f24 印的「f31 payload」，teeth 沒達標就是 {}）
  *       mode=dry-run（預設，只列不寫）／execute（實際入帳）
  *
  * ⚠️ 本 repo 為 PUBLIC，Actions log 公開可讀——只印座號與金額，不印姓名。
@@ -37,7 +40,7 @@ try {
   process.exit(1);
 }
 if (!PAYLOAD || typeof PAYLOAD !== "object") {
-  console.error('❌ 缺少 payload。格式：{"job":{"1":25},"clean":{},"lunch":{},"routine":{}}');
+  console.error('❌ 缺少 payload。格式：{"job":{"1":25},"clean":{},"lunch":{},"routine":{},"teeth":{}}（整行複製 f24 印的「f31 payload」）');
   process.exit(1);
 }
 
@@ -90,10 +93,14 @@ const KINDS = [
   { key: "clean",   prefix: `第${TERM_NO}週打掃薪水`,     label: "③ 打掃薪水" },
   { key: "lunch",   prefix: `第${TERM_NO}週午餐工作薪水`, label: "④ 午餐工作薪水" },
   { key: "routine", prefix: `第${TERM_NO}週班級常規獎勵`, label: "⑤ 班級常規獎勵" },
+  { key: "teeth",   prefix: `第${TERM_NO}週全班潔牙達成獎勵`, label: "⑧ 全班潔牙達成獎勵" },
 ];
+const SPAN_TO = new Date(Date.parse(hit.迄 + "T00:00:00Z") + 7 * 864e5).toISOString().slice(0, 10);
+const inSpan = b => { const d = (b.properties?.["日期"]?.date?.start ?? "").slice(0, 10); return d >= hit.起 && d <= SPAN_TO; };
 const bank = await queryAll(DS.bank);
 const booked = new Set();   // `${kind}|${學生頁id}`
 for (const b of bank) {
+  if (!inSpan(b)) continue;
   const subj = anyText(b, "事由");
   const k = KINDS.find(x => subj.startsWith(x.prefix));
   if (!k) continue;
@@ -109,6 +116,7 @@ const subjectOf = (kind, seat, amt) => {
   if (kind === "job")     return `第${TERM_NO}週薪水（${bySeat.get(seat)?.job || "未填職務"}）`;
   if (kind === "clean")   return `第${TERM_NO}週打掃薪水（${amt / PER_TIME} 次 × ${PER_TIME} 幣）`;
   if (kind === "lunch")   return `第${TERM_NO}週午餐工作薪水（${amt / PER_TIME} 次 × ${PER_TIME} 幣）`;
+  if (kind === "teeth")   return `第${TERM_NO}週全班潔牙達成獎勵（全班一週潔牙達成率達標，每人 ${amt} 幣）`;
   // 全勤＝WORK_DAYS＋3，一定大於 WORK_DAYS；沒全勤最多 WORK_DAYS−1 → 用「金額 > 工作天數」分辨不會混淆
   const days = amt > WORK_DAYS ? amt - ROUTINE_FULL : amt;
   return `第${TERM_NO}週班級常規獎勵（${days} 天 × 1 幣${days === WORK_DAYS ? `＋全勤 ${ROUTINE_FULL} 幣` : ""}）`;
@@ -133,7 +141,7 @@ for (const k of KINDS) {
         "週次": { rich_text: rt(WEEK) },
         "學年": { select: { name: yearOf(DATE) } },
         "學生": { relation: [{ id: r.id }] },
-        "類型": { select: { name: "薪水" } },
+        "類型": { select: { name: k.key === "teeth" ? "獎勵金" : "薪水" } },
         "金額": { number: amt },
       },
     });
@@ -180,6 +188,7 @@ for (let attempt = 1; attempt <= 3; attempt++) {
   bank2 = await queryAll(DS.bank);
   booked2 = new Set();
   for (const b of bank2) {
+    if (!inSpan(b)) continue;
     const subj = anyText(b, "事由");
     const k = KINDS.find(x => subj.startsWith(x.prefix));
     if (!k) continue;
@@ -192,6 +201,7 @@ for (let attempt = 1; attempt <= 3; attempt++) {
 const bankFinal = bank2;
 let sum2 = 0, n2 = 0, noYear = 0;
 for (const b of bankFinal) {
+  if (!inSpan(b)) continue;
   const subj = anyText(b, "事由");
   if (!KINDS.some(x => subj.startsWith(x.prefix))) continue;
   n2++; sum2 += b.properties?.["金額"]?.number ?? 0;

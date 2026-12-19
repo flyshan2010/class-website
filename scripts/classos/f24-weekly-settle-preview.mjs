@@ -18,8 +18,8 @@
  *   本週工作天數＝上課日扣掉校外活動日與休業式（2026-10-06 老師裁定，原本寫死 5；判定正本 lib/school-days.mjs）
  *   ⑤ 班級常規獎勵 達成天數 × 1 ＋ 本週工作天全到再 +3（例外管理：有常規未達成紀錄才扣那天）
  *   ⑥ 作業完成獎勵 本週無作業類負向紀錄、且至少 1 天有「作業完成」tally → +5（一週一筆；本週無該 tally 一律不給）
- *   ⑧ 全班潔牙達成率 一週 ≥75% → 在學每人 +5（老師 2026-12-19 定，原 80% 同日改 75%；**試算觀察期：只顯示、不計入合計、不入帳**，
- *                  幾輪穩定、老師說要開始發才接進 f31；判斷正本 lib/teeth-rate.mjs）
+ *   ⑧ 全班潔牙達成獎勵 全班一週潔牙達成率 ≥75% → 在學每人 +5（老師 2026-12-19 定，原 80% 同日改 75%；
+ *                  同日老師說正式發，第 17 週起計入合計與待入帳，入帳走 f31 payload 的 teeth 鍵；判斷正本 lib/teeth-rate.mjs）
  * 消費類（購物／兌換／捐款／臨時加減幣）是當天結，不在週結範圍。
  *
  * 午餐輪值輪次 =（該學期週次 −1）% 完整輪替週數 + 1，下學期從第 1 輪重新起算。
@@ -330,10 +330,12 @@ const badFine = [...cleanBad.entries()].filter(([s, n]) => n >= CLEAN_BAD_LIMIT 
 const badTotal = badFine.length * CLEAN_BAD_FINE;
 const seatList = set => [...set].sort((a, b) => a - b).join("、");
 
-// ⑧ 全班潔牙達成率（試算觀察期：不計入合計、不入帳）───────────────────
+// ⑧ 全班潔牙達成獎勵（2026-12-19 起正式計入；全班一起達標、在學每人同額）──────────
 const teeth = classTeethRate(weekLogs.map(l => ({
   date: (l.properties?.["日期"]?.date?.start ?? "").slice(0, 10), pn: sel(l, "正負向"), desc: titleOf(l), students: relIds(l, "學生"),
 })), roster.map(r => r.id), wk.workDays);
+const teethBySeat = new Map(teeth.hit ? roster.map(r => [r.seat, TEETH_PAY]) : []);
+const teethTotal = TEETH_PAY * teethBySeat.size;
 
 // ── 防重複：①③④⑤ 本週是否已經入過帳（2026-09-04 新增）────────────
 /* ② 靠「紀錄id×學生id」防重複，①③④⑤ 原本完全沒有防線——只要公式跑得出來就照列，
@@ -358,6 +360,7 @@ const paid = {
   lunch: paidOf(new RegExp(`^第${W}週午餐工作薪水`)),
   routine: paidOf(new RegExp(`^第${W}週(班級)?常規獎勵`)),
   hw: paidOf(new RegExp(`^第${W}週作業完成獎勵`)),
+  teeth: paidOf(new RegExp(`^第${W}週全班潔牙達成獎勵`)),
 };
 const mark = (p) => p.n ? `　⚠️ **已入帳 ${p.sum} 幣（${p.n} 筆），本次不重複計**` : "";
 
@@ -371,11 +374,22 @@ console.log(`　① 職務薪水　　${roster.filter(r => r.pay).sort((a, b) =>
 console.log(`　③ 打掃薪水　　${perSeat(new Map([...cleanBySeat].map(([s, n]) => [s, n * CLEAN_PAY])))}`);
 console.log(`　④ 午餐薪水　　${perSeat(new Map([...lunchBySeat].map(([s, n]) => [s, n * LUNCH_PAY])))}`);
 console.log(`　⑤ 常規獎勵　　${perSeat(routineBySeat)}`);
+console.log(`　⑧ 潔牙達成　　${perSeat(teethBySeat)}`);
+// 入帳端 f31 的 payload 直接整行複製（座號→金額；只印座號與金額）
+const asObj = m => Object.fromEntries([...m.entries()].sort((a, b) => a[0] - b[0]).map(([s, v]) => [String(s), v]));
+console.log(`　f31 payload　${JSON.stringify({
+  job: asObj(new Map(roster.filter(r => r.pay).map(r => [r.seat, r.pay]))),
+  clean: asObj(new Map([...cleanBySeat].map(([s, n]) => [s, n * CLEAN_PAY]))),
+  lunch: asObj(new Map([...lunchBySeat].map(([s, n]) => [s, n * LUNCH_PAY]))),
+  routine: asObj(routineBySeat),
+  teeth: asObj(teethBySeat),
+})}`);
 
-const total = salary + rewardSum + cleanTotal + lunchTotal + routineTotal + hwTotal + badTotal;
+const total = salary + rewardSum + cleanTotal + lunchTotal + routineTotal + hwTotal + badTotal + teethTotal;
 // 實際還要入帳的＝扣掉已入過帳的那幾項（②本來就只算未入帳的；⑦ 已入帳者必有寫回列，已在上面排除）
 const due = (paid.job.n ? 0 : salary) + rewardSum + (paid.clean.n ? 0 : cleanTotal)
-  + (paid.lunch.n ? 0 : lunchTotal) + (paid.routine.n ? 0 : routineTotal) + (paid.hw.n ? 0 : hwTotal) + badTotal;
+  + (paid.lunch.n ? 0 : lunchTotal) + (paid.routine.n ? 0 : routineTotal) + (paid.hw.n ? 0 : hwTotal) + badTotal
+  + (paid.teeth.n ? 0 : teethTotal);
 // ── 🎈 通膨體檢（2026-09-12 老師指示自動化）───────────────────────────────
 /* 為什麼要做：作業完成 +5 之類的定額不是失衡主因（占總收入約 9%），真正會讓獎勵失去意義的是
    「錢一直進、沒什麼出去」。兩週實測：總收入 5427 幣、總支出只 730 幣（12.4%），
@@ -454,10 +468,10 @@ const lines = [
   `⑦ 打掃未達標班規③　${badTotal} 幣`
     + (badFine.length ? `（${badFine.map(([s, n]) => `座號${s}（${n} 次）`).join("、")}，各 ${CLEAN_BAD_FINE}；入帳時先寫回紀錄庫）` : "（本週無人累計 ≥3 次）")
     + (badWb.size ? `｜已寫回紀錄庫、改由②入帳：座號 ${seatList(badWb)}` : ""),
+  `⑧ 全班潔牙達成獎勵　${teethTotal} 幣｜達成率 ${pct(teeth.rate)}（沒潔牙 ${teeth.miss}／應潔牙 ${teeth.due} 人次）`
+  + `｜門檻 ${TEETH_TARGET}% → ${teeth.hit ? `達標，在學每人 +${TEETH_PAY}` : "未達標，本週不發"}${mark(paid.teeth)}`,
   `　　　　　　　　合計 ${total} 幣`
   + (due === total ? "" : `\n　　　　　　　　**本次實際待入帳 ${due} 幣**（其餘已入帳，見上方 ⚠️）`),
-  `⑧ 全班潔牙達成率（試算觀察・**不計入合計、不入帳**）　${pct(teeth.rate)}（沒潔牙 ${teeth.miss}／應潔牙 ${teeth.due} 人次）`
-  + `｜門檻 ${TEETH_TARGET}% → ${teeth.hit ? `達標，正式實施時每人 +${TEETH_PAY}、全班 ${TEETH_PAY * roster.length} 幣` : "未達標"}`,
   `確認無誤 → 在 Claude Code 說「週結」即入帳（**只入「待入帳」的部分**）；有問題就先改資料再說一次。`,
   ...inflLines,
 ];
@@ -468,7 +482,7 @@ const inbox = settleInboxDecision({
   formula: {
     job: { total: salary, paidN: paid.job.n }, clean: { total: cleanTotal, paidN: paid.clean.n },
     lunch: { total: lunchTotal, paidN: paid.lunch.n }, routine: { total: routineTotal, paidN: paid.routine.n },
-    hw: { total: hwTotal, paidN: paid.hw.n },
+    hw: { total: hwTotal, paidN: paid.hw.n }, teeth: { total: teethTotal, paidN: paid.teeth.n },
   },
   rewardN, badN: badFine.length,
   ledgerHits: Object.values(paid).reduce((a, p) => a + p.n, 0) + bkWeekRel,
