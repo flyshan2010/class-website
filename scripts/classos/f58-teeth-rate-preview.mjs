@@ -13,7 +13,7 @@ import { readFile } from "node:fs/promises";
 import { queryAll, DS } from "./lib/notion.mjs";
 import { weekDays } from "./lib/report-grades.mjs";
 
-const [TH, AMT] = ((process.env.PAYLOAD ?? "").trim().split(/\s+/).map(Number).filter(Number.isFinite).concat([90, 5, 5])).slice(0, 2);
+const [TH, AMT] = ((process.env.PAYLOAD ?? "").trim().split(/\s+/).filter(Boolean).map(Number).filter(Number.isFinite).concat([90, 5])).slice(0, 2);
 const readJSON = async f => JSON.parse(await readFile(new URL(`../../data/${f}`, import.meta.url), "utf8"));
 const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
 const terms = (await readJSON("weeks.json")).學期 ?? [];
@@ -32,7 +32,7 @@ const labels = new Set(weeks.map(w => w.標籤));
 const logs = (await queryAll(DS.log)).filter(p => labels.has(txt(p, "週次")));
 console.log(`📅 ${today}｜${weeks[0]?.標籤} ～ ${weeks.at(-1)?.標籤}，共 ${weeks.length} 週｜在學 ${roster.length} 位｜建議規則：達成率 ≥ ${TH}% → 每人 +${AMT} 幣（只試算）`);
 
-const rows = [];
+const rows = [], wdMiss = [0, 0, 0, 0, 0, 0, 0];
 for (const w of weeks) {
   const days = new Set(weekDays(w.起).filter(d => d >= (w.上課起 ?? w.起) && d <= (w.上課迄 ?? w.迄)));
   const miss = new Set(), leave = new Set(), missDays = new Set();
@@ -43,7 +43,7 @@ for (const w of weeks) {
       if (!inRoster.has(sid)) continue;
       const key = `${sid}|${day(p)}`;
       if (desc.includes("到校請假")) leave.add(key);
-      else if (sel1(p, "正負向") === "－" && desc.includes("潔牙") && !desc.includes("含氟")) { miss.add(key); missDays.add(day(p)); }
+      else if (sel1(p, "正負向") === "－" && desc.includes("潔牙") && !desc.includes("含氟")) { if (!miss.has(key)) wdMiss[new Date(day(p) + "T00:00:00Z").getUTCDay()]++; miss.add(key); missDays.add(day(p)); }
     }
   }
   const due = roster.length * days.size - leave.size;
@@ -54,6 +54,7 @@ for (const w of weeks) {
 const pct = x => (Number.isFinite(x) ? (Math.floor(x * 10 + 0.5) / 10).toFixed(1) + "%" : "—");
 console.log("\n週次｜應潔牙人次｜沒潔牙人次｜達成率｜全班沒人漏刷的天數（若是沒檢核，請人工確認）｜是否達標");
 for (const r of rows) console.log(`${r.w}｜${r.due}｜${r.miss}｜${pct(r.rate)}｜${r.noMissDays}/${r.n} 天｜${r.rate >= TH ? `✅ 每人 +${AMT}` : "—"}`);
+console.log("\n沒潔牙人次依星期：" + ["日", "一", "二", "三", "四", "五", "六"].map((d, i) => `${d} ${wdMiss[i]}`).slice(1, 6).join("｜"));
 const hit = th => rows.filter(r => r.rate >= th).length;
 console.log("\n各門檻會達成的週數：" + [80, 85, 90, 95].map(th => `${th}% ${hit(th)}/${rows.length} 週`).join("｜"));
 const n = hit(TH);
