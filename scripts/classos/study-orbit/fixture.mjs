@@ -24,7 +24,7 @@ export function fixture() {
     id: qid(), type: "配合", level: L2, slot: 1, span: 4, mother, kp: `${L2}-K1`,
     blindspots: [`${L2}-B1`, `${L2}-B2`],
     optionBlindspots: `1=${L2}-B1\n2=${L2}-B2\n3=${L2}-B1\n4=${L2}-B2`,
-    left: ["一", "二", "三", "四"], right: [`甲${n}`, `乙${n}`, `丙${n}`, `丁${n}`],
+    left: ["一", "二", "三", "四"], right: [`甲${n}`, `乙${n}`, `丙${n}`, `丁${n}`], answer: "1B,2D,3A,4C",
     hint1: "想一想", hint2: "對照", explanation: "因為……", status: "可用",
   });
   const m1 = match("");

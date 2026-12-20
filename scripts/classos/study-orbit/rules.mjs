@@ -416,8 +416,8 @@ export function towerMerge(a, b) {
   return out;
 }
 
-/* ===== 百鍊塔・國語字詞階（ch）、社會常識階（so）：從題本抽題（P3 §13.1、§13.2、§13.4）===== */
-export const TOWER_STAIR_SUBJ = { ch: "國語", ma: "數學", so: "社會" }; // 階 → 題本科目（代理只收對應科目題本那一格）
+/* ===== 百鍊塔・國語字詞階（ch）、社會常識階（so）、校本・成語階（xb）：從題本抽題（P3 §13.1、§13.2、§13.4；xb＝FQ 線 2026-12-20）===== */
+export const TOWER_STAIR_SUBJ = { ch: "國語", ma: "數學", so: "社會", xb: "校本" }; // 階 → 題本科目（代理只收對應科目題本那一格）
 export const TOWER_TW = { 字音: 0, 字義: 0, 字形: 0, 詞義: 1, 情境: 1 }; // 塔題類 → 0＝該課字層（2n−1）、1＝詞層（2n）
 export const TOWER_POOL_MIN = 10;  // 題池 ≥10 題才開層
 export const TOWER_POOL_FULL = 20; // 目標每層 20 題
@@ -443,10 +443,12 @@ const twSize = (x) => (Array.isArray(x) ? x.length : x ? Object.keys(x).length :
  * 該階的題池：回 {層號: [題目項…]}（題目項＝{key, stem, opts:[{L,text}×4], ans}，依 key 排序）；數學或沒有題本回 null。
  * 國語：島號 n、題目 tw（塔題類）屬字音／字義／字形 → 層 2n−1，詞義／情境 → 層 2n。
  * 社會：結構裡帶 tower 的關、slots 標「基礎」那幾格的全部題 → 第 tower 層。
+ * 校本（xb）：結構裡帶 tower 的關、該關的配合題（拆題）＋純文字選擇題（沒有素材、不在題組）→ 第 tower 層；
+ *   是非題、看圖題（素材類型＝圖片）、閱讀題組留在闖關練，不進塔（FQ 線範本 v3）。
  * @param book 題本檔（data/study-orbit/<代碼>.json）；structure＝index.json 該本的 structure
  */
 export function towerPool(stair, book, structure) {
-  if ((stair !== "ch" && stair !== "so") || !book) return null;
+  if ((stair !== "ch" && stair !== "so" && stair !== "xb") || !book) return null;
   const lv = {}, out = {};
   ((structure && structure.islands) || []).forEach((isl) => (isl.levels || []).forEach((l) => { lv[l.code] = { n: Number(isl.id), tower: Number(l.tower), slots: l.slots || [] }; }));
   (book.questions || []).forEach((q) => {
@@ -454,7 +456,8 @@ export function towerPool(stair, book, structure) {
     if (!L) return;
     let f = 0;
     if (stair === "ch") { const t = TOWER_TW[q.tw]; if (t !== undefined && L.n >= 1) f = 2 * L.n - 1 + t; }
-    else if (L.tower >= 1 && L.slots[q.slot - 1] === "基礎") f = L.tower;
+    else if (stair === "so") { if (L.tower >= 1 && L.slots[q.slot - 1] === "基礎") f = L.tower; }
+    else if (L.tower >= 1 && !q.group && !q.materialType && (q.type === "配合" || q.type === "選擇")) f = L.tower;
     if (f) twItems(q).filter(twOk).forEach((it) => { (out[f] = out[f] || []).push(it); });
   });
   Object.keys(out).forEach((f) => out[f].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)));
@@ -494,10 +497,10 @@ export function towerScoreBank(pool, floor, keys, picked) {
   if (picked.some((p) => TW_L.indexOf(String(p)) < 0)) return -1;
   return ks.filter((k, i) => m[k] === String(picked[i])).length;
 }
-export const TOWER_STAIR_TITLE = { ch: "國語・字詞階", ma: "數學・算力階", so: "社會・常識階" };
+export const TOWER_STAIR_TITLE = { ch: "國語・字詞階", ma: "數學・算力階", so: "社會・常識階", xb: "校本・成語階" };
 /**
  * 各層層名（陣列索引＝層號−1，沒有的層＝""）：數學＝TOWER_FLOORS.ma；
- * 國語＝「〈課名〉・字／詞」（課名取該島第一關名稱「・」前面）；社會＝帶 tower 那一關的名稱。
+ * 國語＝「〈課名〉・字／詞」（課名取該島第一關名稱「・」前面）；社會、校本＝帶 tower 那一關的名稱。
  */
 export function towerNames(stair, structure) {
   if (stair === "ma") return TOWER_FLOORS.ma.slice();

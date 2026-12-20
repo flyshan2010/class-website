@@ -9,6 +9,7 @@ import { createHash, createHmac, randomUUID } from "node:crypto";
 import vm from "node:vm";
 import { build } from "./build-so-proxy.mjs";
 import { decodeSave, towerFloor, towerPool, towerFloors, towerFloorBank } from "./classos/study-orbit/rules.mjs";
+import { buildXb } from "./classos/study-orbit/fixture-xb.mjs";
 
 const SRC = readFileSync(new URL("./apps-script-proxy-v2.gs", import.meta.url), "utf8");
 const BOOK = JSON.parse(readFileSync(new URL("../data/study-orbit/m-h-4a.json", import.meta.url), "utf8"));
@@ -18,8 +19,10 @@ const CH_IX = REAL_INDEX.books.find((b) => b.code === "c-h-4a");
 const CH_BOOK = JSON.parse(readFileSync(new URL("../data/study-orbit/c-h-4a.json", import.meta.url), "utf8"));
 { const kp = Object.fromEntries(CH_BOOK.kps.map((k) => [k.code, k])); let i = 0;
   CH_BOOK.questions.forEach((q) => { if (/字詞語詞/.test(kp[q.kp]?.reviewCard || "")) q.tw = q.type === "配合" ? "詞義" : ["字音", "字義", "字形", "詞義", "情境"][i++ % 5]; }); }
+// v2.31：校本題本用沙盒假題本（fixture-xb.mjs，和班網同步同一套 buildBookFiles 產生）
+const XB = buildXb();
 const INDEX = { books: [{ code: "m-h-4a", subject: "數學", structure: REAL_INDEX.books.find((b) => b.code === "m-h-4a").structure }, { code: "s-k-4a", subject: "社會" },
-  { code: "c-h-4a", subject: "國語", structure: CH_IX.structure }] };
+  { code: "c-h-4a", subject: "國語", structure: CH_IX.structure }, XB.entry] };
 const DS = { roster: "ad232b7a-c7f8-4a68-b224-5b2d5b16599a", book: "41ab1f9d-7e45-8171-bb0d-000be3c15679",
   prog: "41ab1f9d-7e45-819c-90b8-000b0870e17e", log: "41ab1f9d-7e45-814c-83c1-000b89fcfdf0",
   progSim: "41bb1f9d-7e45-8171-8630-000b4c3f9633", logSim: "41bb1f9d-7e45-8188-a73b-000b5f24b177" };
@@ -79,6 +82,7 @@ function makeWorld({ start = "2026-11-20T02:00:00Z", n = 8, calendar = [] } = {}
         if (path === "study-orbit/m-h-4a.json") return resp(200, BOOK);
         if (path === "study-orbit/s-k-4a.json") return resp(200, { questions: [] });
         if (path === "study-orbit/c-h-4a.json") return resp(200, CH_BOOK);
+        if (path === "study-orbit/x-sb-4a.json") return resp(200, XB.book);
         if (path === "calendar.json") return resp(200, calendar);
         return resp(404, {});
       }
@@ -527,7 +531,7 @@ test("so_test_clear：只清測試座號的暫存區；dry 回用量", () => {
 
 test("暫停開關、鎖拿不到、版本號", () => {
   const w = makeWorld();
-  assert.equal(w.post({ action: "version" }).version, "2.30");
+  assert.equal(w.post({ action: "version" }).version, "2.31");
   const s = session(w, 3); s.pull();
   w.lock.free = false;
   const busy = s.push(round("ggggggg"));
@@ -540,7 +544,7 @@ test("暫停開關、鎖拿不到、版本號", () => {
 test("v2.25 so_health：免口令只回數字；429 另計、卡住 60 分鐘才算；暫停中也查得到", () => {
   const w = makeWorld();
   let h = w.post({ action: "so_health" });
-  assert.deepEqual([h.ok, h.version, h.stuck, h.err7.fail, h.err7.retry, h.lastFail], [true, "2.30", 0, 0, 0, null]);
+  assert.deepEqual([h.ok, h.version, h.stuck, h.err7.fail, h.err7.retry, h.lastFail], [true, "2.31", 0, 0, 0, null]);
   const iso = (ms) => new Date(ms).toISOString();
   w.store.set("so:err", JSON.stringify([[iso(w.clock.t - 8 * 864e5), "自學紀錄寫入 500 舊的"], [iso(w.clock.t - 3600e3), "429 pages"],
     [iso(w.clock.t - 7200e3), "自學進度寫入 502 m-h-4a:3"], [iso(w.clock.t - 60e3), "暫存區超過 400KB，已逐出到 290KB"]]));
@@ -702,7 +706,7 @@ test("v2.27 orbit_class／orbit_student：不帶口令、錯口令都回口令�
     assert.equal(w.post({ action, seat: 1, pw: "錯的" }).error, "口令錯誤");
     assert.equal(w.post({ action, seat: 1, token: "x" }).error, "口令錯誤");
   }
-  assert.equal(w.post({ action: "version" }).version, "2.30");
+  assert.equal(w.post({ action: "version" }).version, "2.31");
 });
 
 test("v2.27 orbit_class：暫存區＋Notion 補齊（唯讀）；體驗座號不算；只有座號與數字；快取 60 秒", () => {
@@ -888,4 +892,44 @@ test("v2.29 教師專區：三階並列（國語層名從題本結構取）", ()
   assert.equal(r.tower[0].names.length, 24);
   assert.equal(r.tower[0].at[CH_FL[0]], 1);
   assert.deepEqual(Object.keys(w.post({ action: "orbit_student", pw: "pw", seat: 3 }).tower).sort(), ["ch", "ma"]);
+});
+
+// ───────────── v2.31 校本區：百鍊之塔「校本・成語階」（xb）＋是非題判題（FQ 線 2026-12-20）─────────────
+const XB_POOL = towerPool("xb", XB.book, XB.entry.structure), XB_FL = towerFloors("xb", XB_POOL);
+function xbEv(floor, seed, ok, sec = 60) {
+  const qs = towerFloorBank(XB_POOL, floor, seed);
+  return ["t", "xb", floor, seed, qs.map((q, i) => (i < ok ? q.ans : q.ans === "A" ? "B" : "A")), sec, 0, qs.map((q) => q.key)];
+}
+test("v2.31 校本階：校本格送 xb 收、第 1 層直接開、依序開放；數學格送 xb 不收；落地校本列只寫 {xb}；教師專區四階", () => {
+  assert.deepEqual(XB_FL, [1, 2, 3, 4, 5]);
+  const w = makeWorld({ start: "2026-12-21T02:00:00Z" });
+  const s = session(w, 3); s.pull();
+  assert.deepEqual(s.push([xbEv(1, 5, 10)]).tw, {}, "數學題本那一格送 xb：不收");
+  let r = pushTo(w, s, "x-sb-4a", [xbEv(2, 6, 10)]);
+  assert.deepEqual(r.tw, {}, "第 2 層還沒開放：不收");
+  r = pushTo(w, s, "x-sb-4a", [xbEv(1, 7, 9, 41), xbEv(2, 8, 10, 39), xbEv(3, 9, 8, 30)]);
+  assert.deepEqual(r.tw.xb, [2, 41, 39], "過第 1 層開第 2 層；第 3 層 8 題沒過不記");
+  assert.ok(/"XB4-\d{4}(#\d)?":"[A-D]"/.test(w.cacheMap.get("so:tp:x-sb-4a").v), "題池快取只有 key 與正解");
+  w.flush();
+  const row = w.rowsOf(DS.prog).find((p) => w.text(p.properties.標題) === "115｜x-sb-4a｜03");
+  assert.deepEqual(JSON.parse(w.text(row.properties.百鍊塔)), { xb: [2, 41, 39] });
+  const c = w.post({ action: "orbit_class", pw: "pw" });
+  const T = c.tower.find((t) => t.stair === "xb");
+  assert.equal(T.title, "校本・成語階"); assert.equal(T.names.length, 5); assert.equal(T.at[2], 1);
+  assert.deepEqual(w.post({ action: "orbit_student", pw: "pw", seat: 3 }).tower.xb, [2, 41, 39]);
+});
+test("v2.31 是非題：答案 ○／× 照原本的判題（字串比對）；答錯發掛在錯答上的盲點卡；看圖題照選擇題判", () => {
+  const w = makeWorld({ start: "2026-12-21T02:00:00Z" }), c = w.ctx;
+  assert.equal(c.soJudge_("○", "○"), true); assert.equal(c.soJudge_("○", "×"), false); assert.equal(c.soJudge_("×", "A"), false);
+  const tf = XB.book.questions.filter((q) => q.level === "x-sb-4a-1-1" && q.type === "是非");
+  const pic = XB.book.questions.find((q) => q.level === "x-sb-4a-1-1" && q.materialType === "圖片");
+  const s = session(w, 4); s.pull();
+  const wrong = tf[0].answer === "○" ? "×" : "○";
+  const r = pushTo(w, s, "x-sb-4a", [["a", "1-1", 4, tf[0].id, wrong, 0, 9, 1], ["a", "1-1", 4, tf[1].id, tf[1].answer, 0, 9, 2],
+    ["a", "1-1", 5, pic.id, pic.answer, 0, 9, 1]]);
+  assert.equal(r.ok, true, JSON.stringify(r).slice(0, 200));
+  const cell = w.cell(4, "x-sb-4a");
+  assert.equal(cell.rr.L, "xxxsgxx", "第 4 格再挑戰對＝銀；第 5 格看圖第一次對＝金");
+  const m = decodeSave(cell.save), bs = tf[0].ob[wrong].slice("x-sb-4a-".length);
+  assert.deepEqual(m.cd[bs][0], "d", "錯答掛的盲點：發卡後再挑戰答對＝已克服");
 });
