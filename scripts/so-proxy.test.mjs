@@ -933,3 +933,16 @@ test("v2.31 是非題：答案 ○／× 照原本的判題（字串比對）；�
   const m = decodeSave(cell.save), bs = tf[0].ob[wrong].slice("x-sb-4a-".length);
   assert.deepEqual(m.cd[bs][0], "d", "錯答掛的盲點：發卡後再挑戰答對＝已克服");
 });
+test("v2.31 修正：教師專區社會階層名從題本結構帶出來（v2.30 讀 index.json 時丟了 tower 欄，層名是空的）", () => {
+  const ent = INDEX.books.find((b) => b.code === "s-k-4a"), keep = ent.structure;
+  ent.structure = REAL_INDEX.books.find((b) => b.code === "s-k-4a").structure; // 真社會題本結構（10 關各帶 tower 1–10）
+  try {
+    const w = makeWorld({ start: "2026-12-21T02:00:00Z" });
+    w.store.set("so:tw:3", JSON.stringify({ so: [2, 40] })); // 模擬 3 號玩過社會階第 1 層
+    const T = w.post({ action: "orbit_class", pw: "pw" }).tower.find((t) => t.stair === "so");
+    assert.equal(T.title, "社會・常識階");
+    assert.equal(T.names.length, 10);
+    assert.equal(T.names[0], "家鄉在哪裡"); assert.equal(T.names[9], "現代的節日");
+    assert.ok(T.names.every((n) => n), "十層都有層名");
+  } finally { ent.structure = keep; }
+});
