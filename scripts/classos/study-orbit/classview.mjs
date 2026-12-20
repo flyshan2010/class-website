@@ -59,7 +59,7 @@ function cvWk(arr, ws) { // 週計數 [起算日, …]；不是本週＝全 0；
  * 回 [{stair, title, names, at, played, who, none}]（依 國語、數學、社會；沒有人玩過的階不列）；三階都沒人玩回 null。國社層名從題本結構取。
  * v2.30（FK 線）：who[f]＝停在第 f 層的座號（who[0]＝玩過但還沒過任何一層）、none＝沒玩過的座號；at 不變（at[0] 仍含沒玩過）。
  */
-const CV_STAIRS = ["ch", "ma", "so"];
+const CV_STAIRS = ["ch", "ma", "so", "xb"]; // xb＝校本・成語階（FQ 線 2026-12-20，代理 v2.31）
 function cvTower(seats, tws, books) {
   const out = [];
   CV_STAIRS.forEach(function (st) {

@@ -1,7 +1,7 @@
 // 自學星圖題本檔（規格正本：ClassOS_v3.5_藍圖/SPEC_自學星圖_P2前台與線上紀錄.md §3）
 // 班網同步 sync-notion.mjs 呼叫：Notion 各表列（props() 後的物件）→ 資料包 → checkBundle → data/study-orbit/*.json
 // 純函式，不打 Notion、不寫檔；讀 Notion 與寫檔在 sync-notion.mjs。
-import { checkBundle, parseOptionBlindspots } from "./check.mjs";
+import { checkBundle, parseOptionBlindspots, tfNorm } from "./check.mjs";
 
 const txt = (v) => String(v ?? "").trim();
 const num = (v) => (v === "" || v == null ? null : Number(v));
@@ -10,6 +10,7 @@ const LINE_LEFT = /^(\d+)[.．、]\s*(.*)$/;
 
 /** 「選項」欄拆成選擇題四個選項，或配合題左右兩欄（P1 SPEC §3.6 配合題寫法） */
 export function parseOptions(type, text) {
+  if (type === "是非") return {}; // 是非題沒有選項（畫面固定 ○／× 兩鈕）
   const lines = String(text ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const opts = {}, left = [], right = {};
   for (const l of lines) {
@@ -57,7 +58,7 @@ export function bundleFromNotion(raw) {
     questions: raw.questions.filter((r) => txt(r["關卡代碼"])).map((r) => ({
       id: txt(r["題目ID"]), type: r["題型"], level: txt(r["關卡代碼"]), slot: num(r["格"]), span: num(r["占格"]) ?? 1,
       mother: one(r["母題"], qCode), kp: one(r["知識點"], kpCode), blindspots: many(r["盲點"], bsCode),
-      optionBlindspots: String(r["選項盲點"] ?? ""), ...parseOptions(r["題型"], r["選項"]), answer: txt(r["正確答案"]),
+      optionBlindspots: String(r["選項盲點"] ?? ""), ...parseOptions(r["題型"], r["選項"]), answer: r["題型"] === "是非" ? tfNorm(r["正確答案"]) : txt(r["正確答案"]),
       stem: txt(r["題幹"]), hint1: txt(r["提示1"]), hint2: txt(r["提示2"]), explanation: txt(r["解析"]),
       group: txt(r["題組"]), material: String(r["共用素材"] ?? ""), materialType: r["素材類型"] || "", status: r["狀態"],
       tw: r["塔題類"] || "", // P3 §13.2：國語塔題類（select；空＝不進塔）
@@ -98,12 +99,12 @@ function outQuestion(q) {
   const o = { id: q.id, type: q.type, level: q.level, slot: q.slot, span: q.span };
   if (q.mother) o.mother = q.mother;
   o.kp = q.kp; o.stem = q.stem;
-  if (q.type === "配合") { o.left = q.left; o.right = q.right; } else o.options = q.options;
+  if (q.type === "配合") { o.left = q.left; o.right = q.right; } else if (q.type !== "是非") o.options = q.options;
   o.answer = q.answer;
   o.ob = Object.fromEntries(parseOptionBlindspots(q.optionBlindspots).map);
   o.hint1 = q.hint1; o.hint2 = q.hint2; o.explanation = q.explanation;
   if (q.group) o.group = q.group;
-  if (q.materialType && q.material) { o.material = q.material; o.materialType = q.materialType; } // 圖表單題沒有題組也帶圖（SPEC §3.6.1）
+  if (q.materialType && q.material) { o.material = q.materialType === "圖片" ? q.material.trim() : q.material; o.materialType = q.materialType; } // 圖表單題沒有題組也帶圖（SPEC §3.6.1）；圖片＝檔名
   if (q.tw) o.tw = q.tw; // P3 §13.4：國語塔題類（社會的塔層號在結構 JSON 的 tower）
   return o;
 }

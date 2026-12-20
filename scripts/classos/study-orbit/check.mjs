@@ -8,7 +8,7 @@
 //   kps:        [{ code, name, subject, book, level, reviewCard /*觀念複習卡卡名或空*/, status }],
 //   blindspots: [{ code, name, kp, level, fix, ex, chk, status }],
 //   stories:    [{ level, book, title, body, status }],
-//   questions:  [{ id, type /*選擇｜配合*/, level, slot, span, mother, kp, blindspots:[盲點代碼],
+//   questions:  [{ id, type /*選擇｜配合｜是非*/, level, slot, span, mother, kp, blindspots:[盲點代碼],
 //                  optionBlindspots /*「選項盲點」原文*/, options:[A,B,C,D], answer, left:[], right:[],
 //                  hint1, hint2, explanation, group, material, materialType, status }],
 //   reviewCards:[{ name, subject, status }],
@@ -20,7 +20,11 @@ export const SAVE_LIMIT_BYTES = 8 * 1024; // §4 第 12 條：存檔最壞情況
 const SLOT_NORMAL = ["基礎", "基礎", "基礎", "進階", "進階", "應用", "應用"];
 const SLOT_MATCH = ["基礎", "基礎", "基礎", "基礎", "進階", "應用", "應用"];
 
-const RE_BOOK = /^[cmsne]-[a-z0-9]+-[a-z0-9]+$/;
+// 科目字母：c 國語、m 數學、s 社會、n 自然、e 英語、x 校本（FQ 線 2026-12-20：第 6 區「校園學苑」，例 x-sb-4a）
+const RE_BOOK = /^[cmsnex]-[a-z0-9]+-[a-z0-9]+$/;
+export const TF = ["○", "×"]; // 是非題的兩個答案（照學校測驗卷）
+// 看圖題：素材類型＝圖片，共用素材只放檔名；圖放公開教材庫 lessons/study-orbit/<題本代碼>/<檔名>（前台 IMG_BASE）
+export const RE_IMG = /^[A-Za-z0-9][A-Za-z0-9_-]{0,60}\.(webp|jpg|jpeg|png)$/;
 const RE_QID = /^[A-Z]{2}\d-\d{4}$/;
 const levelRe = (book) => new RegExp(`^${book.replace(/[-]/g, "\\-")}-(\\d+|T[1-4]|R[12])-\\d+$`);
 const len = (s) => [...String(s ?? "")].length; // 中文以字計
@@ -96,14 +100,24 @@ export function chartProblems(text) {
   return P;
 }
 
-/** 解析「選項盲點」：一行 `A=代碼` 或 `1=代碼` */
+/** 是非題答案寫法統一：○〇O 都當 ○、×Xx✕ 都當 ×（老師在 Notion 打哪一種都行）；其他原樣回 */
+export function tfNorm(s) {
+  const t = String(s ?? "").trim();
+  if (/^[○〇OoＯｏ◯]$/.test(t)) return "○";
+  if (/^[×XxＸｘ✕✗╳]$/.test(t)) return "×";
+  return t;
+}
+
+/** 解析「選項盲點」：一行 `A=代碼`、`1=代碼`（配合題）或 `○=代碼`／`×=代碼`（是非題） */
 export function parseOptionBlindspots(text) {
   const map = new Map();
   const bad = [];
   for (const raw of String(text ?? "").split(/\r?\n/)) {
-    const line = raw.trim();
+    let line = raw.trim();
     if (!line) continue;
-    const m = /^([A-D]|\d+)=(\S+)$/.exec(line);
+    const eq = line.indexOf("=");
+    if (eq > 0) line = tfNorm(line.slice(0, eq)) + line.slice(eq);
+    const m = /^([A-D]|\d+|○|×)=(\S+)$/.exec(line);
     if (!m || map.has(m[1])) bad.push(line);
     else map.set(m[1], m[2]);
   }
@@ -189,13 +203,17 @@ export function checkBundle(bundle) {
     // 第 1 條：每格至少兩「組」；第 2 條：同格恰一題母題、其餘指向它，知識點、題型、占格相同（P3 §13.4 放寬）
     const units = new Map(); // slot → Set(unitKey)
     const atSlot = new Map(); // slot → [q]
+    // 單格題組（整組小題都在同一格，例：校本成語島第 7 格「延伸閱讀」一關一篇）：同格輪流出，每一小題各算一組
+    const gSlots = new Map();
+    for (const q of qs) if (q.group) (gSlots.get(q.group) ?? gSlots.set(q.group, new Set()).get(q.group)).add(Number(q.slot));
+    const oneSlot = (g) => gSlots.get(g)?.size === 1;
     for (const q of qs) {
       const span = Number(q.span) || 1;
       if (q.type === "配合" ? span !== (q.left ?? []).length : span !== 1) err(8, `${q.id} 占格與題型不符`, code);
       for (let s = Number(q.slot); s < Number(q.slot) + span; s++) {
         if (!(s >= 1 && s <= 7)) { err(1, `${q.id} 的格超出 1–7`, code); continue; }
         if (!units.has(s)) { units.set(s, new Set()); atSlot.set(s, []); }
-        units.get(s).add(q.group || q.id);
+        units.get(s).add(q.group && !oneSlot(q.group) ? q.group : q.id);
         atSlot.get(s).push(q);
       }
     }
@@ -227,7 +245,8 @@ export function checkBundle(bundle) {
     const positions = new Set();
     for (const [g, sub] of groups) {
       const lo = sub[0].materialType === "圖表" ? 2 : 3; // 圖表題組 2–4、文章題組 3–4（老師 2026-11-19）
-      if (sub.length < lo || sub.length > 4) err(9, `題組 ${g} 有 ${sub.length} 小題（應 ${lo}–4）`, code);
+      const hi = oneSlot(g) ? 5 : 4; // 單格題組 3–5 題（FQ 線範本 v3：同一篇文章 3–5 題輪流出）
+      if (sub.length < lo || sub.length > hi) err(9, `題組 ${g} 有 ${sub.length} 小題（應 ${lo}–${hi}）`, code);
       if (new Set(sub.map((q) => q.material ?? "")).size !== 1) err(9, `題組 ${g} 的共用素材不是逐字相同`, code);
       if (sub[0].materialType === "文章" && len(sub[0].material) > 300) err(9, `題組 ${g} 文章超過 300 字`, code);
       positions.add(sub.map((q) => q.slot).sort().join(","));
@@ -255,16 +274,31 @@ export function checkBundle(bundle) {
       if (map.has(q.answer)) qerr(4, `${q.id} 正確選項 ${q.answer} 不能出現在選項盲點`);
     } else if (q.type === "配合") {
       const L = q.left ?? [], R = q.right ?? [];
-      if (L.length !== R.length) qerr(8, `${q.id} 左右兩欄數量不同`);
+      // 右欄＝左欄數，或多 1 個干擾選項（FQ 線範本 v3：3 句配 4 個成語，像測驗卷的代號框）
+      if (R.length !== L.length && R.length !== L.length + 1) qerr(8, `${q.id} 右欄要和左欄一樣多，或多 1 個（左 ${L.length}、右 ${R.length}）`);
       if (new Set(L).size !== L.length || new Set(R).size !== R.length) qerr(8, `${q.id} 配合題項目重複`);
       if (L.length !== Number(q.span)) qerr(8, `${q.id} 對數 ${L.length} ≠ 占格 ${q.span}`);
+      const pairs = {};
+      String(q.answer ?? "").toUpperCase().replace(/\s/g, "").split(",").forEach((x) => { if (x) pairs[x.slice(0, -1)] = x.slice(-1); });
+      const letters = "ABCD".slice(0, R.length).split(""), vals = Object.values(pairs);
+      if (Object.keys(pairs).sort().join() !== L.map((_, i) => String(i + 1)).sort().join() || vals.some((v) => !letters.includes(v)) || new Set(vals).size !== vals.length)
+        qerr(3, `${q.id} 配合題正確答案要每一句配一個不重複的右欄字母（例 1C,2D,3A）`);
       wrongKeys = L.map((_, i) => String(i + 1)); // 每一對配錯都要掛盲點
+    } else if (q.type === "是非") {
+      // 是非題（FQ 線範本 v3）：答案 ○／×，答錯的那一個要掛盲點；沒有選項、不進百鍊塔
+      if (!TF.includes(q.answer)) qerr(3, `${q.id} 是非題正確答案要是 ○ 或 ×`);
+      else wrongKeys = TF.filter((k) => k !== q.answer);
+      if (map.has(q.answer)) qerr(4, `${q.id} 正確答案 ${q.answer} 不能出現在選項盲點`);
+      if (Number(q.span || 1) !== 1) qerr(8, `${q.id} 是非題只能占 1 格`);
     } else {
-      qerr(3, `${q.id} 題型「${q.type}」不是自學星圖用的選擇或配合`);
+      qerr(3, `${q.id} 題型「${q.type}」不是自學星圖用的選擇、配合或是非`);
     }
     for (const k of wrongKeys) if (!map.has(k)) qerr(4, `${q.id} 錯誤選項 ${k} 沒有掛盲點`);
     for (const [k, c] of map) {
-      if (q.type === "選擇" && !wrongKeys.includes(k)) continue; // 已在上面報正確選項
+      if ((q.type === "選擇" || q.type === "是非") && !wrongKeys.includes(k)) {
+        if (q.type === "是非" && !TF.includes(k)) qerr(4, `${q.id} 是非題選項盲點只能寫 ○= 或 ×=`);
+        continue; // 正確選項已在上面報
+      }
       if (q.type === "配合" && !wrongKeys.includes(k)) qerr(4, `${q.id} 選項盲點的 ${k} 不是配合題的項目`);
       const bs = bsBy.get(c);
       if (!bs) qerr(4, `${q.id} 選項 ${k} 的盲點 ${c} 不存在`);
@@ -278,8 +312,13 @@ export function checkBundle(bundle) {
     // 第 15 條：素材（圖表單題沒有題組也可以有圖；文章只能在題組）
     const mt = q.materialType ?? "";
     if (blank(q.material) !== blank(mt)) qerr(15, `${q.id} 共用素材和素材類型要同時有或同時空`);
-    else if (mt && mt !== "文章" && mt !== "圖表") qerr(15, `${q.id} 素材類型「${mt}」不是文章或圖表`);
+    else if (mt && mt !== "文章" && mt !== "圖表" && mt !== "圖片") qerr(15, `${q.id} 素材類型「${mt}」不是文章、圖表或圖片`);
     else if (mt === "文章" && blank(q.group)) qerr(15, `${q.id} 文章素材只能放在題組`);
+    else if (mt === "圖片") { // 看圖題：只有選擇題、不放題組；共用素材＝圖檔檔名
+      if (!RE_IMG.test(String(q.material).trim())) qerr(15, `${q.id} 圖片素材要只寫檔名（英數、底線、連字號，副檔名 webp／jpg／png），例 sb_paoding.webp`);
+      if (q.type !== "選擇") qerr(15, `${q.id} 圖片素材只能用在選擇題（看圖題）`);
+      if (!blank(q.group)) qerr(15, `${q.id} 看圖題不放題組`);
+    }
     else if (mt === "圖表") for (const p of chartProblems(q.material)) qerr(15, `${q.id} 圖表素材：${p}`);
     // 第 16 條：塔題類（P3 §13.4）：只能是表內五個、只有國語題能填；進塔的配合題右欄四項不重複
     if (!blank(q.tw)) {
@@ -335,7 +374,7 @@ export function checkBundle(bundle) {
   // 塔題池（P3 §13.4）：每本報一次各層題池數（只警告、不擋）：<10＝不開、10–19＝未滿 20
   const towerPools = {}, towerWarn = [];
   for (const book of B.books) {
-    const stair = { 國語: "ch", 社會: "so" }[book.subject];
+    const stair = { 國語: "ch", 社會: "so", 校本: "xb" }[book.subject];
     if (!stair) continue;
     const mine = B.questions.filter((q) => String(q.level ?? "").startsWith(`${book.code}-`) && q.status !== "停用");
     const pool = towerPool(stair, { questions: mine }, book.structure) || {};

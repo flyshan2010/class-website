@@ -1,6 +1,14 @@
 /**
- * 班網教師專區代理 v2.30（Google Apps Script）── ClassOS v3.5 Phase A＋班級商店兌換＋兌換券執行＋🧪 創造提案＋🔒 兌換條件把關＋🪑 排座＋📰 校刊挑選＋🌌 自學星圖
+ * 班網教師專區代理 v2.31（Google Apps Script）── ClassOS v3.5 Phase A＋班級商店兌換＋兌換券執行＋🧪 創造提案＋🔒 兌換條件把關＋🪑 排座＋📰 校刊挑選＋🌌 自學星圖
  * 取代 apps-script-update-proxy.gs（v1 只有一鍵更新）。
+ *
+ * ── v2.31 升級步驟（2026-12-20，約 1 分鐘）──
+ *   照 v2.30 的步驟：整份貼上 → 部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
+ *   v2.31 新增（FQ 線，自學星圖第 6 區「校本」）：百鍊之塔加「校本・成語階」（xb，一關一層，層號寫在關卡 tower 欄；
+ *   題池＝該關配合題拆題＋純文字選擇題，rules.mjs towerPool 區塊重新產生）；so_push 照收 ["t","xb",層,種子,10 個原始字母,用時秒,快答次數,10 個 key]；
+ *   「💾 自學進度」校本列「百鍊塔」欄寫 {"xb":[…]}；教師專區 orbit_class／orbit_student 的 tower 多一階 xb；
+ *   修正：orbit_class 讀 index.json 時保留關卡 tower 欄（社會、校本塔層名之前在教師專區是空的）。
+ *   是非題（答案 ○／×）、看圖題（選擇題帶圖片）照原本的判題流程（soJudge_ 比對答案字串），不用另改。
  *
  * ── v2.30 升級步驟（2026-12-16，約 1 分鐘）──
  *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權。
@@ -210,7 +218,7 @@
  */
 
 const REPO = "flyshan2010/class-website";
-const PROXY_VERSION = "2.30"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
+const PROXY_VERSION = "2.31"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
 const NOTION_VERSION = "2022-06-28"; // 收件匣沿用（database_id 端點）
 const NOTION_VERSION_DS = "2025-09-03"; // 兌換流用（data_sources 端點，與 sync-notion.mjs 相同）
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10MB/檔
@@ -3122,8 +3130,8 @@ function soWriteProg_(props, token, book, seat, cell) {
     "本週起算日": { date: { start: ws } },
     "最後同步時間": { date: { start: nowIso_() } },
   };
-  { // v2.28 百鍊塔紀錄（JSON 字串）；v2.29 起各科那一列只寫自己那一階：數學 {ma}、國語 {ch}、社會 {so}
-    const st = { 數學: "ma", 國語: "ch", 社會: "so" }[(soIndex_() || {})[book]];
+  { // v2.28 百鍊塔紀錄（JSON 字串）；v2.29 起各科那一列只寫自己那一階：數學 {ma}、國語 {ch}、社會 {so}；v2.31 校本 {xb}
+    const st = { 數學: "ma", 國語: "ch", 社會: "so", 校本: "xb" }[(soIndex_() || {})[book]];
     const tw = st ? soJson_(props.getProperty(soTwKey_(seat)), null) : null;
     if (tw && tw[st]) { const one = {}; one[st] = tw[st]; p["百鍊塔"] = { rich_text: soChunks_(JSON.stringify(one)) }; }
   }
@@ -3336,19 +3344,20 @@ function soHousekeep_(props, trig) {
 // ---------- 🌌 教師專區・自學星圖 orbit_*（v2.27，P3 SPEC §4）----------
 // 驗教師口令之後才走到這裡。資料＝指令碼屬性暫存區（so:s:*、so:me:*）一次讀完；暫存區沒有的學生，該本題本一次查 Notion 自學進度補齊（唯讀、不寫回暫存區）。
 // 彙整規則在下方「classview.mjs（自動產生）」區塊（KPI、熱圖、盲點、這週需要您看的事），這裡只備料。回覆只有座號與數字。
-function orbitBooks_() { // 班網 index.json：[{code, subject, structure:{islands:[{id,name,levels:[{code,name}]}]}}]（6 小時快取）
+function orbitBooks_() { // 班網 index.json：[{code, subject, structure:{islands:[{id,name,levels:[{code,name,tower?}]}]}}]（6 小時快取）
+  // v2.31：levels 留 tower（社會、校本塔的層名要用；之前去掉了，教師專區社會階層名是空的）；快取鍵換 orbit:idx2，舊快取不沿用
   const cache = CacheService.getScriptCache();
-  const hit = soJson_(cache.get("orbit:idx"), null);
+  const hit = soJson_(cache.get("orbit:idx2"), null);
   if (hit) return hit;
   const data = soFetchJson_("study-orbit/index.json");
   if (!data || !data.books) return null;
   const books = data.books.map(function (b) {
     return { code: b.code, subject: b.subject, structure: { islands: (((b.structure || {}).islands) || []).map(function (i) {
-      return { id: i.id, name: i.name, levels: (i.levels || []).map(function (l) { return { code: l.code, name: l.name }; }) };
+      return { id: i.id, name: i.name, levels: (i.levels || []).map(function (l) { const o = { code: l.code, name: l.name }; if (Number(l.tower) >= 1) o.tower = Number(l.tower); return o; }) };
     }) } };
   });
   const s = JSON.stringify(books);
-  if (s.length < 95000) cache.put("orbit:idx", s, 21600);
+  if (s.length < 95000) cache.put("orbit:idx2", s, 21600);
   return books;
 }
 // 一本題本全班的 Notion 自學進度（標題「學年｜題本｜座號」）→ {座號: 存檔字串}；查詢失敗回 null
@@ -3841,8 +3850,8 @@ function towerMerge(a, b) {
   return out;
 }
 
-/* ===== 百鍊塔・國語字詞階（ch）、社會常識階（so）：從題本抽題（P3 §13.1、§13.2、§13.4）===== */
-const TOWER_STAIR_SUBJ = { ch: "國語", ma: "數學", so: "社會" }; // 階 → 題本科目（代理只收對應科目題本那一格）
+/* ===== 百鍊塔・國語字詞階（ch）、社會常識階（so）、校本・成語階（xb）：從題本抽題（P3 §13.1、§13.2、§13.4；xb＝FQ 線 2026-12-20）===== */
+const TOWER_STAIR_SUBJ = { ch: "國語", ma: "數學", so: "社會", xb: "校本" }; // 階 → 題本科目（代理只收對應科目題本那一格）
 const TOWER_TW = { 字音: 0, 字義: 0, 字形: 0, 詞義: 1, 情境: 1 }; // 塔題類 → 0＝該課字層（2n−1）、1＝詞層（2n）
 const TOWER_POOL_MIN = 10;  // 題池 ≥10 題才開層
 const TOWER_POOL_FULL = 20; // 目標每層 20 題
@@ -3868,10 +3877,12 @@ const twSize = (x) => (Array.isArray(x) ? x.length : x ? Object.keys(x).length :
  * 該階的題池：回 {層號: [題目項…]}（題目項＝{key, stem, opts:[{L,text}×4], ans}，依 key 排序）；數學或沒有題本回 null。
  * 國語：島號 n、題目 tw（塔題類）屬字音／字義／字形 → 層 2n−1，詞義／情境 → 層 2n。
  * 社會：結構裡帶 tower 的關、slots 標「基礎」那幾格的全部題 → 第 tower 層。
+ * 校本（xb）：結構裡帶 tower 的關、該關的配合題（拆題）＋純文字選擇題（沒有素材、不在題組）→ 第 tower 層；
+ *   是非題、看圖題（素材類型＝圖片）、閱讀題組留在闖關練，不進塔（FQ 線範本 v3）。
  * @param book 題本檔（data/study-orbit/<代碼>.json）；structure＝index.json 該本的 structure
  */
 function towerPool(stair, book, structure) {
-  if ((stair !== "ch" && stair !== "so") || !book) return null;
+  if ((stair !== "ch" && stair !== "so" && stair !== "xb") || !book) return null;
   const lv = {}, out = {};
   ((structure && structure.islands) || []).forEach((isl) => (isl.levels || []).forEach((l) => { lv[l.code] = { n: Number(isl.id), tower: Number(l.tower), slots: l.slots || [] }; }));
   (book.questions || []).forEach((q) => {
@@ -3879,7 +3890,8 @@ function towerPool(stair, book, structure) {
     if (!L) return;
     let f = 0;
     if (stair === "ch") { const t = TOWER_TW[q.tw]; if (t !== undefined && L.n >= 1) f = 2 * L.n - 1 + t; }
-    else if (L.tower >= 1 && L.slots[q.slot - 1] === "基礎") f = L.tower;
+    else if (stair === "so") { if (L.tower >= 1 && L.slots[q.slot - 1] === "基礎") f = L.tower; }
+    else if (L.tower >= 1 && !q.group && !q.materialType && (q.type === "配合" || q.type === "選擇")) f = L.tower;
     if (f) twItems(q).filter(twOk).forEach((it) => { (out[f] = out[f] || []).push(it); });
   });
   Object.keys(out).forEach((f) => out[f].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)));
@@ -3919,10 +3931,10 @@ function towerScoreBank(pool, floor, keys, picked) {
   if (picked.some((p) => TW_L.indexOf(String(p)) < 0)) return -1;
   return ks.filter((k, i) => m[k] === String(picked[i])).length;
 }
-const TOWER_STAIR_TITLE = { ch: "國語・字詞階", ma: "數學・算力階", so: "社會・常識階" };
+const TOWER_STAIR_TITLE = { ch: "國語・字詞階", ma: "數學・算力階", so: "社會・常識階", xb: "校本・成語階" };
 /**
  * 各層層名（陣列索引＝層號−1，沒有的層＝""）：數學＝TOWER_FLOORS.ma；
- * 國語＝「〈課名〉・字／詞」（課名取該島第一關名稱「・」前面）；社會＝帶 tower 那一關的名稱。
+ * 國語＝「〈課名〉・字／詞」（課名取該島第一關名稱「・」前面）；社會、校本＝帶 tower 那一關的名稱。
  */
 function towerNames(stair, structure) {
   if (stair === "ma") return TOWER_FLOORS.ma.slice();
@@ -4001,7 +4013,7 @@ function cvWk(arr, ws) { // 週計數 [起算日, …]；不是本週＝全 0；
  * 回 [{stair, title, names, at, played, who, none}]（依 國語、數學、社會；沒有人玩過的階不列）；三階都沒人玩回 null。國社層名從題本結構取。
  * v2.30（FK 線）：who[f]＝停在第 f 層的座號（who[0]＝玩過但還沒過任何一層）、none＝沒玩過的座號；at 不變（at[0] 仍含沒玩過）。
  */
-const CV_STAIRS = ["ch", "ma", "so"];
+const CV_STAIRS = ["ch", "ma", "so", "xb"]; // xb＝校本・成語階（FQ 線 2026-12-20，代理 v2.31）
 function cvTower(seats, tws, books) {
   const out = [];
   CV_STAIRS.forEach(function (st) {
