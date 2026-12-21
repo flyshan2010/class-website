@@ -233,8 +233,8 @@
   "economy": {
     "totals": {
       "supply": 18629,
-      "txCount": 5204,
-      "spend": 16681
+      "txCount": 5206,
+      "spend": 16796
     },
     "weeks": [
       {
@@ -412,6 +412,17 @@
         "spend": 1660,
         "spendCount": 24,
         "adjust": 0
+      },
+      {
+        "week": 17,
+        "label": "四上第17週(12/21-12/25)",
+        "salary": 0,
+        "reward": 0,
+        "penalty": 0,
+        "interest": 0,
+        "spend": 115,
+        "spendCount": 1,
+        "adjust": 115
       }
     ]
   }
