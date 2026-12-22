@@ -75,7 +75,7 @@
   let attachments = []; // 已上傳待附掛的檔案連結
 
   const TABS = [["todo", "🔔 待處理"], ["task", "💬 交辦事項"], ["stu", "📊 學生狀況"], ["tool", "🏫 班級事務"]];
-  const SUBS = [["dash", "📊 全班學習儀表板"], ["orbit", "🌌 自學星圖"], ["essay", "✍️ 作文說明單"]];
+  const SUBS = [["dash", "📊 全班學習儀表板"], ["orbit", "🌌 自學星圖"], ["essay", "✍️ 作文說明單"], ["counsel", "🧭 輔導紀錄"]];
   // 17 個快速鍵分 5 組（依 data/quick-keys.json 的標籤文字；Notion 新增的鍵對不到就放「其他」，不會消失）
   const QK_GROUPS = [
     ["紀錄", ["記錄", "上傳作品", "開輔導個案"]],
@@ -200,7 +200,7 @@
         </div>
       </section>
 
-      <!-- 📊 學生狀況：三個子頁，一次只看一個 -->
+      <!-- 📊 學生狀況：四個子頁，一次只看一個 -->
       <section class="tz-panel" id="p-stu">
         <div class="tz-seg tz-big" id="stu-seg">${SUBS.map(([k, label]) => `<button type="button" data-sub="${k}">${label}</button>`).join("")}</div>
 
@@ -224,6 +224,16 @@
           <div class="tz-help">三版 A3 直書說明單：⬇️ PDF 列印、🌐 網頁版給學生看。預設只展開「📌 下一篇」；排序、篩選記在這台電腦。
             做新的一課：到「💬 交辦事項」按「📝 作文說明單」快速鍵（輸入「作文說明單：第○課〈題目〉」；沒寫文體就照課文文體；附範本就照範本文體）。</div>
           <div id="essay-body"><p class="empty-hint">載入中…</p></div>
+        </section>
+
+        <section class="card tz-sub" id="sec-counsel" style="--accent:#0f766e" hidden>
+          <div class="tz-head"><h2>🧭 輔導紀錄</h2><span class="tz-badge b-warn">輔導內容・投影時請先遮住</span>
+            <button type="button" class="tz-btn tz-ghost tz-sm" id="counsel-veil" hidden>🙈 遮住內容</button>
+            <button type="button" class="tz-info" aria-label="說明">ⓘ</button><button type="button" class="tz-btn tz-ghost tz-sm" id="counsel-reload" aria-label="重新整理" title="重新整理" hidden>🔄</button></div>
+          <div class="tz-help">平常師生談話的例行紀錄，欄位與校務系統「新增記錄」相同。寫完到「📤 登錄校務系統」逐欄複製過去，再按已提交。個案只在情形重大、必須有外部人力協助時才開，限生活常規與人際互動。
+            內容存在 Notion，要口令才讀得到；網頁與這台電腦都不會留下，重新整理或登出就清掉。</div>
+          <div class="tz-locked" id="counsel-lock">🔒 點了才讀取<br><button type="button" class="tz-btn cn-teal" id="counsel-load">載入輔導紀錄</button><p class="tz-meta" id="counsel-msg" role="status"></p></div>
+          <div id="counsel-body"></div>
         </section>
       </section>
 
@@ -268,10 +278,10 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 30);
     // 舊網址 #sec-xxx（手冊、其他頁的連結）也認得：跳到該卡所在分頁
-    const SEC_SUB = { "sec-dash": "dash", "sec-orbit": "orbit", "sec-essay": "essay" };
+    const SEC_SUB = { "sec-dash": "dash", "sec-orbit": "orbit", "sec-essay": "essay", "sec-counsel": "counsel" };
     const fromHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
-      const m = h.match(/^stu-(dash|orbit|essay)$/);
+      const m = h.match(/^stu-(dash|orbit|essay|counsel)$/);
       if (m) return { p: "stu", sub: m[1] };
       if (TABS.some(t => t[0] === h)) return { p: h };
       if (SEC_SUB[h]) return { p: "stu", sub: SEC_SUB[h] };
@@ -331,6 +341,8 @@
     // 📊 全班學習儀表板（assets/js/teacher-dash.js）：按「載入本週資料」才解密
     if (window.TeacherDash) window.TeacherDash.mount();
     if (window.OrbitTeacher) window.OrbitTeacher.mount(api); // 🌌 自學星圖（assets/js/orbit-teacher.js，代理 orbit_class／orbit_student）
+    // 🧭 輔導紀錄（assets/js/counsel-teacher.js，代理 counsel_*）：年級取自班名「四年四班」
+    if (window.CounselTeacher) window.CounselTeacher.mount(api, { grade: "一二三四五六".indexOf(String(c.className || "").charAt(0)) + 1 });
 
     // 快速鍵：帶入範本，游標停在「＿」處
     const ta = document.getElementById("task-text");
@@ -928,6 +940,10 @@
 
     document.getElementById("logout").addEventListener("click", e => {
       e.preventDefault();
+      if (window.CounselTeacher) {
+        if (window.CounselTeacher.unsaved() && !confirm("輔導紀錄還有未儲存的內容，登出會清掉。要登出嗎？")) return;
+        window.CounselTeacher.clear();
+      }
       sessionStorage.removeItem("teacherPw");
       history.replaceState(null, "", location.pathname);
       renderLogin("已登出");
