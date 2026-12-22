@@ -26,7 +26,7 @@ const TARGETS = [
   { key: "termGrades", name: "📚 學期成績庫",     ds: DS.termGrades },
   { key: "bank",       name: "🏦 班級銀行帳本",   ds: DS.bank },
   { key: "redeem",     name: "🛒 兌換申請",       ds: DS.redeem },
-  { key: "counsel",    name: "🧭 學生輔導紀錄",   ds: DS.counsel },
+  { key: "counsel",    name: "🧭 個案輔導",   ds: DS.counsel },
   { key: "portfolio",  name: "🎨 學生作品集",     ds: DS.portfolio },
   { key: "reports",    name: "📊 學生學習報告",   ds: DS.reports },
   { key: "weekly",     name: "📰 班級週報",       ds: DS.weekly },

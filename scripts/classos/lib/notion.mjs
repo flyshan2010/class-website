@@ -146,7 +146,7 @@ export const DS = {
   termGrades:  "55bec7ab-a4f2-430c-8649-b4ec14ac9d18", // 📚 學期成績庫
   bank:        "1868a25d-f4e8-4952-9181-75bc2e349aa9", // 🏦 班級銀行帳本
   redeem:      "f4c697c6-7c27-4d20-b54a-febac0fc5d64", // 🛒 兌換申請
-  counsel:     "2ed53a28-1cad-4aed-a028-a72dc21422af", // 🧭 學生輔導紀錄（只放個案）
+  counsel:     "2ed53a28-1cad-4aed-a028-a72dc21422af", // 🧭 個案輔導（只放個案）
   talks:       "43eb1f9d-7e45-81ac-a16f-000b60007d6e", // 🗣️ 輔導談話紀錄（2026-12-22，教師專區寫入）
   portfolio:   "8eb38e48-334b-45b1-ad0a-7d720782d15a", // 🎨 學生作品集
   reports:     "10dbe7ca-291b-4501-a2b4-2ac30f53a7f1", // 📊 學生學習報告
