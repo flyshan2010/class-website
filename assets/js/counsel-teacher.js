@@ -67,8 +67,7 @@
               <label for="g-help">外部協助</label><input id="g-help" autocomplete="off" maxlength="200" placeholder="點選或直接輸入"><div class="in">${chips("help", HELP)}</div></div>
             <div class="cn-hx refer" data-h="轉介處室" hidden><label for="h-office">轉介到</label><input id="h-office" autocomplete="off" maxlength="60" placeholder="點選或直接輸入"><div class="in">${chips("office", OFFICE)}</div></div>
           </div></div>
-          <details class="cn-auto" id="k-more"><summary>自動帶入：<span id="k-auto"></span>・${esc(D.school)}</summary>
-            <div class="cn-f"><label for="k-by">原撰寫者</label><div class="in"><input id="k-by" autocomplete="off" maxlength="30" placeholder="老師姓名"><span class="tz-meta">下次會帶入最近一筆的寫法</span></div></div></details>
+          <p class="tz-meta cn-auto">自動帶入：<span id="k-auto"></span>・${esc(D.school)}</p>
           <div class="cn-act"><button type="button" class="tz-btn tz-ghost" data-act="clear">取消</button><button type="button" class="tz-btn tz-ghost" id="k-next" data-act="save" data-v="next">儲存，再記一位</button><button type="button" class="tz-btn cn-teal" id="k-save" data-act="save">💾 儲存記錄</button></div>
           <p class="cn-err" id="k-err" role="alert"></p>
         </div>
@@ -188,7 +187,7 @@
     $$(".cn-hx").forEach(x => { x.hidden = x.dataset.h !== hNow; });
     $("h-none").hidden = !!hNow;
     const d = $("k-date").value;
-    $("k-auto").textContent = d ? `${grade || "？"} 年級・${yearOf(d)} 學年・第 ${termNo(termOf(d))} 學期・${$("k-by").value.trim() || "（未填原撰寫者）"}` : "（先填日期）";
+    $("k-auto").textContent = d ? `${grade || "？"} 年級・${yearOf(d)} 學年・第 ${termNo(termOf(d))} 學期` : "（先填日期）";
     $("k-len").textContent = `${$("k-body").value.replace(/\s/g, "").length} 字`;
   }
   function clearForm() {
@@ -196,7 +195,6 @@
     $("k-h").textContent = "新增記錄"; $("k-next").hidden = false; $("k-seat").disabled = false;
     $("k-date").value = D.today; $("h-date").value = addDays(D.today, 7); $("k-who").value = "學生本人";
     ["k-body", "g-why", "g-help", "h-office"].forEach(i => { $(i).value = ""; });
-    const last = talks().find(t => t.by); $("k-by").value = last ? last.by : ""; if (!last) $("k-more").open = true;
     err(""); drawForm(); drawSrc();
   }
   // 表單有未存內容時不給換人，避免寫到別人名下
@@ -230,7 +228,6 @@
   function checkForm() {
     const v = i => $(i).value.trim(), miss = [];
     if (!v("k-date")) miss.push("日期"); if (!v("k-who")) miss.push("晤談對象"); if (!topics.size) miss.push("談話主題"); if (!v("k-body")) miss.push("輔導內容要點");
-    if (!v("k-by")) { miss.push("原撰寫者（在「自動帶入」裡）"); $("k-more").open = true; }
     if (miss.length) return "還沒填：" + miss.join("、");
     if (v("k-date") > D.today) return "談話日期不能晚於今天。";
     if (/【晤談內容】\s*(【|$)/.test(v("k-body").replace(TAIL, ""))) return "「晤談內容」還是空白，請補上再儲存。";
@@ -241,11 +238,13 @@
     return "";
   }
   const put = t => { const i = D.talks.findIndex(x => x.id === t.id); if (i < 0) D.talks.push(t); else D.talks[i] = { ...t, _new: D.talks[i]._new }; };
+  // 只有老師一人使用，畫面與匯出都不列原撰寫者（老師 2026-12-22 裁定）；代理 v2.32 仍規定必填，固定送這個值
+  const BY = "導師";
   async function save(next) {
     const bad = checkForm();
     if (bad) { err(bad); return; }
     const v = i => $(i).value.trim(), isNew = !editing, src = trackSrc, handle = hNow, form = $("c-new");
-    const body = { sendId, seat, date: v("k-date"), grade, topics: [...topics], who: v("k-who"), body: v("k-body"), by: v("k-by"), handle,
+    const body = { sendId, seat, date: v("k-date"), grade, topics: [...topics], who: v("k-who"), body: v("k-body"), by: BY, handle,
       next: v("h-date"), why: v("g-why"), help: v("g-help"), office: v("h-office") };
     if (editing) body.id = editing.id;
     if (src) body.trackOf = src.id;
@@ -273,7 +272,7 @@
     if (!isStu(t.seat)) { toast("這位學生已不在名冊，請到 Notion 修改"); return; }
     clearForm(); show("new"); if (t.seat !== seat) setSeat(t.seat);
     editing = t; topics = new Set(t.topics); hNow = t.handle;
-    $("k-seat").disabled = true; $("k-date").value = t.date; $("k-who").value = t.who; $("k-body").value = main(t); $("k-by").value = t.by;
+    $("k-seat").disabled = true; $("k-date").value = t.date; $("k-who").value = t.who; $("k-body").value = main(t);
     $("g-why").value = t.why; $("g-help").value = t.help; $("h-office").value = t.office; $("h-date").value = t.next || addDays(D.today, 7);
     $("k-h").textContent = `修改記錄（${pad(t.seat)} 號 ${ymd(t.date)}）`; $("k-next").hidden = true;
     drawForm();
@@ -295,7 +294,7 @@
   const tTags = t => t.topics.map(n => tag(TC[n], n)).join("");
   const cp = (t, k) => `<button type="button" class="tz-btn tz-ghost tz-sm" data-act="copy" data-id="${t.id}" data-v="${k}">複製</button>`;
   const btn = (act, t, text, v = "", cls = "tz-ghost") => `<button type="button" class="tz-btn ${cls} tz-sm" data-act="${act}" data-id="${t.id}" data-v="${v}">${text}</button>`;
-  const fieldOf = (t, k) => ({ date: ymd(t.date), who: t.who, body: t.body, by: t.by })[k];
+  const fieldOf = (t, k) => ({ date: ymd(t.date), who: t.who, body: t.body })[k];
   function recHTML(t) {
     return `<details class="cn-rec" data-id="${t.id}"${t.id === openRec ? " open" : ""}><summary><span class="chev">▶</span><b>${md(t.date)}</b><b>${pad(t.seat)} 號</b><span>${esc(t.who)}</span><span>${tTags(t)}</span><span class="r-c">${esc(first(t))}</span><span>${hTag(t)}</span><span class="tz-badge ${t.reg ? "b-ok" : "b-warn"}">${t.reg ? "已登錄校務系統" : "待登錄校務系統"}</span></summary>
       <div class="rb"><div class="cn-kv">
@@ -304,8 +303,7 @@
         <div class="k">日期</div><div>${ymd(t.date)}</div><div>${cp(t, "date")}</div>
         <div class="k">晤談對象</div><div>${esc(t.who)}</div><div>${cp(t, "who")}</div>
         <div class="k">輔導內容要點</div><div>${esc(t.body)}</div><div>${cp(t, "body")}</div>
-        <div class="k">記錄者學校</div><div>${esc(t.school)}</div><div></div>
-        <div class="k">原撰寫者</div><div>${esc(t.by)}</div><div>${cp(t, "by")}</div></div>
+        <div class="k">記錄者學校</div><div>${esc(t.school)}</div><div></div></div>
       <div class="cn-act">${dueTrack(t) ? btn("track", t, "🔁 記這次追蹤") + btn("mark", t, "標記追蹤完成", "tracked:1") : ""}${t.handle === "持續追蹤" && t.tracked ? btn("mark", t, "↩︎ 改回未完成", "tracked:0") : ""}
         ${btn("edit", t, "✏️ 修改／改處理方式")}${t.reg ? btn("mark", t, "↩︎ 改回待登錄", "reg:0") : btn("mark", t, "✅ 我已登錄校務系統", "reg:1", "tz-ok")}</div></div></details>`;
   }
@@ -337,9 +335,9 @@
   }
 
   // ---------- 登錄校務系統 ----------
-  const XF = [["date", "日期"], ["who", "晤談對象"], ["body", "輔導內容要點"], ["by", "原撰寫者"]], XH = ["姓名", "年級", "學年", "學期", "日期", "晤談對象", "輔導內容要點", "記錄者學校", "原撰寫者"];
+  const XF = [["date", "日期"], ["who", "晤談對象"], ["body", "輔導內容要點"]], XH = ["姓名", "年級", "學年", "學期", "日期", "晤談對象", "輔導內容要點", "記錄者學校"];
   const waiting = () => talks().filter(t => !t.reg).reverse();
-  const xRows = () => ($("x-scope").value === "term" ? talks().filter(thisTerm).reverse() : waiting()).map(t => [nameOf(t.seat), String(t.grade), t.year, termNo(t.term), ymd(t.date), t.who, t.body, t.school, t.by]);
+  const xRows = () => ($("x-scope").value === "term" ? talks().filter(thisTerm).reverse() : waiting()).map(t => [nameOf(t.seat), String(t.grade), t.year, termNo(t.term), ymd(t.date), t.who, t.body, t.school]);
   function drawExport() {
     $$("#x-seg button").forEach(b => b.classList.toggle("on", b.dataset.v === xView));
     $("x-step").hidden = xView !== "step"; $("x-file").hidden = xView !== "file";
@@ -361,7 +359,7 @@
   function download() {
     const rows = xRows();
     if (!rows.length) { toast("沒有可匯出的紀錄"); return; }
-    const url = URL.createObjectURL(new Blob([window.XlsxMini.build("輔導紀錄", [XH, ...rows], [12, 6, 6, 6, 13, 16, 70, 26, 12])], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    const url = URL.createObjectURL(new Blob([window.XlsxMini.build("輔導紀錄", [XH, ...rows], [12, 6, 6, 6, 13, 16, 70, 26])], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
     const a = document.createElement("a");
     a.href = url; a.download = `輔導紀錄_${D.today.replace(/-/g, "")}.xlsx`; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
