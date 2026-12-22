@@ -1,6 +1,10 @@
 /**
- * 班網教師專區代理 v2.32（Google Apps Script）── ClassOS v3.5 Phase A＋班級商店兌換＋兌換券執行＋🧪 創造提案＋🔒 兌換條件把關＋🪑 排座＋📰 校刊挑選＋🌌 自學星圖＋🧭 輔導紀錄
+ * 班網教師專區代理 v2.33（Google Apps Script）── ClassOS v3.5 Phase A＋班級商店兌換＋兌換券執行＋🧪 創造提案＋🔒 兌換條件把關＋🪑 排座＋📰 校刊挑選＋🌌 自學星圖＋🧭 輔導紀錄
  * 取代 apps-script-update-proxy.gs（v1 只有一鍵更新）。
+ *
+ * ── v2.33 升級步驟（2026-12-22，約 1 分鐘）──
+ *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權、不必新增指令碼屬性。
+ *   v2.33 調整（🧭 輔導紀錄）：不再讀寫「原撰寫者」（老師裁定只有一人使用；前端還送 by 也會忽略）；個案表改名「🧭 個案輔導」，錯誤訊息跟著換。
  *
  * ── v2.32 升級步驟（2026-12-22，約 1 分鐘）──
  *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權、不必新增指令碼屬性。
@@ -223,7 +227,7 @@
  */
 
 const REPO = "flyshan2010/class-website";
-const PROXY_VERSION = "2.32"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
+const PROXY_VERSION = "2.33"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
 const NOTION_VERSION = "2022-06-28"; // 收件匣沿用（database_id 端點）
 const NOTION_VERSION_DS = "2025-09-03"; // 兌換流用（data_sources 端點，與 sync-notion.mjs 相同）
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10MB/檔
@@ -2404,7 +2408,7 @@ function ybPolish_(props, body) {
 // counsel_save：新增／修改（同一支驗證；處理方式＝個案輔導時一併開個案）。counsel_mark：已登錄／追蹤完成／處室已回覆。counsel_case：結案／改回進行中。
 // ⚠️ 全部驗教師口令。輔導內容只在 Notion 與這次回應裡：不寫 Logger、不寫指令碼屬性、不放 CacheService（快取只放「送出id → 頁面 id」）。
 const DS_TALK = "43eb1f9d-7e45-81ac-a16f-000b60007d6e";    // 🗣️ 輔導談話紀錄（一次談話一列）
-const DS_COUNSEL = "2ed53a28-1cad-4aed-a028-a72dc21422af"; // 🧭 學生輔導紀錄（只留給個案）
+const DS_COUNSEL = "2ed53a28-1cad-4aed-a028-a72dc21422af"; // 🧭 個案輔導（只放個案）
 const CN_SCHOOL = "臺南市立崑山國民小學";
 const CN_TOPICS = ["生活常規", "人際互動", "學習情況及態度"];
 const CN_CASE_TOPICS = ["生活常規", "人際互動"];            // 個案只限這兩類（老師 2026-12-22）
@@ -2464,7 +2468,7 @@ function cnTalkView_(pg) {
     id: pg.id, seat: Number((p["座號"] || {}).number) || 0, date: cnDate_(p["日期"]),
     year: cnSel_(p["學年"]), term: cnSel_(p["學期"]), grade: Number((p["年級"] || {}).number) || 0,
     topics: ((p["談話主題"] || {}).multi_select || []).map(function (x) { return x.name; }),
-    who: plain_(p["晤談對象"]), body: plain_(p["輔導內容要點"]), school: plain_(p["記錄者學校"]), by: plain_(p["原撰寫者"]),
+    who: plain_(p["晤談對象"]), body: plain_(p["輔導內容要點"]), school: plain_(p["記錄者學校"]),
     handle: cnSel_(p["處理方式"]), next: cnDate_(p["下次談話日期"]), tracked: !!(p["追蹤完成"] || {}).checkbox,
     why: plain_(p["重大情形"]), help: plain_(p["外部協助"]), office: plain_(p["轉介處室"]),
     replied: !!(p["處室已回覆"] || {}).checkbox, reg: !!(p["已登錄校務系統"] || {}).checkbox,
@@ -2510,7 +2514,7 @@ function counselLoad_(props) {
   const token = cnToken_(props), year = schoolYear_(), today = today_();
   const roster = cnRoster_(token), byYear = { property: "學年", select: { equals: year } };
   const talks = cnQuery_(token, DS_TALK, byYear, "🗣️輔導談話紀錄").map(cnTalkView_);
-  const cases = cnQuery_(token, DS_COUNSEL, byYear, "🧭學生輔導紀錄").map(cnCaseView_);
+  const cases = cnQuery_(token, DS_COUNSEL, byYear, "🧭個案輔導").map(cnCaseView_);
   return { ok: true, year: year, today: today, school: CN_SCHOOL,
     roster: roster.map(function (s) { return { seat: s.seat, name: s.name }; }),
     talks: talks, cases: cases, suggest: cnSuggest_(token, roster, talks, today) };
@@ -2550,7 +2554,7 @@ function cnCheck_(body, today) {
     if (t.length > max) throw new Error(label + "太長（上限 " + max + " 字）");
     return t;
   };
-  const v = { seat: Number(body.seat), date: cnYmd_(body.date), grade: Number(body.grade), who: s("who", 100, "晤談對象"), by: s("by", 30, "原撰寫者"), handle: s("handle", 10, "處理方式"),
+  const v = { seat: Number(body.seat), date: cnYmd_(body.date), grade: Number(body.grade), who: s("who", 100, "晤談對象"), handle: s("handle", 10, "處理方式"),
     next: "", why: "", help: "", office: "" };
   const text = s("body", 6000, "輔導內容要點").replace(CN_TAIL, "").trim();
   if (!v.date) throw new Error("日期不正確");
@@ -2560,7 +2564,6 @@ function cnCheck_(body, today) {
   v.topics = CN_TOPICS.filter(function (t) { return (Array.isArray(body.topics) ? body.topics : []).indexOf(t) >= 0; });
   if (!v.topics.length) throw new Error("還沒選談話主題");
   if (!v.who) throw new Error("還沒填晤談對象");
-  if (!v.by) throw new Error("還沒填原撰寫者");
   if (!text) throw new Error("還沒填輔導內容要點");
   if (/【晤談內容】\s*(【|$)/.test(text)) throw new Error("「晤談內容」還是空白");
   if (v.handle && CN_HANDLES.indexOf(v.handle) < 0) throw new Error("處理方式不正確");
@@ -2605,7 +2608,7 @@ function cnEnsureCase_(token, v, stu, oldNote, linkedId) {
     { property: "座號", number: { equals: v.seat } },
     { property: "學年", select: { equals: cnYear_(v.date) } },
     { property: "類型", select: { equals: "生活輔導" } },
-  ] }, "🧭學生輔導紀錄").filter(function (pg) { return CN_OPEN.indexOf(cnSel_(pg.properties["狀態"])) >= 0; })[0] || null;
+  ] }, "🧭個案輔導").filter(function (pg) { return CN_OPEN.indexOf(cnSel_(pg.properties["狀態"])) >= 0; })[0] || null;
   if (page) {
     // 個案內容還是系統上次寫的那一段才跟著改；老師或 class-counsel 補過就不動
     const cur = plain_(page.properties["B-行為（先兆與脈絡）"]);
@@ -2651,7 +2654,7 @@ function counselSave_(props, body) {
       "學生": { relation: [{ id: stu.id }] }, "座號": { number: v.seat },
       "日期": { date: { start: v.date } }, "學年": { select: { name: cnYear_(v.date) } }, "學期": { select: { name: ybSem_(v.date) } }, "年級": { number: v.grade },
       "談話主題": { multi_select: v.topics.map(function (t) { return { name: t }; }) },
-      "晤談對象": cnText_(v.who), "輔導內容要點": cnText_(v.body), "記錄者學校": cnText_(CN_SCHOOL), "原撰寫者": cnText_(v.by),
+      "晤談對象": cnText_(v.who), "輔導內容要點": cnText_(v.body), "記錄者學校": cnText_(CN_SCHOOL),
       "處理方式": { select: v.handle ? { name: v.handle } : null }, "下次談話日期": { date: v.next ? { start: v.next } : null },
       "追蹤完成": { checkbox: sameTrack && old.tracked },
       "重大情形": cnText_(v.why), "外部協助": cnText_(v.help), "轉介處室": cnText_(v.office),

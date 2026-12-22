@@ -1,5 +1,5 @@
 // 執行：node --test scripts/counsel-proxy.test.mjs
-// 代理 v2.32 counsel_* 的本機模擬（SPEC_輔導紀錄.md）：把 apps-script-proxy-v2.gs 原樣載入 vm，
+// 代理 v2.33 counsel_* 的本機模擬（SPEC_輔導紀錄.md）：把 apps-script-proxy-v2.gs 原樣載入 vm，
 // UrlFetchApp 換成記憶體裡的假 Notion，從 doPost 進去跑，不碰真資料（姓名、內容全是示意）。
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -78,7 +78,7 @@ function makeWorld({ today = "2026-12-22" } = {}) {
   return { post, pages, stu, log, add, of, cache, logs, W };
 }
 let n = 0;
-const rec = (o = {}) => ({ action: "counsel_save", sendId: `send-${String(++n).padStart(6, "0")}`, seat: 2, date: "2026-12-22", grade: 4, topics: ["生活常規"], who: "學生本人", by: "測試老師",
+const rec = (o = {}) => ({ action: "counsel_save", sendId: `send-${String(++n).padStart(6, "0")}`, seat: 2, date: "2026-12-22", grade: 4, topics: ["生活常規"], who: "學生本人",
   body: "【事由】走廊奔跑。\n【晤談內容】說明原因。\n【後續約定】下課用走的", handle: "", ...o });
 const CASE = { handle: "個案輔導", why: "多次動手推人", help: "輔導室、學校社工" };
 
@@ -90,9 +90,10 @@ test("五個動作都要口令，口令錯不碰 Notion", () => {
 });
 
 test("新增：欄位齊全、學年學期正確、處理方式附在最後一行", () => {
-  const w = makeWorld(), r = w.post(rec({ handle: "持續追蹤", next: "2026-12-29" }));
+  const w = makeWorld(), r = w.post(rec({ handle: "持續追蹤", next: "2026-12-29", by: "導師" }));
   assert.equal(r.ok, true, r.error); assert.deepEqual(r.warn, []);
   const p = w.of(DS.talk)[0].properties;
+  assert.equal("原撰寫者" in p, false); assert.equal("by" in r.talk, false); // v2.33：舊前端還送 by 也不寫
   assert.equal(txt(p.紀錄), "2026-12-22_02"); assert.equal(p.學年.select.name, "115"); assert.equal(p.學期.select.name, "上"); assert.equal(p.年級.number, 4);
   assert.equal(p.學生.relation[0].id, w.stu[2]); assert.equal(p.已登錄校務系統.checkbox, false);
   assert.match(r.talk.body, /【後續約定】下課用走的\n【處理方式】持續追蹤，2026\/12\/29 再談$/);
@@ -106,7 +107,7 @@ test("學期邊界：1 月屬上學期、2 月屬下學期", () => {
 test("不合格整筆不寫", () => {
   const w = makeWorld();
   const bad = [[{ date: "2026-12-23" }, /晚於今天/], [{ date: "2026-02-30" }, /日期不正確/], [{ date: "2026-07-31" }, /不在本學年/], [{ topics: [] }, /主題/], [{ topics: ["其他"] }, /主題/],
-    [{ who: " " }, /晤談對象/], [{ by: "" }, /原撰寫者/], [{ body: "" }, /內容要點/], [{ body: "【處理方式】告誡" }, /內容要點/], [{ body: "【事由】x\n【晤談內容】\n【後續約定】y" }, /晤談內容/],
+    [{ who: " " }, /晤談對象/], [{ body: "" }, /內容要點/], [{ body: "【處理方式】告誡" }, /內容要點/], [{ body: "【事由】x\n【晤談內容】\n【後續約定】y" }, /晤談內容/],
     [{ seat: 99 }, /不在名冊/], [{ grade: 0 }, /年級/], [{ handle: "記過" }, /處理方式/], [{ handle: "持續追蹤", next: "2026-12-22" }, /下次談話日期/],
     [{ ...CASE, topics: ["學習情況及態度"] }, /個案只限/], [{ ...CASE, why: "" }, /重大情形/], [{ ...CASE, help: "" }, /外部協助/], [{ handle: "轉介處室" }, /處室/], [{ sendId: "x" }, /送出編號/]];
   for (const [o, re] of bad) { const r = w.post(rec(o)); assert.equal(r.ok, false, JSON.stringify(o)); assert.match(r.error, re); }
