@@ -41,7 +41,7 @@ const BATCHES = [
   { id: "M2", label: "🏦 班級銀行帳本",     ds: DS.bank,       expect: 154, show: (p) => `${propText(p, "日期") ?? ""} ${propText(p, "週次") ?? ""}`.trim() },
   { id: "M3", label: "📊 學生學習報告",     ds: DS.reports,    expect: 128, show: (p) => propText(p, "期間") ?? "" },
   { id: "M4", label: "📚 學期成績庫",       ds: DS.termGrades, expect: 108, show: (p) => propText(p, "學期") ?? "" },
-  { id: "M5", label: "🧭 學生輔導紀錄",     ds: DS.counsel,    expect: 3,   show: (p) => p.created_time?.slice(0, 10) ?? "" },
+  { id: "M5", label: "🧭 個案輔導",     ds: DS.counsel,    expect: 3,   show: (p) => p.created_time?.slice(0, 10) ?? "" },
   { id: "M6", label: "🎨 學生作品集",       ds: DS.portfolio,  expect: 1,   show: (p) => p.created_time?.slice(0, 10) ?? "" },
   { id: "M7", label: "🛒 兌換申請",         ds: DS.redeem,     expect: 1,   show: (p) => p.created_time?.slice(0, 10) ?? "" },
 ];

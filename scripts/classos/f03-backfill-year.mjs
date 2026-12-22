@@ -28,7 +28,7 @@ const TARGETS = [
   { name: "📚 學期成績庫",      ds: DS.termGrades },
   { name: "🏦 班級銀行帳本",    ds: DS.bank },
   { name: "🛒 兌換申請",        ds: DS.redeem },
-  { name: "🧭 學生輔導紀錄",    ds: DS.counsel },
+  { name: "🧭 個案輔導",    ds: DS.counsel },
   { name: "🎨 學生作品集",      ds: DS.portfolio },
   { name: "📊 學生學習報告",    ds: DS.reports },
   { name: "📰 班級週報",        ds: DS.weekly },
