@@ -3705,6 +3705,75 @@
     }
   },
   {
+    "title": "國P3 期末平時卷總複習｜L7～L12",
+    "subject": "國語",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "考前版，範圍 L7-8・L9-10・L11-12，共 9 個重點：字音字形、錯別字、語詞與成語、字義與詞性、修辭、句型、短語與標點、課文理解、短文閱讀。每個重點：重點圖解 → 例題示範 → 類題四型（基本・變化・應用・易錯）"
+    ],
+    "date": "2026-12-22",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "FT 線平時卷總複習考前版，41 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-國語-國P3-期末平時卷總複習/3.review.html"
+    }
+  },
+  {
+    "title": "數P3 期末平時卷總複習｜L6～L10",
+    "subject": "數學",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "考前版，範圍 L6-7・L8-9・L6-10，共 10 個重點：除法直式與估商、多個 0 的除法、三角形的分類、畫三角形與全等、四則混合計算、連乘與連除、二位小數的位值與化聚、小數的比較、小數的加減、長條圖與折線圖。每個重點：重點圖解 → 例題示範 → 類題四型（基本・變化・應用・易錯）"
+    ],
+    "date": "2026-12-22",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "FT 線平時卷總複習考前版，60 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數P3-期末平時卷總複習/3.review.html"
+    }
+  },
+  {
+    "title": "社P3 期末平時卷總複習｜單元三、四",
+    "subject": "社會",
+    "grade": "四上",
+    "version": "康軒",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "考前版，範圍 L3・L4・L3-4，共 7 個重點：原住民族的傳統信仰、漢人信仰與多元信仰、老街的形成與轉變、生活作息與曆法、原住民族的祭典、漢人的節慶、現代節日的分類。每個重點：重點圖解 → 例題示範 → 類題四型（基本・變化・應用・易錯）"
+    ],
+    "date": "2026-12-22",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "FT 線平時卷總複習考前版，38 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-社會-社P3-期末平時卷總複習/3.review.html"
+    }
+  },
+  {
     "title": "社P2 期中總複習第二份｜單元一、二",
     "subject": "社會",
     "grade": "四上",
