@@ -190,7 +190,7 @@ test("可以找來談談：同類 3 筆或單筆重大才列，輕微常規與�
 test("counsel_student：近 30 天、對應主題，事務通知與別人的紀錄不列", () => {
   const w = makeWorld();
   w.log(1, "2026-12-20", "評量", "中性", null, "小考", { 分數: { number: 0 }, 科目: sel("數學"), 評量名稱: { rich_text: rt("第八單元") } });
-  w.log(1, "2026-12-20", "事務通知", "中性", null, "繳回條"); w.log(1, "2026-12-19", "亮點", "＋", 1, "幫忙同學"); w.log(1, "2026-11-01", "作業", "－", 1, "太久"); w.log(2, "2026-12-20", "作業", "－", 1, "別人");
+  w.log(1, "2026-12-20", "生活指導", "－", null, "常規未達成"); w.log(1, "2026-12-20", "事務通知", "中性", null, "繳回條"); w.log(1, "2026-12-19", "亮點", "＋", 1, "幫忙同學"); w.log(1, "2026-11-01", "作業", "－", 1, "太久"); w.log(2, "2026-12-20", "作業", "－", 1, "別人");
   const r = w.post({ action: "counsel_student", seat: 1 });
   assert.deepEqual(r.items.map(i => [i.topic, i.score]), [["學習情況及態度", 0], ["亮點", null]]);
   assert.equal(r.items[0].exam, "第八單元"); assert.equal(w.post({ action: "counsel_student", seat: 99 }).ok, false);
