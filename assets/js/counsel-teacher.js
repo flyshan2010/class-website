@@ -238,13 +238,11 @@
     return "";
   }
   const put = t => { const i = D.talks.findIndex(x => x.id === t.id); if (i < 0) D.talks.push(t); else D.talks[i] = { ...t, _new: D.talks[i]._new }; };
-  // 只有老師一人使用，畫面與匯出都不列原撰寫者（老師 2026-12-22 裁定）；代理 v2.32 仍規定必填，固定送這個值
-  const BY = "導師";
   async function save(next) {
     const bad = checkForm();
     if (bad) { err(bad); return; }
     const v = i => $(i).value.trim(), isNew = !editing, src = trackSrc, handle = hNow, form = $("c-new");
-    const body = { sendId, seat, date: v("k-date"), grade, topics: [...topics], who: v("k-who"), body: v("k-body"), by: BY, handle,
+    const body = { sendId, seat, date: v("k-date"), grade, topics: [...topics], who: v("k-who"), body: v("k-body"), handle,
       next: v("h-date"), why: v("g-why"), help: v("g-help"), office: v("h-office") };
     if (editing) body.id = editing.id;
     if (src) body.trackOf = src.id;
