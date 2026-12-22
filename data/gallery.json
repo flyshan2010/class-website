@@ -142,12 +142,8 @@
     "date": "2026-12-14",
     "folderUrl": "https://photos.google.com/share/AF1QipNgvH7Gp_gggazQjCD5Q1SrAC8S_YfIDpohQ2DINa52R8gCEM97g66yzDDvE7mzcA?key=eXdQQi15WVJod3RUUkFMd2xhMUNmTldma3g5emNR",
     "source": "google-photos",
-    "cover": "https://lh3.googleusercontent.com/pw/AP1GczPLPfxjTSyNOx4wB6koDCZGrXZPFpT4ZOo11_1Slf1UAemFKlcHHhPJRyGisH3Kk7PaxLkal5wC3HpH0HKeIb8F7zWbZvKoZtpz0qtO8rxX71PxIfY=w400-h400-c",
+    "cover": "https://lh3.googleusercontent.com/pw/AP1GczOxeHqp7YcZaDUJl-RlWvEZ10AJziAGmN-nmS18slr0-20eixf_ZLBRG7h6qxW0ufwivQc343VWwoaSeuuF7wKBBQVSdntUSkP26Hz_Ud3w2PTgYWI=w400-h400-c",
     "photos": [
-      {
-        "thumb": "https://lh3.googleusercontent.com/pw/AP1GczPLPfxjTSyNOx4wB6koDCZGrXZPFpT4ZOo11_1Slf1UAemFKlcHHhPJRyGisH3Kk7PaxLkal5wC3HpH0HKeIb8F7zWbZvKoZtpz0qtO8rxX71PxIfY=w400-h400-c",
-        "full": "https://lh3.googleusercontent.com/pw/AP1GczPLPfxjTSyNOx4wB6koDCZGrXZPFpT4ZOo11_1Slf1UAemFKlcHHhPJRyGisH3Kk7PaxLkal5wC3HpH0HKeIb8F7zWbZvKoZtpz0qtO8rxX71PxIfY=w1600"
-      },
       {
         "thumb": "https://lh3.googleusercontent.com/pw/AP1GczOxeHqp7YcZaDUJl-RlWvEZ10AJziAGmN-nmS18slr0-20eixf_ZLBRG7h6qxW0ufwivQc343VWwoaSeuuF7wKBBQVSdntUSkP26Hz_Ud3w2PTgYWI=w400-h400-c",
         "full": "https://lh3.googleusercontent.com/pw/AP1GczOxeHqp7YcZaDUJl-RlWvEZ10AJziAGmN-nmS18slr0-20eixf_ZLBRG7h6qxW0ufwivQc343VWwoaSeuuF7wKBBQVSdntUSkP26Hz_Ud3w2PTgYWI=w1600"
@@ -159,6 +155,10 @@
       {
         "thumb": "https://lh3.googleusercontent.com/pw/AP1GczN9ZQPo6bXhTac226bGJo6tTyAjs4BuRcuvP1YiqVrAm4gCE6ITMyt4W-JsSk-Pez2qyui9jkgNkpQmydj48NGCoHTU7QFl7HCmN1X2y5ZuaIpJoYI=w400-h400-c",
         "full": "https://lh3.googleusercontent.com/pw/AP1GczN9ZQPo6bXhTac226bGJo6tTyAjs4BuRcuvP1YiqVrAm4gCE6ITMyt4W-JsSk-Pez2qyui9jkgNkpQmydj48NGCoHTU7QFl7HCmN1X2y5ZuaIpJoYI=w1600"
+      },
+      {
+        "thumb": "https://lh3.googleusercontent.com/pw/AP1GczPLPfxjTSyNOx4wB6koDCZGrXZPFpT4ZOo11_1Slf1UAemFKlcHHhPJRyGisH3Kk7PaxLkal5wC3HpH0HKeIb8F7zWbZvKoZtpz0qtO8rxX71PxIfY=w400-h400-c",
+        "full": "https://lh3.googleusercontent.com/pw/AP1GczPLPfxjTSyNOx4wB6koDCZGrXZPFpT4ZOo11_1Slf1UAemFKlcHHhPJRyGisH3Kk7PaxLkal5wC3HpH0HKeIb8F7zWbZvKoZtpz0qtO8rxX71PxIfY=w1600"
       }
     ]
   },
