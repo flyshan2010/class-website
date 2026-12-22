@@ -2528,6 +2528,7 @@ function counselStudent_(props, body) {
   rows.forEach(function (pg) {
     const p = pg.properties || {}, cat = cnSel_(p["類別"]), d = cnDate_(p["日期"]);
     if (!CN_CAT[cat] || d > today) return;                    // 事務通知、沒有類別的列不顯示
+    if (plain_(p["事件描述"]) === "常規未達成") return;         // 檢核台跟著潔牙那筆一起送的統計列，重複且沒有內容
     const score = (p["分數"] || {}).number;
     items.push({ date: d, topic: CN_CAT[cat], cat: cat, sign: cnSel_(p["正負向"]), text: plain_(p["事件描述"]),
       subj: cnSel_(p["科目"]), exam: plain_(p["評量名稱"]), score: score == null ? null : score });
