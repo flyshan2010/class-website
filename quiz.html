@@ -429,12 +429,18 @@ if (!pwOk || !SEATS.length) {
   throw new Error('quiz: gate');
 }
 var sel = document.getElementById('exam');
-/* 選單排序：期中→期末、國數社、第幾回（卷名格式「期中 國語 第一回平時卷（L1–L2）」，老師 2026-10-26 定） */
-function examKey(e) {
-  var m = String(e.title).match(/^(期中|期末)\s*(\S+?)\s*第(.+?)回/), N = '一二三四五六七八九十';
-  if (!m) return '9' + e.title;
-  var r = m[3].length === 1 ? N.indexOf(m[3]) + 1 : (m[3][0] === '十' ? 10 + N.indexOf(m[3][1]) + 1 : 99);
-  return (m[1] === '期中' ? '0' : '1') + (['國語', '數學', '社會'].indexOf(m[2]) + 5) + ('0' + r).slice(-2);
+/* 選單排序與分組（老師 2026-12-22：期末要明確）：新學期在前、期末→期中；同一段考內 國數社平時卷依第幾回，段考評量排該段最後。
+   卷名格式「期中 國語 第一回平時卷（L1–L2）」（老師 2026-10-26 定）、「期中 社會 期中評量（U1–U2）」；對不到格式的放「其他」。 */
+function examInfo(e) {
+  var m = String(e.title).match(/^(期中|期末)\s*(國語|數學|社會)\s*(?:第(.+?)回)?/), N = '一二三四五六七八九十';
+  if (!m) return { key: '9' + e.title, group: '其他' };
+  var t = String(e.id).match(/^(\d+)(上|下)/), term = t ? 9999 - (Number(t[1]) * 2 + (t[2] === '下' ? 1 : 0)) : 9999;
+  var r = !m[3] ? 0 : m[3].length === 1 ? N.indexOf(m[3]) + 1 : (m[3][0] === '十' ? 10 + N.indexOf(m[3][1]) + 1 : 99);
+  var subj = ['國語', '數學', '社會'].indexOf(m[2]);
+  return {
+    key: '0' + term + (m[1] === '期末' ? '0' : '1') + (m[3] ? '0' : '1') + subj + ('0' + r).slice(-2),
+    group: (t ? t[0] + ' ' : '') + m[1] + '｜' + (m[3] ? m[2] + '平時卷' : m[1] + '評量')
+  };
 }
 /* 已上傳標示：班網同步算的紀錄庫人數（data/quiz-status.json，只有卷 id 與人數）；讀不到就不標 */
 var UP = null;
@@ -446,9 +452,15 @@ function upLabel(e) {
 fetch('data/quiz-status.json?t=' + Date.now(), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
   .then(function (j) { if (j && j.uploaded) { UP = j.uploaded; fillSel(); } }).catch(function () {});
 function fillSel() {
-  EXAMS.sort(function (a, b) { return examKey(a).localeCompare(examKey(b)); });
-  sel.innerHTML = EXAMS.length ? EXAMS.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(upLabel(e) + e.title) + '</option>'; }).join('') : '<option value="">（尚未匯入）</option>';
-  if (!EXAMS.some(function (e) { return e.id === S.exam; })) S.exam = EXAMS.length ? EXAMS[EXAMS.length - 1].id : '';
+  EXAMS.sort(function (a, b) { return examInfo(a).key.localeCompare(examInfo(b).key); });
+  var html = '', g = null;
+  EXAMS.forEach(function (e) {
+    var k = examInfo(e).group;
+    if (k !== g) { html += (g === null ? '' : '</optgroup>') + '<optgroup label="' + esc(k) + '">'; g = k; }
+    html += '<option value="' + esc(e.id) + '">' + esc(upLabel(e) + e.title) + '</option>';
+  });
+  sel.innerHTML = EXAMS.length ? html + '</optgroup>' : '<option value="">（尚未匯入）</option>';
+  if (!EXAMS.some(function (e) { return e.id === S.exam; })) S.exam = EXAMS.length ? EXAMS[0].id : '';
   sel.value = S.exam;
 }
 fillSel();
