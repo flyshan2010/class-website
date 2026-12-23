@@ -1,6 +1,12 @@
 {
-  "fetchedAt": "2026-12-23T03:12:44.454Z",
+  "fetchedAt": "2026-12-23T11:12:57.236Z",
   "items": [
+    {
+      "date": "2026-12-23",
+      "title": "客家委員會建請惠予核給參加116年度客語能力各級認證之所屬同仁補休一案",
+      "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=13&content_id=1394&type=news&from_op=school_department_show",
+      "dept": "教務處"
+    },
     {
       "date": "2026-12-23",
       "title": "115學年度四年級聖誕英語歌唱比賽成績公告!",
@@ -44,22 +50,10 @@
       "dept": "學務處"
     },
     {
-      "date": "2026-12-16",
-      "title": "「臺南市37區英文演講比賽計畫」，歡迎師生踴躍報名參加。",
-      "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=13&content_id=1373&type=news&from_op=school_department_show",
-      "dept": "教務處"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "115學年度第一學期校內語文競賽－國語朗讀成績公告",
-      "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=13&content_id=1372&type=news&from_op=school_department_show",
-      "dept": "教務處"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "有關「2027日本大阪設計創意暨發明展」，詳如說明。",
-      "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=13&content_id=1371&type=news&from_op=school_department_show",
-      "dept": "教務處"
+      "date": "2026-12-10",
+      "title": "116年崑山國小寒假桌球育樂營開始報名，歡迎對桌球有興趣的學生踴躍報名參加",
+      "link": "https://www.kses.tn.edu.tw/modules/school/index.php?department_id=3&zone_id=0&page_id=23&content_id=1345&type=news&from_op=school_department_show",
+      "dept": "學務處"
     }
   ]
 }
