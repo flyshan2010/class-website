@@ -1551,7 +1551,7 @@ async function syncClassGoal() {
 // 老師在 Notion 改進度／拖日期／改「◯◯單元」relation，按「立即更新班網」就生效。
 //
 // 輸出結構刻意與舊版 xlsx 產物**完全相同**（days[] ＋ weeks{週}{科}[]），
-// 只多一個 unit 欄＝該格對應的課次代碼（由 relation 指到的單元標題解析）。
+// 只多 unit、grade 兩欄＝該格對應的課次代碼與年段（由 relation 指到的單元標題與「年段」欄而來）。
 // 節次對齊仍不在這裡做——那是 cockpit.js 依當下日課表即時算的事（換日課表零成本）。
 const PLAN_SUBJECTS = ["國語", "數學", "社會"];
 // 與 cockpit.js 同一條課次代碼正則，改了要兩邊一起改
@@ -1568,13 +1568,16 @@ function planLines(r, s) {
   return lines.map((text, i) => ({ text, relId: rel[Math.min(i, rel.length - 1)] }));
 }
 
+// 四上、四下課次代碼相同（都有國L1-1）→ 對照鍵一律「年段｜代碼」（2026-12-24，GC 線）
+const unitKey = (grade, code) => `${grade || ""}|${code}`;
+
 let _unitDatesPromise;
 function unitDatesFromPlan() {
   return (_unitDatesPromise ||= (async () => {
     const codeById = new Map();
     for (const u of (await queryDataSource(DS.lessons)).map(props)) {
       const code = (PLAN_CODE_RE.exec(u["單元"] || "") || [])[1];
-      if (code) codeById.set(u._id, code);
+      if (code) codeById.set(u._id, unitKey(u["年段"], code));
     }
     const m = new Map();
     for (const r of (await queryDataSource(DS.dailyPlan)).map(props)) {
@@ -1600,7 +1603,7 @@ async function syncDailyPlan() {
   const codeById = new Map();
   for (const u of (await queryDataSource(DS.lessons)).map(props)) {
     const code = (PLAN_CODE_RE.exec(u["單元"] || "") || [])[1];
-    if (code) codeById.set(u._id, code);
+    if (code) codeById.set(u._id, { code, grade: u["年段"] || "" });
   }
 
   const rows = (await queryDataSource(DS.dailyPlan)).map(props)
@@ -1620,7 +1623,7 @@ async function syncDailyPlan() {
     if (r["放假"]) continue;                       // 放假日不排新課，也不進 weeks
     for (const s of PLAN_SUBJECTS) {
       for (const { text, relId } of planLines(r, s)) {
-        ((weeks[String(week)] ||= {})[s] ||= []).push({ date, text, unit: codeById.get(relId) || "" });
+        ((weeks[String(week)] ||= {})[s] ||= []).push({ date, text, unit: codeById.get(relId)?.code || "", grade: codeById.get(relId)?.grade || "" });
       }
     }
   }
@@ -1643,7 +1646,7 @@ async function syncLessons() {
   const rows = (await queryDataSource(DS.lessons)).map(props)
     .filter(r => r["顯示"] && r["單元"])
     .map(r => {
-      const auto = unitDates.get((PLAN_CODE_RE.exec(r["單元"] || "") || [])[1]) || null;
+      const auto = unitDates.get(unitKey(r["年段"], (PLAN_CODE_RE.exec(r["單元"] || "") || [])[1])) || null;
       return {
       title: r["單元"],
       subject: r["科目"] || "其他",

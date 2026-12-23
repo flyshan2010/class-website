@@ -88,20 +88,29 @@ const byCode = new Map();
 for (const p of unitPages) {
   const title = (p.properties?.["單元"]?.title ?? []).map(t => t.plain_text).join("");
   const code = (CODE_RE.exec(title) || [])[1];
-  if (code && !byCode.has(code)) byCode.set(code, p.id);
+  const key = `${p.properties?.["年段"]?.select?.name ?? ""}|${code}`;
+  if (code && !byCode.has(key)) byCode.set(key, p.id);
 }
-const hasCode = c => byCode.has(c);
-hasCode.codes = [...byCode.keys()];
+// 四上、四下課次同號（都有國L1-1）→ 代碼對照與週次分組都帶年段（2026-12-24，GC 線）
+const termOfDate = iso => { const m = Number(iso.slice(5, 7)); return m >= 2 && m < 8 ? "四下" : "四上"; };
+const hasCodeOf = grade => {
+  const g = c => byCode.has(`${grade}|${c}`);
+  g.codes = [...byCode.keys()].filter(k => k.startsWith(`${grade}|`)).map(k => k.split("|")[1]);
+  return g;
+};
+const hasCodeBy = { "四上": hasCodeOf("四上"), "四下": hasCodeOf("四下") };
 console.log(`📚 教學單元 ${unitPages.length} 列，解析出課次代碼 ${byCode.size} 個`);
 
 // ── 逐日展開進度 ──
 const byDate = {};
 for (const subs of Object.values(plan.weeks || {})) {
   for (const s of SUBJECTS) {
-    const arr = subs[s] || [];
-    arr.forEach((e, i) => {
-      (byDate[e.date] ||= {})[s] = { text: e.text, ...guessCode(s, e.text, i, arr, hasCode) };
-    });
+    for (const g of ["四上", "四下"]) {
+      const arr = (subs[s] || []).filter(e => termOfDate(e.date) === g);
+      arr.forEach((e, i) => {
+        (byDate[e.date] ||= {})[s] = { text: e.text, ...guessCode(s, e.text, i, arr, hasCodeBy[g]) };
+      });
+    }
   }
 }
 
@@ -116,6 +125,7 @@ const review = [];
 let stat = { sure: 0, guess: 0, noMaterial: 0, none: 0 };
 
 for (const d of plan.days || []) {
+  const grade = termOfDate(d.date), hasCode = hasCodeBy[grade];
   const cells = byDate[d.date] || {};
   const props = {
     "日期": { title: rt(`${d.date}（${DOW_CN[d.dow] || "?"}）`) },
@@ -133,7 +143,7 @@ for (const d of plan.days || []) {
       : !hasCode(c.code) ? (stat.noMaterial++, `${c.code} ⚠️ 教材未建（留空，之後自動掛）`)
       : c.sure ? (stat.sure++, "")
       : (stat.guess++, `${c.code} ❓ 推測`);
-    if (c.code && hasCode(c.code)) props[`${s}單元`] = { relation: [{ id: byCode.get(c.code) }] };
+    if (c.code && hasCode(c.code)) props[`${s}單元`] = { relation: [{ id: byCode.get(`${grade}|${c.code}`) }] };
     if (tag) review.push(`${d.date}\t${s}\t${c.text}\t${tag}`);
   }
   if (!existingDates.has(d.date)) rows.push({ date: d.date, props });
