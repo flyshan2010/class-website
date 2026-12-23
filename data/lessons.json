@@ -3705,6 +3705,34 @@
     }
   },
   {
+    "title": "數P4 L6-7平時卷檢討複習｜L6～L7",
+    "subject": "數學",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "依全班錯題挑出 4 個重點：",
+      "對應邊和對應角",
+      "商是幾位數",
+      "看表算：每盒和每個",
+      "三角形的角和邊",
+      "每個重點：重點圖解 → 例題示範 → 類題四型（基本・變化・應用・易錯）"
+    ],
+    "date": "2026-12-24",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "L6-7 平時卷考後檢討，23 頁。只有全班合計得分率與自編類題，無個資、無原卷題目；答案程式驗算。產生器：教學簡報/_工具/平時卷複習/build.py L6-7 數學",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數P4-L6-7平時卷檢討複習/3.review.html"
+    }
+  },
+  {
     "title": "國P3 期末平時卷總複習｜L7～L12",
     "subject": "國語",
     "grade": "四上",
