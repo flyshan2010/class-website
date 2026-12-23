@@ -48,10 +48,10 @@ function fig(f) {
     s = fig('hun:1:1:0').replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/#ddd/g, '#bbb') + '<rect x="170" y="48" width="10" height="10" fill="#fff"/>';
     return svg(210, 128, s + tx('52 114', '1 張') + tx('119 114', '0.1 張') + tx('175 114', '0.01 張'));
   }
-  if (a[0] === 'geo') {                                    // 自由圖 geo:寬:高:版面毫米:指令;… P 多邊形／T x y 字／D 弧線標邊長 x1 y1 x2 y2 彎度 字／G 角 cx cy r 起訖角度／O 黑點
+  if (a[0] === 'geo') {                                    // 自由圖 geo:寬:高:版面毫米:指令;… P 多邊形（R 紅色，教師用答案）／T x y 字／D 弧線標邊長 x1 y1 x2 y2 彎度 字／G 角 cx cy r 起訖角度／O 黑點
     f.split(':').slice(4).join(':').split(';').forEach(function (z) {
       var q = z.split(' '), v = q.slice(1).map(Number);
-      if (q[0] === 'P') s += '<polygon points="' + v.join(' ') + '"/>';
+      if (q[0] === 'P' || q[0] === 'R') s += '<polygon points="' + v.join(' ') + '"' + (q[0] === 'R' ? ' stroke="#c00"' : '') + '/>';
       if (q[0] === 'O') s += '<circle cx="' + v[0] + '" cy="' + v[1] + '" r="2.4" fill="#111"/>';
       if (q[0] === 'T') s += tx(v[0] + ' ' + v[1], esc(q.slice(3).join(' ')));
       if (q[0] === 'G') { var R = Math.PI / 180, e = function (d) { return (v[0] + v[2] * Math.cos(d * R)).toFixed(1) + ' ' + (v[1] + v[2] * Math.sin(d * R)).toFixed(1); }; s += '<path stroke-width="1" d="M' + e(v[3]) + 'A' + v[2] + ' ' + v[2] + ' 0 0 1 ' + e(v[4]) + '"/>'; }
@@ -82,8 +82,9 @@ function fig(f) {
   if (a[0] === 'grid') {                                   // 空白長條圖 grid:縱軸:最大:名,名…:橫軸
     var g = a[3].split(','), Wg = 78 * g.length, yb = 26 + a[2] * 9.4;
     for (i = 0; i <= +a[2]; i++) s += ln('62 ' + (yb - i * 9.4), (62 + Wg) + ' ' + (yb - i * 9.4), .8);
-    for (i = 0; i <= +a[2]; i += 5) s += '<text x="56" y="' + (yb - i * 9.4 + 6) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + (i > 5 ? '（　）' : i) + '</text>';
+    for (i = 0; i <= +a[2]; i += 5) s += '<text x="56" y="' + (yb - i * 9.4 + 6) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + (i > 5 ? a[5] ? '（<tspan fill="#c00">' + i + '</tspan>）' : '（　）' : i) + '</text>';
     s += '<path d="M62 26V' + yb + 'H' + (62 + Wg) + 'V26"/>';
+    if (a[5]) a[5].split(',').forEach(function (v, j) { s += '<rect x="' + (88 + j * 78) + '" y="' + (yb - v * 9.4) + '" width="26" height="' + v * 9.4 + '" fill="#c00" fill-opacity=".35" stroke="#c00"/>'; });
     g.forEach(function (t, j) { s += tx((62 + 39 + j * 78) + ' ' + (yb + 16), t, 17); });
     return svg(62 + Wg + 6, yb + 44, s + '<text x="8" y="16" fill="#111" stroke="none" font-size="17">' + a[1] + '</text><text x="' + (62 + Wg) + '" y="' + (yb + 40) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + a[4] + '</text>');
   }
@@ -371,7 +372,8 @@ function passage(q, show) {
 function quiz() {
   V.page = 'quiz'; V.prev = {}; var q = V.list[V.i], c0 = rec(V.P).c, b = '', t;
   q.cells.forEach(function (c) { V.prev[c.i] = c0[c.i]; });
-  var f = q.f ? '<div class="fig">' + fig(q.f) + '</div>' : '', last = V.i === V.list.length - 1;
+  var ds = V.ds = q.k === 'draw' && root.PracticeDraw ? root.PracticeDraw.spec(q) : null;   // 認得的畫圖題在畫面上畫，其他照舊畫在紙上
+  var f = q.f && !ds ? '<div class="fig">' + fig(q.f) + '</div>' : '', last = V.i === V.list.length - 1;
   t = q.k === 'zh' || q.k === 'fix' ? passage(q, false) : rich(q.t);
   if (q.k === 'cells') t = holes(q, t);
   if (q.tb) { var tb = table(q, function (x) { return holes(q, rich(x)); }); t = t.indexOf('{t}') >= 0 ? t.replace('{t}', tb) : tb + t; }
@@ -383,10 +385,12 @@ function quiz() {
   if (q.k === 'box') b += '<div class="opts">' + q.it.map(function (x, j) { return '<button type="button" role="checkbox" aria-checked="false" data-k="' + j + '"><b class="ck"></b><span>' + rich(x) + '</span></button>'; }).join('') + '</div>';
   if (q.k === 'expr') b += '<div class="ex"><label>算式 <input data-i="0" class="w" autocomplete="off" placeholder="例：(8＋4)×2＝24"></label><div class="keys">' + ['＋', '－', '×', '÷', '(', ')', '＝'].map(function (c) { return '<button type="button" data-key="' + c + '">' + c + '</button>'; }).join('') + '</div>' + q.ans.map(function (a, j) { return '<label>' + (a[0] ? esc(a[0]) : j ? '' : '答案') + ' <input data-i="' + (j + 1) + '" inputmode="decimal" autocomplete="off"> ' + esc(a[2]) + '</label>'; }).join('') + '</div>';
   if (q.k === 'open') b += '<textarea rows="3" aria-label="作答" placeholder="在這裡寫，或寫在紙上"></textarea>';
-  if (q.k === 'draw') b += '<p class="mut">這題要用尺，請畫在紙上，畫好再對答案。</p>';
+  if (ds) b += '<div id="dw"></div>'; else if (q.k === 'draw') b += '<p class="mut">這題要用尺，請畫在紙上，畫好再對答案。</p>';
   if (q.k === 'zh' || q.k === 'fix') b += '<p class="mut">' + (q.k === 'zh' ? '看到注音就寫國字，看到國字就寫注音。' : '找出 ' + q.cells.length + ' 個錯字，在格子裡寫出正確的字。') + '用手指寫在格子裡；不方便寫，就寫在紙上。</p><div class="pads">' + q.cells.map(function (_, i) { return '<div class="padw"><canvas width="240" height="240" data-p="' + i + '" aria-label="第 ' + (i + 1) + ' 個字的書寫格"></canvas><button type="button" class="clr" data-c="' + i + '">擦掉</button></div>'; }).join('') + '</div>';
   paint('<div class="top"><button type="button" class="back" data-x>✕ 先離開</button><div class="kb"><i style="width:' + pct(V.i, V.list.length) + '%"></i></div><span>第 ' + (V.i + 1) + '／' + V.list.length + ' 題</span></div>' +
-    '<div class="sec">' + esc(secName(q)) + '</div>' + pre + '<div class="qt">' + t + '</div>' + b + '<div id="fb" aria-live="polite"></div><div class="act"><button type="button" id="ck" class="go c">對答案</button></div>');
+    '<div class="sec">' + esc(secName(q)) + '</div>' + pre + '<div class="qt">' + t + '</div>' + b + '<div id="fb" aria-live="polite"></div><div class="act"><button type="button" id="ck" class="go c">對答案</button>' + (ds ? '<button type="button" class="gv">不會畫，直接看正確的圖</button>' : '') + '</div>');
+  V.dr = ds && root.PracticeDraw.mount($('#dw'), ds, function () { $('#fb').innerHTML = ''; });
+  if (ds) $('.gv').onclick = function () { check(q, last, true); };
   $('[data-x]').onclick = function () { if (Object.keys(V.res).length) result(true); else home(); };
   $$('[data-o]', function (x) { x.onclick = function () { $$('[data-o]', function (y) { y.setAttribute('aria-checked', y === x); }); $('#fb').innerHTML = ''; }; });
   $$('[data-k]', function (x) { x.onclick = function () { x.setAttribute('aria-checked', x.getAttribute('aria-checked') !== 'true'); $('#fb').innerHTML = ''; }; });
@@ -412,8 +416,9 @@ function put(c, ok, my, self) {
   V.res[c.i] = { ok: ok ? 1 : 0, my: my || '', self: self }; saveLocal(); later();
 }
 function show(q, c) { if (c.show) return c.show; if (c.w === 'chk') return c.a === '勾' ? '要打勾' : '不打勾'; var o = q.k === 'pick' && q.o.filter(function (z) { return z[0] === c.a; })[0]; return o ? o[0] + (o[1] ? '　' + o[1] : '') : q.k === 'expr' ? q.ref : c.a.replace('…', ' 餘 '); }
-function check(q, last) {
-  var get = function (k, i) { var x = $('[data-' + k + '="' + i + '"]'); return x ? x.value.trim() : ''; }, mine = [], mk, part = '';
+function list(r) { var li = function (c) { return function (x) { return '<li class="' + c + '">' + esc(x) + '</li>'; }; }; return '<ul>' + r.good.map(li('g')).join('') + r.bad.map(li('')).join('') + '</ul>'; }
+function check(q, last, give) {
+  var get = function (k, i) { var x = $('[data-' + k + '="' + i + '"]'); return x ? x.value.trim() : ''; }, mine = [], mk, part = '', dr;
   if (q.k === 'open') {
     q.cells.forEach(function (c) { put(c, 1, ''); });
     $('#fb').innerHTML = '<div class="fb ref"><b>參考寫法</b><br>' + rich(q.ref) + '</div><p class="mut">這題沒有標準答案，不算進弱點。檢查一下：句子通順嗎？有照題目的句型嗎？</p>'; return next(last);
@@ -428,7 +433,8 @@ function check(q, last) {
   } else if (q.k === 'cells') {
     mine = q.cells.map(function (c, i) { var v = get('i', i); return c.w === 'div' && v ? v + (get('r', i) ? '…' + get('r', i) : '') : v; });
     if (mine.some(function (m) { return !m; })) return warn('每一格都要填。'); mk = q.cells.map(function (c, i) { return judge(c, mine[i]); });
-  } else mk = q.cells.map(function () { return null; });
+  } else if (V.dr) { dr = V.dr.grade(give); if (dr.warn) return warn(dr.warn); mk = dr.mk; mine = dr.mine; }
+  else mk = q.cells.map(function () { return null; });
   $$('canvas', function (c) { c.dataset.lock = 1; }); $$('.clr', function (b) { b.hidden = true; });
   if (q.k === 'zh' || q.k === 'fix') $('.qt').innerHTML = passage(q, true);
   q.cells.forEach(function (c, i) { if (mk[i] !== null) put(c, mk[i], mine[i]); });
@@ -437,12 +443,13 @@ function check(q, last) {
   $$('input,select', function (n2) { n2.disabled = true; var i = n2.dataset.i || n2.dataset.r; if (q.k === 'cells' && mk[i] !== null) n2.classList.add(mk[i] ? 'ok' : 'no'); });
   $$('[data-key]', function (n3) { n3.disabled = true; });
   var bad = q.cells.filter(function (_, i) { return mk[i] === false; }), self = q.cells.map(function (_, i) { return i; }).filter(function (i) { return mk[i] === null; }), h = '';
-  if (bad.length) h = '<div class="fb no"><b>這題再想一下</b>' + (part ? '<br>' + part : '') + '<br>正確答案：<strong>' + rich(q.k === 'box' ? '綠色框標「要打勾」的' : (q.cells.length > 1 ? q.cells : bad).map(function (c) { return show(q, c); }).join('、')) + '</strong>' + (q.k === 'pick' && q.ref ? '<br>' + rich(q.ref) : '') + '</div>';
+  if (dr) h = '<div class="fb ' + (dr.bad.length ? 'no' : 'ok') + '"><b>' + (dr.bad.length ? '這題再看一下' : self.length ? '其他都對了，再看圖名' : '答對了') + (mk.length > 1 ? '　對 ' + mk.filter(Boolean).length + '／' + mk.length + ' 格' : '') + '</b>' + list(dr) + (dr.bad.length ? '<p class="mut">綠色虛線是正確的' + (V.ds.k === 'bar' ? '長條' : '圖') + '。</p>' : '') + '</div>';
+  else if (bad.length) h = '<div class="fb no"><b>這題再想一下</b>' + (part ? '<br>' + part : '') + '<br>正確答案：<strong>' + rich(q.k === 'box' ? '綠色框標「要打勾」的' : (q.cells.length > 1 ? q.cells : bad).map(function (c) { return show(q, c); }).join('、')) + '</strong>' + (q.k === 'pick' && q.ref ? '<br>' + rich(q.ref) : '') + '</div>';
   else if (!self.length) h = '<div class="fb ok"><b>答對了</b>' + (q.ref ? '<br>參考寫法：' + rich(q.ref) : '') + '</div>';
   if (!self.length) { $('#fb').innerHTML = h + (bad.length ? tip(bad[0].tag) : ''); return next(last); }
-  // 自己對：國字注音、改錯字、畫圖、看不準的文字答案與算法
-  var one = q.k === 'draw';
-  h += '<div class="fb ref">' + (part ? part + '<br>' : '') + '<b>和正確答案比一比，' + (one ? '畫對了嗎？' : '寫對了嗎？') + '</b>' + (one ? [0] : self).map(function (i) { var c = q.cells[i]; return '<div class="sf"><span class="' + (one || q.k === 'expr' ? 'md' : 'big') + '">' + rich(one || q.k === 'expr' ? q.ref : c.a) + '</span>' + (q.k === 'fix' ? '<span class="mut">' + esc(c.show) + '</span>' : '') + '<span class="sb"><button type="button" data-s="' + i + '" data-v="1">' + (one ? '都畫對了' : '我寫對了') + '</button><button type="button" data-s="' + i + '" data-v="0">' + (one ? '有地方不對' : '我寫錯了') + '</button></span></div>'; }).join('') + '</div><div id="t2"></div>';
+  // 自己對：國字注音、改錯字、畫在紙上的圖、圖名、看不準的文字答案與算法
+  var one = q.k === 'draw' && !dr;
+  h += '<div class="fb ref">' + (part ? part + '<br>' : '') + '<b>' + (dr ? '圖名和參考寫法比一比，意思一樣嗎？' : '和正確答案比一比，' + (one ? '畫對了嗎？' : '寫對了嗎？')) + '</b>' + (one ? [0] : self).map(function (i) { var c = q.cells[i]; return '<div class="sf"><span class="' + (one || dr || q.k === 'expr' ? 'md' : 'big') + '">' + rich(dr ? dr.self.ref : one || q.k === 'expr' ? q.ref : c.a) + '</span>' + (q.k === 'fix' ? '<span class="mut">' + esc(c.show) + '</span>' : '') + '<span class="sb"><button type="button" data-s="' + i + '" data-v="1">' + (one ? '都畫對了' : '我寫對了') + '</button><button type="button" data-s="' + i + '" data-v="0">' + (one ? '有地方不對' : '我寫錯了') + '</button></span></div>'; }).join('') + '</div><div id="t2"></div>';
   $('#fb').innerHTML = h; $('.act').innerHTML = '';
   var got = {}, need = one ? 1 : self.length;
   $$('[data-s]', function (b) { b.onclick = function () {
@@ -468,7 +475,7 @@ function result(mid) {
   });
   var ts = Object.keys(g).filter(function (t) { return P.kp[t] >= 80; });
   var row = function (t) { var x = g[t], r = pct(x[0], x[1]); return '<li class="' + (r >= 80 ? '' : 'fix') + '"><div class="rt"><b>' + esc(tname(t)) + '</b><span class="st">' + (r >= 80 ? '維持得很好' : x[1] < 3 ? '題數少，先當參考' : '這次錯比較多，要留意') + '</span></div><div class="cmp">考卷 ' + P.kp[t] + '% → 這次 <b>' + r + '%</b>（對 ' + x[0] + '／' + x[1] + ' 格）</div>' + (r < 80 ? cardA(t) : '') + '</li>'; };
-  var one = function (q) { return '<li><span>' + esc(secName(q)) + '</span> ' + q.cells.filter(function (c) { return V.res[c.i] && !V.res[c.i].ok; }).slice(0, q.k === 'draw' ? 1 : 99).map(function (c) { var m = V.res[c.i].my; return (m ? '我寫 ' + esc(m) + '，' : '') + '正確 <b>' + rich(q.k === 'draw' ? q.ref : show(q, c)) + '</b>'; }).join('；') + '</li>'; };
+  var one = function (q) { return '<li><span>' + esc(secName(q)) + '</span> ' + q.cells.filter(function (c) { return V.res[c.i] && !V.res[c.i].ok; }).slice(0, q.k === 'draw' ? 1 : 99).map(function (c) { var m = V.res[c.i].my; return (q.k === 'draw' ? (m && q.cells.length === 1 ? '我畫的：' + esc(m) + '，' : '') : m ? '我寫 ' + esc(m) + '，' : '') + '正確 <b>' + rich(q.k === 'draw' ? q.ref : show(q, c)) + '</b>'; }).join('；') + '</li>'; };
   paint('<div class="top"><button type="button" class="back" data-x>✕ 回學習報告</button><b>✏️ 練習結果</b></div><h2 class="rh">' + (n ? '答對 ' + ok + '／' + n + ' 格' : '這次只做了自由作答的題目') + '</h2><p class="mut">' + esc(P.name) + (sf ? '｜其中 ' + sf + ' 格是自己對的' : '') + (op ? '｜另有 ' + op + ' 格自由作答，不算進來' : '') + '</p>' +
     (mid && V.mode === 'all' ? '<p class="keep">🔖 已記住做到這裡，下次從第 ' + (allFrom() + 1) + ' 題接著做。</p>' : '') + '<p class="mut" id="cs">' + cloudText() + '</p>' +
     weakBox() + (ts.length ? '<h3>原本就會的觀念</h3><ul class="rl">' + ts.map(row).join('') + '</ul>' : '') +

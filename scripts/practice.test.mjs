@@ -51,6 +51,33 @@ test("合併：日期新的為準；同一天這台還沒上傳的為準；格�
   assert.equal(P.mergeRec({ n: 2, c: {}, dirty: {} }, { n: 3, c: { 0: [1, 1, 1] } }).n, 3);
 });
 
+// ── 畫圖題 practice-draw.js ──
+const dg = {}; vm.runInNewContext(read("../assets/js/practice-draw.js"), { window: dg });
+const X = dg.PracticeDraw;
+const TRI = { t: "以A為頂點，畫出∠A為直角、且直角的兩邊分別為2公分、5公分的直角三角形。" };
+const BAR = { f: "grid:數量（杯）:30:紅茶,綠茶:飲料", tb: [["飲料", "紅茶", "綠茶"], ["數量（杯）", "18", "25"]], t: "下表是{_阿美飲料店}各種飲料數量統計表。", ref: "……；圖名：各種飲料數量", cells: Array(8).fill({}) };
+test("畫圖題規格：認得直角三角形與長條圖，其他回 null 照舊畫紙上", () => {
+  assert.deepEqual(plain(X.spec(TRI)), { k: "tri", legs: [2, 5], iso: false, at: "A" });
+  assert.deepEqual(plain(X.spec({ t: "以A為頂點，畫出兩腰分別為3公分的等腰直角三角形。" }).legs), [3, 3]);
+  assert.deepEqual(plain(X.spec(BAR).ticks), [10, 15, 20, 25, 30]);
+  assert.equal(X.spec({ t: "畫出一個銳角三角形。" }), null); assert.equal(X.spec({ ...BAR, cells: [{}] }), null, "格數對不起來就不在線上畫");
+});
+test("三角形批改：轉向與翻面都算對；邊長差 0.2 公分、直角差 3 度以內算對；頂點要在 A", () => {
+  const A = [2, 5], sp = X.spec(TRI), rad = Math.PI / 180;
+  const at = (l, d) => [A[0] + l * Math.cos(d * rad), A[1] - l * Math.sin(d * rad)];
+  const tri = (a, b, deg = 90, r = 0) => { const p = at(a, r), q = at(b, r + deg); return [[A, p], [q, A], [p, q]]; };
+  const ok = (s) => { const r = X.gradeTri(s, sp, A); return r ? r.ok : null; };
+  for (const r of [0, 17, 45, 133, 200, 300]) { assert.equal(ok(tri(5, 2, 90, r)), true); assert.equal(ok(tri(2, 5, 90, r)), true); assert.equal(ok(tri(5, 2, -90, r)), true); }
+  for (const [s, want, why] of [[tri(5.2, 1.8), true, "差 2 公釐"], [tri(5.3, 2), false, "差 3 公釐"], [tri(5, 2, 87), true, "87 度"], [tri(5, 2, 86), false, "86 度"], [tri(5, 5), false, "邊長錯"], [tri(5, 2).slice(0, 2), null, "沒圍起來"],
+    [[...tri(5, 2), [A, [8, 1]]], true, "多一條輔助線"], [tri(5, 2).map((x) => x.map((p) => [p[0] + 1, p[1]])), false, "頂點不在 A"]]) assert.equal(ok(s), want, why);
+});
+test("長條圖批改：刻度、長條、圖名逐格；圖名看不準回 null 請學生自己比對", () => {
+  const b = X.spec(BAR), g = { ticks: ["10", "15", "２０", "25", "30"], bars: [18, 25], title: b.title };
+  assert.ok(X.gradeBar(g, b).every((x) => x === true));
+  assert.deepEqual(plain(X.gradeBar({ ...g, ticks: ["10", "15", "20", "26", ""], bars: [18, 24] }, b)), [true, true, true, false, false, true, false, true]);
+  for (const [t, k] of [["阿美飲料店各種飲料數量統計圖", true], ["飲料數量", true], ["飲料", null], ["", false]]) assert.equal(X.gradeBar({ ...g, title: t }, b).at(-1), k, t);
+});
+
 const EXAM = { id: "115上-數學-X", tags: { A: ["甲觀念", "多練"], B: ["乙觀念", "看圖"] },
   sections: [{ name: "一、填充", items: [["1", 50, "9", "A"], ["2", 50, "8", "B"]] }],
   practice: { layout: {}, sections: [{ k: "fill", h: "填充", it: [{ q: "1＋1＝（　　）", a: "2" }, { q: "2＋2＝（　　）", a: "4" }] }] } };
@@ -83,6 +110,7 @@ for (const f of files) {
       if (q.k === "cells") for (const c of q.cells) { assert.equal(P.judge(c, c.a), true, `${at} ${c.a}`); if (c.w === "sel") assert.ok(c.o.includes(c.a), `${at} ${c.a}`); }
       if (q.k === "expr") { assert.equal(P.expr(q.ex, q.ex, q.br), true, `${at} ${q.ex}`); assert.ok(q.ans.every((a) => a[1]), at); }
       if (q.k === "cells") { const s = q.t + JSON.stringify(q.tb || ""); q.cells.forEach((_, j) => assert.ok(s.includes(`【${j}】`), `${at} 第 ${j + 1} 格沒有作答處`)); }
+      if (q.k === "draw") assert.ok(X.spec(q), `${at} 不能線上畫，會退回畫在紙上`);
       assert.ok(q.sec && q.cells.every((c) => pr.tags[c.tag]), at);
     }
     console.log(`  ${f} ${qs.length} 題 ${n} 格 ${JSON.stringify(kinds)}`);
