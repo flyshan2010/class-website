@@ -151,6 +151,15 @@ textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--ink
 .cn .bx{border:calc(var(--m)*.25) solid #111;padding:calc(var(--m)*1);margin:0 0 0 calc(var(--m)*1)}
 .cn .mk{display:flex;line-height:calc(var(--m)*9);min-width:calc(var(--m)*9)} .cn .mk i{flex:1;border-left:calc(var(--m)*.25) solid #111} .cn .mk small{font-size:.8em}
 .cn .phr{line-height:calc(var(--m)*7.6)}
+/* 分組題、圖表（2026-12-22 加：期末其餘五卷） */
+.pg .bk.box{border:calc(var(--m)*.25) solid #111;padding:calc(var(--m)*1)} .pg .bk.gray{background:#ddd;width:fit-content;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.so .bk,.so .bo,.so .pa{margin-left:1.1em} .so .sn,.so .cw{margin-left:1.1em} .so .cw>*{margin-left:0} .so .psg{margin:0} .so .psg{text-indent:2em} .pg .ov{border-top:calc(var(--m)*.25) solid #111;line-height:1;display:inline-block} .pg .cl{padding-left:1em} .pg u{text-underline-offset:.2em}
+.pg .bo s{display:inline-block;width:.85em;height:.85em;border:calc(var(--m)*.25) solid #111;vertical-align:-.08em;margin-right:.1em} .pg .cw{display:flex;flex-wrap:wrap} .pg .cw>*{flex:0 0 calc(100%/var(--c))}
+.pg .gt{border-collapse:collapse;width:100%;margin:calc(var(--m)*1) 0;text-align:center;line-height:calc(var(--m)*5.3)} .pg .gt td{border:calc(var(--m)*.25) solid #111;padding:0;color:#111;text-align:center} .pg .gt .dg{background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 30%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0L100 30%27 stroke=%27%23111%27 stroke-width=%27.8%27/%3E%3C/svg%3E") 0 0/100% 100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg .wi{display:inline-block;width:calc(var(--m)*9);margin:0;vertical-align:-.1em} .pg .fl{float:right;margin-left:calc(var(--m)*2)}
+.hd.line{display:flex;justify-content:space-between;align-items:baseline;border-bottom:calc(var(--m)*.9) double #111;margin-bottom:calc(var(--m)*1.5)} .cn .hd.line{border:0;margin:0} .so .hd.line h3{font-size:calc(var(--m)*4.2)} .so .hd.line div{font-size:calc(var(--m)*3.9)} .cn .hd.line div{padding:0;font-size:calc(var(--m)*3.6);white-space:nowrap;letter-spacing:0} .cn .hd.line h3{letter-spacing:0;font-size:calc(var(--m)*4.2);white-space:nowrap} .cn .hd.line~.bd h4{letter-spacing:0} .cn .bk .bpm{font-size:.95em;padding:0}
+.ma .hd.lr h3{font-size:calc(var(--m)*4.7);font-weight:700;text-align:left;letter-spacing:0} .ma .hd.lr div{font-size:calc(var(--m)*4.2);text-align:right}
+.cn .mc.nl>b{height:auto;padding-bottom:.3em} .cn .ps>b{padding-bottom:.4em} .cn .wc{display:inline-block;height:calc(var(--m)*7.5);text-decoration:none} .cn .nb1>b{padding-bottom:.4em}
 /* 教師用答案：同紙張，橫書兩欄 */
 .an{padding:calc(var(--m)*12);font-size:calc(var(--m)*3.9);line-height:calc(var(--m)*6)} .an.land{width:calc(var(--m)*297);height:calc(var(--m)*209.6)}
 .an .hd h3{font-size:calc(var(--m)*5);margin:0 0 calc(var(--m)*3);color:#111} .an .col{padding-right:calc(var(--m)*4)} .an .col+.col{padding:0 0 0 calc(var(--m)*4)}
@@ -496,7 +505,7 @@ function on(x) { return x ? 'on' : ''; }
 /* 這份卷的相似題＝考卷 JSON 的 practice 欄 {layout, sections}，跟考卷一起從 Notion「📝 平時卷」讀（不公開）。
    practice.sections 與考卷 sections 逐格對齊；對不上就不出卷，並說明原因。 */
 function bankOf() { var e = exam(); return (e && e.practice) || null; }
-var KINDS = ['pass', 'mc', 'fill', 'cmp', 'calc', 'order', 'match', 'setq', 'def', 'phrase', 'make'];
+var KINDS = ['pass', 'mc', 'fill', 'cmp', 'calc', 'order', 'match', 'setq', 'def', 'phrase', 'make', 'grp'];
 function bankErr() {
   var P = bankOf(), bad = '';
   if (!P) return '這份卷還沒有相似題，所以不能出練習卷。名單功能照常可用。';
@@ -517,9 +526,10 @@ function regNote() {                               // 沒登記的人一定要�
 }
 
 /* ── 圖（SVG，黑白好影印）── */
-function svg(w, h, s) { return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" fill="none" stroke="#111" stroke-width="1.5" font-size="14">' + s + '</svg>'; }
+function svg(w, h, s) { w = Math.round(w); h = Math.round(h); return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" fill="none" stroke="#111" stroke-width="1.5" font-size="14">' + s + '</svg>'; }
 function tx(p, t, z) { p = p.split(' '); return '<text x="' + p[0] + '" y="' + (+p[1] + 5) + '" text-anchor="middle" fill="#111" stroke="none"' + (z ? ' font-size="' + z + '"' : '') + '>' + t + '</text>'; }
 function ln(a, b, w) { a = a.split(' '); b = b.split(' '); return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"' + (w ? ' stroke-width="' + w + '"' : '') + '/>'; }
+function n2(t) { return +t; }
 function fig(f) {
   var a = f.split(':'), n = +a[1], s = '', i, x, c;
   if (a[0] === 'hun') {                                    // 百格板：整張、條、小格
@@ -544,6 +554,38 @@ function fig(f) {
     for (i = 0; i < n; i++) s += '<circle cx="' + (110 + (i - (n - 1) / 2) * 30) + '" cy="17" r="14" fill="#ccc"/>';
     s += '<path fill="#fff" d="M20 32H200L188 40H32Z"/><path fill="#eee" d="M38 40H182L192 76H28Z"/><rect x="70" y="47" width="80" height="22" fill="#fff"/>' + tx('110 58', a[2]);
     return svg(220, 80, s);
+  }
+  if (a[0] === 'unit') {                                   // 1 張、0.1 張、0.01 張
+    s = fig('hun:1:1:0').replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/#ddd/g, '#bbb') + '<rect x="170" y="48" width="10" height="10" fill="#fff"/>';
+    return svg(210, 128, s + tx('52 114', '1 張') + tx('119 114', '0.1 張') + tx('175 114', '0.01 張'));
+  }
+  if (a[0] === 'fold') {                                   // 正三角形沿中線對摺
+    s = '<path d="M10 80L52 8L94 80Z"/><path stroke-dasharray="4 3" d="M52 8V80"/><path d="M106 48H128M122 43L128 48L122 53"/><path d="M146 8V80H188Z"/>';
+    return svg(200, 88, s);
+  }
+  if (a[0] === 'cong') {                                   // 兩個全等三角形：甲 ABC、乙 DEF
+    s = '<path d="M12 62L150 62L98 14Z"/><path d="M12 92L150 92L98 140Z" transform="translate(0,2)"/>';
+    return svg(166, 164, s + tx('98 5', 'A') + tx('4 62', 'B') + tx('159 62', 'C') + tx('92 44', '甲') + tx('98 154', 'D') + tx('4 94', 'E') + tx('159 94', 'F') + tx('92 112', '乙'));
+  }
+  if (a[0] === 'bar' || a[0] === 'lin') {                  // 長條圖 bar:縱軸:最大:每格:名=數,…:橫軸:圖名；折線圖 lin:縱軸:最小:最大:名=數,…:橫軸:圖名
+    var L0 = a[0] === 'lin', d = a[4].split(',').map(function (t) { t = t.split('='); return [t[0], +t[1]]; }), W = 46 * d.length + 24, top = +(L0 ? a[3] : a[2]), lo = L0 ? n2(a[2]) : 0, u = L0 ? 22 : 100 / (top / a[3]) * 1.3 / +a[3], y0 = L0 ? 24 + (top - lo) * u + 62 : 24 + top * u, Y = function (v) { return y0 - (L0 ? 62 + (v - lo) * u : v * u); };
+    s = '<defs><pattern id="ht" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0H5" stroke="#111" stroke-width="1.4"/></pattern></defs>';
+    for (i = lo; i <= top; i += L0 ? .5 : +a[3]) { s += ln('40 ' + Y(i), (40 + W) + ' ' + Y(i), .8); if (i % 1 === 0) s += '<text x="35" y="' + (Y(i) + 5) + '" text-anchor="end" fill="#111" stroke="none">' + i + '</text>'; }
+    if (L0) {
+      for (i = 0; i < 3; i++) { s += ln('40 ' + (y0 - i * 11), (40 + W) + ' ' + (y0 - i * 11), .8); if (i % 2 === 0) s += '<text x="35" y="' + (y0 - i * 11 + 5) + '" text-anchor="end" fill="#111" stroke="none">' + i / 2 + '</text>'; }
+      [y0 - 34, y0 - 44].forEach(function (y) { for (var p = 'M40 ' + y, k = 0; k < W / 12 - 1; k++) p += 'q3 -5 6 0t6 0'; s += '<path stroke-width="1" d="' + p + '"/>'; });
+    }
+    s += '<path d="M40 ' + Y(top) + 'V' + y0 + 'H' + (40 + W) + 'V' + Y(top) + '"/>';
+    d.forEach(function (t, j) { var X = 40 + 34 + j * 46; if (L0) s += ln(X + ' ' + Y(top), X + ' ' + y0, .8) + '<circle cx="' + X + '" cy="' + Y(t[1]) + '" r="3.4" fill="#111"/>' + (j ? ln((X - 46) + ' ' + Y(d[j - 1][1]), X + ' ' + Y(t[1]), 2) : ''); else s += '<rect x="' + (X - 10) + '" y="' + Y(t[1]) + '" width="20" height="' + (y0 - Y(t[1])) + '" fill="url(#ht)"/>'; s += tx(X + ' ' + (y0 + 14), t[0]); });
+    return svg(W + 84, y0 + 44, s + '<text x="4" y="13" fill="#111" stroke="none">' + a[1] + '</text>' + tx((W + 60) + ' ' + (y0 + 14), a[5]) + tx((40 + W / 2) + ' ' + (y0 + 34), a[6], 16));
+  }
+  if (a[0] === 'grid') {                                   // 空白長條圖 grid:縱軸:最大:名,名…:橫軸
+    var g = a[3].split(','), Wg = 78 * g.length, yb = 26 + a[2] * 9.4;
+    for (i = 0; i <= +a[2]; i++) s += ln('62 ' + (yb - i * 9.4), (62 + Wg) + ' ' + (yb - i * 9.4), .8);
+    for (i = 0; i <= +a[2]; i += 5) s += '<text x="56" y="' + (yb - i * 9.4 + 6) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + (i > 5 ? '（　）' : i) + '</text>';
+    s += '<path d="M62 26V' + yb + 'H' + (62 + Wg) + 'V26"/>';
+    g.forEach(function (t, j) { s += tx((62 + 39 + j * 78) + ' ' + (yb + 16), t, 17); });
+    return svg(62 + Wg + 6, yb + 44, s + '<text x="8" y="16" fill="#111" stroke="none" font-size="17">' + a[1] + '</text><text x="' + (62 + Wg) + '" y="' + (yb + 40) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + a[4] + '</text>');
   }
   return '';
 }
@@ -637,31 +679,79 @@ function rich(t) {                                         // {_專名} {~課名
   h = h.replace(/(<span class="fr">.*?<\/span>)([，。、])/g, '<span class="nb">$1$2</span>');
   h = h.replace(/（(　+)）/g, '<span class="nb">（$1）</span>');
   if (cnv()) h = h.replace(/([\u3105-\u3129]+)([ˊˇˋ˙]?)/g, function (_, a, b) { return '<span class="bpm">' + a + (b ? '<i>' + b + '</i>' : '') + '</span>'; }).replace(/「(<span class="bpm">.*?<\/span>)」/g, '<span class="nb">「$1」</span>').replace(/(\d{1,3})(?![^<]*>)/g, '<span class="tcy">$1</span>');
+  h = h.replace(/\{\^([^}]*)\}/g, '<span class="ov">$1</span>').replace(/\{w\}/g, '<svg class="wi" viewBox="0 0 40 14" fill="none" stroke="#111" stroke-width="1.3"><path d="M2 5q4.500-5 9 0t9 0t9 0t9 0M2 11q4.500-5 9 0t9 0t9 0t9 0"/></svg>');
   return h.replace(/\n/g, '<br>');
 }
+function cnNum(n) { var d = '零一二三四五六七八九', t = Math.floor(n / 10), u = n % 10; return n >= 100 ? '一百' : t ? (t > 1 ? d[t] : '') + '十' + (u ? d[u] : '') : d[u]; }
+function num0(n) { return cnv() ? '<span class="tcy">' + n + '</span>' : n; }
+function mcLab(n) {                                        // 題號與作答括號的先後照原卷：layout.num＝np 題號在前／pn 括號在前
+  var o = lay().num; return o === 'np' ? num0(n) + '（　　）' : o === 'pn' ? '（　　）' + num0(n) : '【　　】' + num(n);
+}
+function tbl(r, f) { return '<table class="gt">' + r.map(function (c) { return '<tr>' + c.map(function (t, i) { return '<td' + (c.length < r[0].length && !i ? ' colspan="' + (r[0].length - c.length + 1) + '"' : '') + (t === '/' ? ' class="dg"></td>' : '>' + f(t) + '</td>'); }).join('') + '</tr>'; }).join('') + '</table>'; }
 function num(n) { return cnv() ? '<span class="tcy">' + n + '.</span>' : n + '.'; }
 function paren(n) { return '（' + (cnv() ? '<span class="tcy">' + n + '</span>' : n) + '）'; }
 var CIRC = '①②③④⑤⑥⑦⑧⑨⑩';
 function opts(p) {                                         // line 一項一行／nl 另起一行接續／in 接在題目後面
-  var a = p.o.map(function (t, j) { return lay().style === 'so' && t.length < 13 ? '<span class="nb">' + CIRC[j] + rich(t) + '</span>' : CIRC[j] + rich(t); });
+  var a = p.o.map(function (t, j) { return lay().style === 'so' && t.replace(/\{.|\}/g, '').length < (lay().nb || 13) ? '<span class="nb">' + CIRC[j] + rich(t) + '</span>' : CIRC[j] + rich(t); });
   if (p.ol === 'line') return a.map(function (x) { return '<p>' + x + '</p>'; }).join('');
   return (p.ol === 'nl' ? '<br>' : '　') + a.join(p.ol === 'in' && !cnv() ? ' ' : '　');
 }
 function sizedFig(f) {                                     // 圖的寬度照原卷（版面毫米）
-  var s = fig(f), k = f.split(':')[0], vw = +s.match(/width="(\d+)/)[1], w = { tape: 72, scale: 34 }[k] || vw * (k === 'hun' ? .172 : .137);
+  var s = fig(f), k = f.split(':')[0], vw = +s.match(/width="(\d+)/)[1], w = { tape: 72, scale: 34, unit: 42, fold: 32, cong: 30, bar: 48, lin: 50, grid: 84 }[k] || vw * (k === 'hun' ? .172 : .137);
   return s.replace(/ width="\d+" height="\d+"/, ' style="width:calc(var(--m)*' + w.toFixed(1) + ')"');
 }
+function room(w) { return '<div style="' + (cnv() ? 'width' : 'height') + ':calc(var(--m)*' + w + ')"></div>'; }
+/* 分組題 grp：b.gs[] 每組 {t 題幹, p 短文段落, bank 選項框, bs 框樣式, f 形式, n 小題標號 c①／p(1)／d 1., no:0 不編組號, l 答案卷標號, cols, brk}；it[].g＝第幾組。
+   形式：box □打勾／par（）①／sen 句中填空（【】）／mc 單選／cloze 短文填空（c[] 內【第幾格】）／tbl 表格填空（tb[][]）。個人卷沒錯的格直接印出答案。 */
+function gl(n, s) { return s === 'c' ? CIRC[n - 1] : s === 'p' ? paren(n) : num0(n) + (cnv() ? '' : '.'); }
+function gxs(b, a, k) { return a.filter(function (x) { return x.p.g === k; }); }
+function gbase(b, k) { for (var i = 0; i < b.it.length; i++) if (b.it[i] && b.it[i].g === k) return i; return 0; }
+function grpBlocks(b, a, full, out, it) {
+  var cn = cnv(), gi = 0;
+  if (b.how) out.push({ h: '<p>' + rich(b.how) + '</p>', keep: 1 });
+  b.gs.forEach(function (g, k) {
+    var xs = gxs(b, a, k), base = gbase(b, k), W = '（' + '　　　　　'.slice(0, g.bw || 3) + '）', h = '', bk = '', put = function (html, br, keep) { out.push({ h: html, brk: br, keep: keep }); };
+    if (!xs.length) return; gi++;
+    var fill = function (t) { return rich(t.replace(/【(\d+)】/g, function (_, j) { var on = xs.some(function (x) { return x.i - base === +j; }); return on ? W : '\u0001' + b.it[base + +j].a + '\u0002'; })).replace(/\u0001/g, '<u>').replace(/\u0002/g, '</u>'); };
+    if (g.bank) bk = '<div class="bk ' + (g.bs || '') + '">' + g.bank.map(function (t) { return '<p>' + rich(t) + '</p>'; }).join('') + '</div>';
+    if (g.t) h = g.no === 0 ? '<p>' + rich(g.t) + '</p>' : it('', num0(gi) + (cn ? '' : '. '), rich(g.t)); else if (bk && g.no !== 0) { h = it(' nb1', num0(gi), bk); bk = ''; }
+    h += g.fg ? sizedFig(g.fg) : ''; h += bk;
+    if (h) put(h, g.brk, 1);
+    (g.p || []).forEach(function (t) { put('<p class="psg">' + rich(t) + '</p>', 0, 0); });
+    if (g.f === 'tbl') return put(tbl(g.tb, fill));
+    if (g.f === 'cloze') return g.c.forEach(function (t) { var hit = (t.match(/【\d+/g) || []).some(function (m) { return xs.some(function (x) { return x.i - base === +m.slice(1); }); }); if (full || !g.gl || hit) put('<p class="' + (g.gl ? 'cl' : g.ind === 0 ? '' : 'psg') + '">' + fill(t) + '</p>'); });
+    var row = xs.map(function (x, j) {
+      var p = x.p, n = gl(j + 1, g.n || 'c'), r;
+      if (g.f === 'box') r = it(' bo', '<s></s>' + n, rich(p.q));
+      else if (g.f === 'par') r = '<p class="pa">（　　）' + n + rich(p.q) + '</p>';
+      else if (g.f === 'sen') r = it(' sn', n, rich(p.q.replace(/【】/g, W)));
+      else r = cn ? it(' mc nl', mcLab(j + 1), rich(p.q) + opts(p)) : '<p>（　　）' + n + rich(p.q) + opts(p) + '</p>';
+      return { h: r, b: p.brk };
+    });
+    if (g.cols) put('<div class="cw" style="--c:' + g.cols + '">' + row.map(function (r) { return r.h; }).join('') + '</div>');
+    else row.forEach(function (r) { put(r.h, r.b); });
+  });
+}
+function labels(b, a) {                                    // 答案卷的題號，和卷面一致
+  if (b.k === 'grp') { var r = [], gi = 0; b.gs.forEach(function (g, k) { var xs = gxs(b, a, k), base = gbase(b, k); if (!xs.length) return; gi++;
+    xs.forEach(function (x, j) { var n = g.f === 'cloze' || g.f === 'tbl' ? x.i - base + 1 : j + 1; r.push((g.l || (g.no === 0 ? '' : gi + '-')) + (x.p.l || (g.n === 'p' ? '(' + n + ')' : g.n === 'd' ? n : CIRC[n - 1]))); }); }); return r; }
+  if (b.k === 'pass' && b.lab) { var o = [], m = 0; b.pass.forEach(function (para) { var ix = (para.join('').match(/【\d+/g) || []).map(function (t) { return +t.slice(1); }), us = a.filter(function (x) { return ix.indexOf(x.i) >= 0; }); if (!us.length) return; m++; us.forEach(function (x, j) { o.push(m + (us.length > 1 ? '-' + CIRC[j] : '')); }); }); return o; }
+  return a.map(function (x, i) { return i + 1 + '.'; });
+}
+var STEP0 = '<p>先算</p><p>再算</p><p>合併成一個有括號的算式：</p>';
 var STEPS = '<div class="st">先算：<i></i></div><div class="st">再算：<i></i></div><div class="st">合併成一個有括號的算式：</div><div class="st l"><i></i></div>';
 function secBlocks(b, a, no, T, full) {                    // 一個大題 → 幾塊
-  var cn = cnv(), out = [], h = ((!full && b.ho) || b.h).replace('{T}', T).split('|');
+  var cn = cnv(), out = [], h = ((!full && b.ho) || b.h).replace('{T}', T).replace('{C}', cnNum(T)).split('|');
   var hd = cn ? rich(no + '、' + h[0]) : esc(no + '、' + h[0]).replace(/(\d+)/g, '<b>$1</b>');
   out.push({ h: '<h4>' + hd + (h[1] ? ' <span>' + esc(h[1]) + '</span>' : '') + '</h4>', keep: 1, brk: b.brk });
   var add = function (html, x) { out.push({ h: html, brk: x && x.p.brk }); };
   var it = function (cls, lab, body) { return '<div class="it' + cls + '"><b>' + lab + '</b><div>' + body + '</div></div>'; };
   if (b.k === 'pass') {
-    b.pass.forEach(function (para, pi) { var r = passage(b, a, para); if (r) add((b.pass.length > 1 ? '<p>（' + SECNO[pi] + '）</p>' : '') + r); });
+    var pn = 0;
+    b.pass.forEach(function (para, pi) { var r = passage(b, a, para, pn + 1); if (r) { pn++; add((b.pass.length > 1 && !b.lab ? '<p>（' + SECNO[pi] + '）</p>' : '') + r); } });
     return out;
   }
+  if (b.k === 'grp') { grpBlocks(b, a, full, out, it); return out; }
   if (b.k === 'match') add(it('', '1. ', '請' + rich(b.how)) + '<p>' + rich(b.bank) + '</p>');
   if (b.k === 'setq') add('<p>1. ' + rich(b.how) + '</p>');
   if (out[1]) out[1].keep = 1;
@@ -674,27 +764,32 @@ function secBlocks(b, a, no, T, full) {                    // 一個大題 → �
         ? '<p>' + num(n) + '</p><div class="bx">' + rich(gt) + '</div>' + r.map(function (y, j) { return it(' mc df', '【　　】', paren(j + 1) + rich(y.q)); }).join('')
         : it('', '（' + n + '）', rich(gt) + r.map(function (y, j) { return '<p>' + CIRC[j] + rich(y.q) + '：（　　）</p>'; }).join('')), x);
     } else if (b.k === 'calc') {                           // 兩題一排
-      var cell = function (z, k) { return '<div>(' + k + ') ' + rich(z.p.q) + '</div>'; }, y = a[i + 1];
-      add('<div class="two">' + cell(x, n) + (y ? cell(y, n + 1) : '<div></div>') + '</div>', x); if (y) { i++; n++; }
+      var cell = function (z, k) { return '<div>' + (b.ht ? k + '. ' : '(' + k + ') ') + rich(z.p.q) + '</div>'; }, y = a[i + 1];
+      add('<div class="two"' + (b.ht ? ' style="height:calc(var(--m)*' + b.ht + ')"' : '') + '>' + cell(x, n) + (y ? cell(y, n + 1) : '<div></div>') + '</div>', x); if (y) { i++; n++; }
     } else if (b.k === 'cmp') { var c = p.q.split(' □ '); add('<div class="cmp"><b>' + n + '.</b><span>' + esc(c[0]) + '</span><i></i>' + esc(c[1]) + '</div>', x); }
-    else if (b.k === 'mc') add(it(' mc' + (b.lh ? ' lh' : ''), cn ? '【　　】' + num(n) : n + (lay().style === 'so' ? '.（　　）' : '.（　）'), rich(p.q) + (p.o ? opts(p) : '')), x);
+    else if (b.k === 'mc') add(it(' mc' + (b.lh ? ' lh' : '') + (lay().num ? ' nl' : ''), cn ? mcLab(n) : n + (lay().style === 'so' ? '.（　　）' : '.（　）'), rich(p.q) + (p.f ? sizedFig(p.f) : '') + (p.o ? (p.f ? opts(p).replace(/^<br>/, '') : opts(p)) : '')), x);
     else if (b.k === 'order') { var l = p.q.split('\n'); add(it('', n + '. ', rich(l[0])) + l.slice(1).map(function (z) { return it(' pr', '（　　）', rich(z.replace('（　　）', ''))); }).join(''), x); }
     else if (b.k === 'match') add('<p>（　　）' + CIRC[n - 1] + rich(p.q) + '</p>', x);
     else if (b.k === 'setq') add(p.end ? it('', '（' + n + '）', rich(p.q) + '<br>請寫出代號。<br>' + rich(p.q2)) + '<p>答：（　　　）</p>' : it('', '（　　）（' + n + '）', rich(p.q) + '<br>' + rich(p.q2)), x);
     else if (b.k === 'phrase') { var e = p.q.split('\n'); add('<div class="phr"><p>' + num(n) + rich(e[0]) + '</p><p>' + rich(e[1]) + '</p></div>', x); }
-    else if (b.k === 'make') { var q = p.q.match(/^(.*?)(（.*）)?$/); add('<div class="mk">' + num(n) + '<span>' + esc(q[1]) + '<small>' + esc(q[2] || '') + '</small></span><i></i></div><div class="mk"><i></i></div>', x); }
+    else if (b.k === 'make') { var q = p.q.match(/^(.*?)(（.*）)?$/); if (b.sp) add('<p>' + num0(n) + ' ' + rich(p.q) + '</p>' + room(b.sp), x); else add('<div class="mk">' + num(n) + '<span>' + esc(q[1]) + '<small>' + esc(q[2] || '') + '</small></span><i></i></div><div class="mk"><i></i></div>', x); }
     else {                                                 // 填充、看圖、應用題
-      var t = rich(p.q); if (p.f) t = t.indexOf('{f}') >= 0 ? t.replace('<br>{f}', sizedFig(p.f)) : t + sizedFig(p.f);
-      add(it((p.lh ? ' lh' : '') + (p.sp ? ' sp' : ''), n + '. ', t + (p.box ? '<div class="bx">' + rich(p.box) + '</div>' : '') + (p.w === 'st' ? STEPS : p.w ? '<div class="big"></div>' : '')), x);
+      var t = rich(p.q); if (p.f) t = t.indexOf('{f}') >= 0 ? t.replace('<br>{f}', sizedFig(p.f)) : p.fr ? '<div class="fl">' + sizedFig(p.f) + '</div>' + t : t + sizedFig(p.f);
+      if (p.tb) t = t.replace('<br>{t}', tbl(p.tb, rich)).replace(/(<\/table>)<br>/, '$1');
+      add(it((p.lh ? ' lh' : '') + (p.sp ? ' sp' : ''), n + '. ', t + (p.box ? '<div class="bx">' + rich(p.box) + '</div>' : '') + (p.w === 'st0' ? STEP0 + room(p.rm || 6) : p.rm ? room(p.rm) : p.w === 'st' ? STEPS : p.w ? '<div class="big"></div>' : '')), x);
     }
   }
   return out;
 }
-function passage(b, a, para) {                             // 整份＝整篇短文；只練錯題＝只印考到的句子，其餘改回正確的字
+function passage(b, a, para, pn) {                             // 整份＝整篇短文；只練錯題＝只印考到的句子，其餘改回正確的字
   var use = {}, full = a.length === b.it.length, n = 0, c = ''; a.forEach(function (x) { use[x.i] = 1; });
   var one = function (s) { return s.replace(/【(\d+):([^|]+)\|([^】]+)】/g, function (_, k, show, plain) { if (!use[+k]) return plain; n++; return b.kind === 'zh' ? '「' + show + '」' : show; }); };
   var segs = para.filter(function (s) { return full || (s.match(/【\d+/g) || []).some(function (m) { return use[+m.slice(1)]; }); });
   if (!segs.length) return '';
+  if (b.lab) {                                             // 一題一句：題號在前，作答括號在句子前（cf）或句子後
+    var tx1 = rich(segs.map(one).join('')), cc = ''; for (; n > 0; n--) cc += '<span class="nb">（<u class="wc"></u>）</span>';
+    return '<div class="it ps"><b>' + num0(pn) + '</b><div>' + (b.cf ? cc + tx1 : tx1 + '→' + cc) + '</div></div>';
+  }
   var h = full ? '<p class="psg">' + rich(segs.map(one).join('')) + '</p>' : segs.map(function (s) { return '<p class="psg one">' + rich(one(s).replace(/，$/, '。')) + '</p>'; }).join('');
   for (; n > 0; n--) c += '<span>【<u></u>】</span>';
   return h + '<div class="cells">' + c + '</div>';
@@ -702,13 +797,13 @@ function passage(b, a, para) {                             // 整份＝整篇短
 function sheetOf(seat, keep, full) {
   var L = lay(), bl = [], blank = L.style === 'so' ? '＿＿＿' : '＿＿';
   eachSec(keep, function (sec, si, a, no) { bl = bl.concat(secBlocks(bank()[si], a, no, a.reduce(function (t, x) { return t + x.pts; }, 0), full)); });
-  return { cls: L.style, full: full, seat: seat, bl: bl, hd: '<h3>' + rich(L.title) + '</h3><div>' + rich(L.who.replace('{S}', seat ? ' ' + seat + ' ' : blank)) + '</div>' };
+  return { cls: L.style, hc: L.hd || '', fs: L.fs, lh: L.lh, full: full, seat: seat, bl: bl, hd: '<h3>' + rich(L.title) + '</h3><div>' + rich(L.who.replace('{S}', seat ? ' ' + seat + ' ' : blank)) + '</div>' };
 }
 function flow(box, sh) {                                   // 把一份卷放進固定大小的頁面
   var v = sh.cls === 'cn', pg, cols, c, filled = [];
   var page = function (first) {
-    pg = document.createElement('section'); pg.className = 'pg ' + sh.cls + (first ? ' p1' : ''); if (sh.seat) pg.dataset.seat = sh.seat;
-    pg.innerHTML = (first ? '<div class="hd">' + sh.hd + '</div>' : '') + '<div class="bd"><div class="col"></div><div class="col"></div></div>';
+    pg = document.createElement('section'); pg.className = 'pg ' + sh.cls + (first ? ' p1' : ''); if (sh.seat) pg.dataset.seat = sh.seat; if (sh.fs) pg.style.fontSize = 'calc(var(--m)*' + sh.fs + ')'; if (sh.lh) pg.style.lineHeight = 'calc(var(--m)*' + sh.lh + ')';
+    pg.innerHTML = (first ? '<div class="hd ' + (sh.hc || '') + '">' + sh.hd + '</div>' : '') + '<div class="bd"><div class="col"></div><div class="col"></div></div>';
     var w = document.createElement('div'); w.className = 'pgw'; w.appendChild(pg); box.appendChild(w); cols = pg.querySelectorAll('.col'); c = 0; filled.push(cols[0], cols[1]);
   };
   var next = function () { if (++c > 1) page(false); };
@@ -730,13 +825,13 @@ function flow(box, sh) {                                   // 把一份卷放進
 }
 function answerSheet(ok) {                                 // ok＝個人卷的座號；沒有＝整份或指定大題
   var bl = [], keep = function (si) { return V.what === 'full' || !!V.secs[si]; };
-  var line = function (a) { return a.map(function (x, i) { return '<span>' + (i + 1) + '. <b>' + fmt(x.p.a) + '</b></span>'; }).join(''); };
+  var line = function (si, a) { var L = labels(bank()[si], a); return a.map(function (x, i) { return '<span>' + L[i] + ' <b>' + fmt(x.p.a) + '</b></span>'; }).join(''); };
   if (ok) ok.forEach(function (s) {
-    var t = ''; eachSec(ownKeep(s), function (sec, si, a, no) { t += '<div class="aq">' + no + '、' + line(a) + '</div>'; });
+    var t = ''; eachSec(ownKeep(s), function (sec, si, a, no) { t += '<div class="aq">' + no + '、' + line(si, a) + '</div>'; });
     bl.push({ h: '<div class="mine"><b>' + s + ' 號</b>' + t + '</div>' });
   });
   else eachSec(keep, function (sec, si, a, no) {
-    bl.push({ h: '<h4>' + no + '、' + esc(short(sec.name).replace(/^.、/, '')) + '</h4>', keep: 1 }, { h: '<div class="aq">' + line(a) + '</div>' });
+    bl.push({ h: '<h4>' + no + '、' + esc(short(sec.name).replace(/^.、/, '')) + '</h4>', keep: 1 }, { h: '<div class="aq">' + line(si, a) + '</div>' });
   });
   return { cls: 'an' + (cnv() ? ' land' : ''), bl: bl, hd: '<h3>教師用答案　' + esc(exam().subj + ' ' + range(exam())) + ' 練習卷</h3>' };
 }
