@@ -199,10 +199,13 @@ textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--ink
 .ma .hd.one{display:flex;justify-content:space-between;align-items:baseline} .ma .hd.one h3{font-size:calc(var(--m)*4.5);font-weight:700;letter-spacing:0;white-space:nowrap} .ma .hd.one div{font-size:calc(var(--m)*4);white-space:nowrap}
 .ma .hd.lr h3{font-size:calc(var(--m)*4.7);font-weight:700;text-align:left;letter-spacing:0} .ma .hd.lr div{font-size:calc(var(--m)*4.2);text-align:right}
 .cn .mc.nl>b{height:auto;padding-bottom:.3em} .cn .ps>b{padding-bottom:.4em} .cn .wc{display:inline-block;height:calc(var(--m)*7.5);text-decoration:none} .cn .nb1>b{padding-bottom:.4em}
-/* 教師用答案：同紙張，橫書兩欄 */
-.an{padding:calc(var(--m)*12);font-size:calc(var(--m)*3.9);line-height:calc(var(--m)*6)} .an.land{width:calc(var(--m)*297);height:calc(var(--m)*209.6)}
-.an .hd h3{font-size:calc(var(--m)*5);margin:0 0 calc(var(--m)*3);color:#111} .an .col{padding-right:calc(var(--m)*4)} .an .col+.col{padding:0 0 0 calc(var(--m)*4)}
-.an .aq{display:flex;flex-wrap:wrap;gap:0 calc(var(--m)*5)} .an .mine{border-top:calc(var(--m)*.25) solid #999;padding:calc(var(--m)*1) 0}
+/* 教師用答案：版面同學生卷，答案（紅字）寫在作答位置 */
+.pg .ky{color:#c00;font-weight:700;font-style:normal;text-decoration:none} .pg .ky.w{display:inline-block;text-align:center;text-indent:0}
+.an .bo s{position:relative;text-decoration:none} .an .bo s .ky{position:absolute;left:0;bottom:0;line-height:1}
+.an .cmp i{display:flex;align-items:center;justify-content:center;line-height:1}
+.an .seat0{border-top:calc(var(--m)*.25) solid #999;font-weight:700} .cn.an .seat0{border-top:0;border-right:calc(var(--m)*.25) solid #999}
+.an .cells .ky{white-space:nowrap} .cn.an .ky.w .bpm{font-size:1em}
+.an .dw{display:flex;gap:calc(var(--m)*4)} .an .dw svg{margin:0;flex:none}
 @media print{
   body.pxprint{background:#fff;margin:0} .pxprint header,.pxprint .noprint,.pxprint .toast,.pxprint #regbar{display:none!important}
   .pxprint .wrap{max-width:none;padding:0}
@@ -659,10 +662,10 @@ function fig(f) {
     s = fig('hun:1:1:0').replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/#ddd/g, '#bbb') + '<rect x="170" y="48" width="10" height="10" fill="#fff"/>';
     return svg(210, 128, s + tx('52 114', '1 張') + tx('119 114', '0.1 張') + tx('175 114', '0.01 張'));
   }
-  if (a[0] === 'geo') {                                    // 自由圖 geo:寬:高:版面毫米:指令;… P 多邊形／T x y 字／D 弧線標邊長 x1 y1 x2 y2 彎度 字／G 角 cx cy r 起訖角度／O 黑點
+  if (a[0] === 'geo') {                                    // 自由圖 geo:寬:高:版面毫米:指令;… P 多邊形（R 紅色，教師用答案）／T x y 字／D 弧線標邊長 x1 y1 x2 y2 彎度 字／G 角 cx cy r 起訖角度／O 黑點
     f.split(':').slice(4).join(':').split(';').forEach(function (z) {
       var q = z.split(' '), v = q.slice(1).map(Number);
-      if (q[0] === 'P') s += '<polygon points="' + v.join(' ') + '"/>';
+      if (q[0] === 'P' || q[0] === 'R') s += '<polygon points="' + v.join(' ') + '"' + (q[0] === 'R' ? ' stroke="#c00"' : '') + '/>';
       if (q[0] === 'O') s += '<circle cx="' + v[0] + '" cy="' + v[1] + '" r="2.4" fill="#111"/>';
       if (q[0] === 'T') s += tx(v[0] + ' ' + v[1], esc(q.slice(3).join(' ')));
       if (q[0] === 'G') { var R = Math.PI / 180, e = function (d) { return (v[0] + v[2] * Math.cos(d * R)).toFixed(1) + ' ' + (v[1] + v[2] * Math.sin(d * R)).toFixed(1); }; s += '<path stroke-width="1" d="M' + e(v[3]) + 'A' + v[2] + ' ' + v[2] + ' 0 0 1 ' + e(v[4]) + '"/>'; }
@@ -693,8 +696,9 @@ function fig(f) {
   if (a[0] === 'grid') {                                   // 空白長條圖 grid:縱軸:最大:名,名…:橫軸
     var g = a[3].split(','), Wg = 78 * g.length, yb = 26 + a[2] * 9.4;
     for (i = 0; i <= +a[2]; i++) s += ln('62 ' + (yb - i * 9.4), (62 + Wg) + ' ' + (yb - i * 9.4), .8);
-    for (i = 0; i <= +a[2]; i += 5) s += '<text x="56" y="' + (yb - i * 9.4 + 6) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + (i > 5 ? '（　）' : i) + '</text>';
+    for (i = 0; i <= +a[2]; i += 5) s += '<text x="56" y="' + (yb - i * 9.4 + 6) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + (i > 5 ? a[5] ? '（<tspan fill="#c00">' + i + '</tspan>）' : '（　）' : i) + '</text>';
     s += '<path d="M62 26V' + yb + 'H' + (62 + Wg) + 'V26"/>';
+    if (a[5]) a[5].split(',').forEach(function (v, j) { s += '<rect x="' + (88 + j * 78) + '" y="' + (yb - v * 9.4) + '" width="26" height="' + v * 9.4 + '" fill="#c00" fill-opacity=".35" stroke="#c00"/>'; });
     g.forEach(function (t, j) { s += tx((62 + 39 + j * 78) + ' ' + (yb + 16), t, 17); });
     return svg(62 + Wg + 6, yb + 44, s + '<text x="8" y="16" fill="#111" stroke="none" font-size="17">' + a[1] + '</text><text x="' + (62 + Wg) + '" y="' + (yb + 40) + '" text-anchor="end" fill="#111" stroke="none" font-size="17">' + a[4] + '</text>');
   }
@@ -752,7 +756,7 @@ function paintPaper() {
   h += '<h2>① 練什麼</h2><div class="card">' + WHAT.map(function (o) {
     return '<label class="opt"><input type="radio" name="what" value="' + o[0] + '"' + (V.what === o[0] ? ' checked' : '') + '><span><b>' + o[1] + '</b> <span class="hint">' + o[2] + '</span></span></label>'; }).join('');
   if (V.what === 'sec') h += '<div class="chips">' + e.sections.map(function (x, si) { return '<button class="chip ' + on(V.secs[si]) + '" data-sec="' + si + '">' + esc(short(x.name)) + '</button>'; }).join('') + '</div>';
-  h += '<label class="opt"><input type="checkbox" id="ans"' + (V.ans ? ' checked' : '') + '><span>最後附教師用答案</span></label>' +
+  h += '<label class="opt"><input type="checkbox" id="ans"' + (V.ans ? ' checked' : '') + '><span>最後附教師用答案 <span class="hint">含題目，答案用紅字寫在作答的位置</span></span></label>' +
     '<div class="row">紙張 ' + ['A4', 'B4'].map(function (z) { return '<button data-size="' + z + '" class="' + on(V.size === z) + '">' + z + '</button>'; }).join('') + ' <span class="hint">版面照原卷；列印時「邊界」選無、縮放 100%</span></div></div>';
   h += '<h2>② 誰要練</h2><div class="card">';
   if (V.what === 'full') h += fullChips();
@@ -806,8 +810,22 @@ function rich(t) {                                         // {_專名} {~課名
 }
 function cnNum(n) { var d = '零一二三四五六七八九', t = Math.floor(n / 10), u = n % 10; return n >= 100 ? '一百' : t ? (t > 1 ? d[t] : '') + '十' + (u ? d[u] : '') : d[u]; }
 function num0(n) { return cnv() ? '<span class="tcy">' + n + '</span>' : n; }
-function mcLab(n) {                                        // 題號與作答括號的先後照原卷：layout.num＝np 題號在前／pn 括號在前
-  var o = lay().num; return o === 'np' ? num0(n) + '（　　）' : o === 'pn' ? '（　　）' + num0(n) : '【　　】' + num(n);
+/* 教師用答案：PXKEY 開著時，作答位置改印答案（紅字）；關著時學生卷完全不變 */
+var PXKEY = false;
+function ky(a, w) { return '<b class="ky' + (w ? ' w" style="min-inline-size:' + w + 'em' : '') + '">' + rich(a) + '</b>'; }
+function gap(s, a) { return PXKEY ? '<span class="nb">' + s.charAt(0) + ky(a, s.length - 2) + s.slice(-1) + '</span>' : s; }   // s＝整個空括號
+function fillQ(q, a) {                                     // 題目裡的空括號依序填入答案；沒有空括號或數量對不上就回空字串
+  var R = /[（【]　+[）】]/g, m = q.match(R) || [], v = m.length > 1 ? a.split('、') : [a], k = 0;
+  if (!PXKEY || !m.length || v.length !== m.length) return '';
+  return hug(rich(q.replace(R, function (t) { return t.charAt(0) + '\u0001' + v[k++] + '\u0002' + t.slice(-1); })).replace(/\u0001/g, '<b class="ky w" style="min-inline-size:' + (m[0].length - 2) + 'em">').replace(/\u0002/g, '</b>'));
+}
+function drawn(a) {                                        // 直角三角形：照答案的公分數畫出來
+  var m = PXKEY && a.match(/(?:兩邊分別是|兩腰都是)([\d.]+)公分(?:、([\d.]+)公分)?/); return m && [+m[1], +(m[2] || m[1])];
+}
+function hug(h) { return h.replace(/（(<b class="ky w"[^>]*>(?:(?!<\/b>).)*<\/b>)）([，。、；]?)/g, '<span class="nb">（$1）$2</span>'); }   // 括號、答案、句末標點不拆行
+function red(h) { return h.replace(/\u0001/g, '<b class="ky">').replace(/\u0002/g, '</b>'); }
+function mcLab(n, a) {                                        // 題號與作答括號的先後照原卷：layout.num＝np 題號在前／pn 括號在前
+  var o = lay().num; return o === 'np' ? num0(n) + gap('（　　）', a) : o === 'pn' ? gap('（　　）', a) + num0(n) : gap('【　　】', a) + num(n);
 }
 function tbl(r, f) { return '<table class="gt">' + r.map(function (c) { return '<tr>' + c.map(function (t, i) { return '<td' + (c.length < r[0].length && !i ? ' colspan="' + (r[0].length - c.length + 1) + '"' : '') + (t === '/' ? ' class="dg"></td>' : '>' + f(t) + '</td>'); }).join('') + '</tr>'; }).join('') + '</table>'; }
 function num(n) { return cnv() ? '<span class="tcy">' + n + '.</span>' : n + '.'; }
@@ -822,7 +840,11 @@ function sizedFig(f) {                                     // 圖的寬度照原
   var s = fig(f), k = f.split(':')[0], vw = +s.match(/width="(\d+)/)[1], w = { tape: 72, scale: 34, unit: 42, fold: 32, cong: 30, bar: 48, lin: 50, grid: 84, geo: +f.split(':')[3] }[k] || vw * (k === 'hun' ? .172 : .137);
   return s.replace(/ width="\d+" height="\d+"/, ' style="width:calc(var(--m)*' + w.toFixed(1) + ')"');
 }
-function room(w) { return '<div style="' + (cnv() ? 'width' : 'height') + ':calc(var(--m)*' + w + ')"></div>'; }
+function room(w, a) {
+  var d = a && drawn(a);
+  if (d) return '<div class="dw"><svg viewBox="-1 -1 ' + (d[1] * 10 + 2) + ' ' + (d[0] * 10 + 2) + '" style="width:calc(var(--m)*' + (d[1] * 10 + 2) + ')" fill="none" stroke="#c00" stroke-width=".5"><path d="M0 0V' + d[0] * 10 + 'H' + d[1] * 10 + 'Z"/></svg><div>' + ky(a) + '</div></div>';
+  return '<div style="' + (PXKEY ? 'min-' : '') + (cnv() ? 'width' : 'height') + ':calc(var(--m)*' + w + ')">' + (PXKEY && a ? ky(a) : '') + '</div>';
+}
 /* 分組題 grp：b.gs[] 每組 {t 題幹, p 短文段落, bank 選項框, bs 框樣式, f 形式, n 小題標號 c①／p(1)／d 1., no:0 不編組號, l 答案卷標號, cols, brk}；it[].g＝第幾組。
    形式：box □打勾／par（）①／sen 句中填空（【】）／mc 單選／cloze 短文填空（c[] 內【第幾格】）／tbl 表格填空（tb[][]）。個人卷沒錯的格直接印出答案。 */
 function gl(n, s) { return s === 'c' ? CIRC[n - 1] : s === 'p' ? paren(n) : num0(n) + (cnv() ? '' : '.'); }
@@ -834,34 +856,32 @@ function grpBlocks(b, a, full, out, it) {
   b.gs.forEach(function (g, k) {
     var xs = gxs(b, a, k), base = gbase(b, k), W = '（' + '　　　　　'.slice(0, g.bw || 3) + '）', h = '', bk = '', put = function (html, br, keep) { out.push({ h: html, brk: br, keep: keep }); };
     if (!xs.length) return; gi++;
-    var fill = function (t) { return rich(t.replace(/【(\d+)】/g, function (_, j) { var on = xs.some(function (x) { return x.i - base === +j; }); return on ? W : '\u0001' + b.it[base + +j].a + '\u0002'; })).replace(/\u0001/g, '<u>').replace(/\u0002/g, '</u>'); };
+    var fill = function (t) { return hug(rich(t.replace(/【(\d+)】/g, function (_, j) { var on = xs.some(function (x) { return x.i - base === +j; }); return on ? (PXKEY ? '（\u0003' + b.it[base + +j].a + '\u0004）' : W) : '\u0001' + b.it[base + +j].a + '\u0002'; })).replace(/\u0001/g, '<u>').replace(/\u0002/g, '</u>').replace(/\u0003/g, '<b class="ky w" style="min-inline-size:' + (W.length - 2) + 'em">').replace(/\u0004/g, '</b>')); };
     if (g.bank) bk = '<div class="bk ' + (g.bs || '') + '">' + g.bank.map(function (t) { return '<p>' + rich(t) + '</p>'; }).join('') + '</div>';
     if (g.t) h = g.no === 0 ? '<p>' + rich(g.t) + '</p>' : it('', num0(gi) + (cn ? '' : '. '), rich(g.t)); else if (bk && g.no !== 0) { h = it(' nb1', num0(gi), bk); bk = ''; }
     h += g.fg ? sizedFig(g.fg) : ''; h += bk; if (g.tb && g.f !== 'tbl') h += tbl(g.tb, rich).replace('"gt"', '"gt th"');
     if (h) put(h, g.brk, 1);
     (g.p || []).forEach(function (t) { put('<p class="psg">' + rich(t) + '</p>', 0, 0); });
     if (g.f === 'tbl') return put(tbl(g.tb, fill));
-    if (g.f === 'cloze') return g.c.forEach(function (t) { var hit = (t.match(/【\d+/g) || []).some(function (m) { return xs.some(function (x) { return x.i - base === +m.slice(1); }); }); if (full || !g.gl || hit) put('<p class="' + (g.gl ? 'cl' : g.ind === 0 ? '' : 'psg') + '">' + fill(t) + '</p>'); });
+    if (g.f === 'cloze') g.c.forEach(function (t) { var hit = (t.match(/【\d+/g) || []).some(function (m) { return xs.some(function (x) { return x.i - base === +m.slice(1); }); }); if (full || !g.gl || hit) put('<p class="' + (g.gl ? 'cl' : g.ind === 0 ? '' : 'psg') + '">' + fill(t) + '</p>'); });
+    var nt = {}; if (PXKEY) xs.forEach(function (x) { var m = /^(.*)（(.+)）$/.exec(x.p.l || ''); if (m) (nt[m[2]] = nt[m[2]] || []).push(m[1]); });   // l 欄括號裡的評分說明
+    Object.keys(nt).forEach(function (t) { put('<p>' + ky('※ ' + nt[t].join('、') + '：' + t) + '</p>'); });
+    if (g.f === 'cloze') return;
     var row = xs.map(function (x, j) {
       var p = x.p, n = gl(j + 1, g.n || 'c'), r;
-      if (g.f === 'box') r = it(' bo', '<s></s>' + n, rich(p.q));
-      else if (g.f === 'par') r = '<p class="pa">（　　）' + n + rich(p.q) + '</p>';
-      else if (g.f === 'wk') r = it('', gl(j + 1, g.n || 'p'), rich(p.q) + room(p.rm || 20));
-      else if (g.f === 'sen') r = it(' sn', n, rich(p.q.replace(/【】/g, W)));
-      else r = cn ? it(' mc nl', mcLab(j + 1), rich(p.q) + opts(p)) : '<p>（　　）' + n + rich(p.q) + opts(p) + '</p>';
+      if (g.f === 'box') r = it(' bo', '<s>' + (PXKEY && p.a === '勾' ? ky('✓') : '') + '</s>' + n, rich(p.q));
+      else if (g.f === 'par') r = '<p class="pa">' + gap('（　　）', p.a) + n + rich(p.q) + '</p>';
+      else if (g.f === 'wk') r = it('', gl(j + 1, g.n || 'p'), rich(p.q) + room(p.rm || 20, p.a.replace(/，/g, '\n')));
+      else if (g.f === 'sen') r = it(' sn', n, PXKEY ? p.q.split('【】').map(rich).join(gap(W, p.a)) : rich(p.q.replace(/【】/g, W)));
+      else r = cn ? it(' mc nl', mcLab(j + 1, p.a), rich(p.q) + opts(p)) : '<p>' + gap('（　　）', p.a) + n + rich(p.q) + opts(p) + '</p>';
       return { h: r, b: p.brk };
     });
     if (g.cols) put('<div class="cw" style="--c:' + g.cols + '">' + row.map(function (r) { return r.h; }).join('') + '</div>');
     else row.forEach(function (r) { put(r.h, r.b); });
   });
 }
-function labels(b, a) {                                    // 答案卷的題號，和卷面一致
-  if (b.k === 'grp') { var r = [], gi = 0; b.gs.forEach(function (g, k) { var xs = gxs(b, a, k), base = gbase(b, k); if (!xs.length) return; gi++;
-    xs.forEach(function (x, j) { var n = g.f === 'cloze' || g.f === 'tbl' ? x.i - base + 1 : j + 1; r.push((g.l || (g.no === 0 ? '' : gi + '-')) + (x.p.l || (g.n === 'p' ? '(' + n + ')' : g.n === 'd' ? n : CIRC[n - 1]))); }); }); return r; }
-  if (b.k === 'pass' && b.lab) { var o = [], m = 0; b.pass.forEach(function (para) { var ix = (para.join('').match(/【\d+/g) || []).map(function (t) { return +t.slice(1); }), us = a.filter(function (x) { return ix.indexOf(x.i) >= 0; }); if (!us.length) return; m++; us.forEach(function (x, j) { o.push(m + (us.length > 1 ? '-' + CIRC[j] : '')); }); }); return o; }
-  return a.map(function (x, i) { return b.nc ? CIRC[i] : i + 1 + '.'; });
-}
 var STEP0 = '<p>先算</p><p>再算</p><p>合併成一個有括號的算式：</p>';
+function steps(a) { return PXKEY ? STEPS.replace(/<i><\/i><\/div>$/, '<i>' + ky(a) + '</i></div>') : STEPS; }
 var STEPS = '<div class="st">先算：<i></i></div><div class="st">再算：<i></i></div><div class="st">合併成一個有括號的算式：</div><div class="st l"><i></i></div>';
 function secBlocks(b, a, no, T, full) {                    // 一個大題 → 幾塊
   var cn = cnv(), out = [], h = ((!full && b.ho) || b.h).replace('{T}', T).replace('{C}', cnNum(T)).split('|');
@@ -884,37 +904,42 @@ function secBlocks(b, a, no, T, full) {                    // 一個大題 → �
       var gt = b.it.filter(function (y) { return y && y.g === p.g && y.gt; })[0].gt, r = [p];
       while (a[i + 1] && a[i + 1].p.g === p.g) r.push(a[++i].p);
       add(b.k === 'def'
-        ? '<p>' + num(n) + '</p><div class="bx">' + rich(gt) + '</div>' + r.map(function (y, j) { return it(' mc df', '【　　】', paren(j + 1) + rich(y.q)); }).join('')
-        : it('', '（' + n + '）', rich(gt) + r.map(function (y, j) { return '<p>' + CIRC[j] + rich(y.q) + '：（　　）</p>'; }).join('')), x);
+        ? '<p>' + num(n) + '</p><div class="bx">' + rich(gt) + '</div>' + r.map(function (y, j) { return it(' mc df', gap('【　　】', y.a), paren(j + 1) + rich(y.q)); }).join('')
+        : it('', '（' + n + '）', rich(gt) + r.map(function (y, j) { return '<p>' + CIRC[j] + rich(y.q) + '：' + gap('（　　）', y.a) + '</p>'; }).join('')), x);
     } else if (b.k === 'calc') {                           // 兩題一排
-      var cell = function (z, k) { return '<div>' + (b.nc ? CIRC[k - 1] + ' ' : b.ht ? k + '. ' : '(' + k + ') ') + rich(z.p.q) + '</div>'; }, y = a[i + 1];
+      var cell = function (z, k) { return '<div>' + (b.nc ? CIRC[k - 1] + ' ' : b.ht ? k + '. ' : '(' + k + ') ') + (PXKEY ? fillQ(z.p.q, z.p.a) || rich(z.p.q.replace(/＝$/, '')) + '＝' + ky(z.p.a) : rich(z.p.q)) + '</div>'; }, y = a[i + 1];
       add('<div class="two' + (b.nc ? ' ds' : '') + '"' + (b.ht ? ' style="height:calc(var(--m)*' + b.ht + ')"' : '') + '>' + cell(x, n) + (y ? cell(y, n + 1) : '<div></div>') + '</div>', x); if (y) { i++; n++; }
-    } else if (b.k === 'cmp') { var c = p.q.split(' □ '); add('<div class="cmp"><b>' + n + '.</b><span>' + esc(c[0]) + '</span><i></i>' + esc(c[1]) + '</div>', x); }
-    else if (b.k === 'mc') add(it(' mc' + (b.lh ? ' lh' : '') + (lay().num ? ' nl' : ''), cn ? mcLab(n) : n + (lay().style === 'so' ? '.（　　）' : '.（　）'), rich(p.q) + (p.f ? sizedFig(p.f) : '') + (p.o ? (p.f ? opts(p).replace(/^<br>/, '') : opts(p)) : '')), x);
-    else if (b.k === 'order') { var l = p.q.split('\n'); add(it('', n + '. ', rich(l[0])) + l.slice(1).map(function (z) { return it(' pr', '（　　）', rich(z.replace('（　　）', ''))); }).join(''), x); }
-    else if (b.k === 'match') add('<p>（　　）' + CIRC[n - 1] + rich(p.q) + '</p>', x);
-    else if (b.k === 'setq') add(p.end ? it('', '（' + n + '）', rich(p.q) + '<br>請寫出代號。<br>' + rich(p.q2)) + '<p>答：（　　　）</p>' : it('', '（　　）（' + n + '）', rich(p.q) + '<br>' + rich(p.q2)), x);
-    else if (b.k === 'phrase') { var e = p.q.split('\n'); add('<div class="phr"><p>' + num(n) + rich(e[0]) + '</p><p>' + rich(e[1]) + '</p></div>', x); }
-    else if (b.k === 'make') { var q = p.q.match(/^(.*?)(（.*）)?$/); if (b.sp) add('<p>' + num0(n) + ' ' + rich(p.q) + '</p>' + room(b.sp), x); else add('<div class="mk">' + num(n) + '<span>' + esc(q[1]) + '<small>' + esc(q[2] || '') + '</small></span><i></i></div><div class="mk"><i></i></div>', x); }
+    } else if (b.k === 'cmp') { var c = p.q.split(' □ '); add('<div class="cmp"><b>' + n + '.</b><span>' + esc(c[0]) + '</span><i>' + (PXKEY ? ky(p.a) : '') + '</i>' + esc(c[1]) + '</div>', x); }
+    else if (b.k === 'mc') add(it(' mc' + (b.lh ? ' lh' : '') + (lay().num ? ' nl' : ''), cn ? mcLab(n, p.a) : n + '.' + gap(lay().style === 'so' ? '（　　）' : '（　）', p.a), rich(p.q) + (p.f ? sizedFig(p.f) : '') + (p.o ? (p.f ? opts(p).replace(/^<br>/, '') : opts(p)) : '')), x);
+    else if (b.k === 'order') { var l = p.q.split('\n'); add(it('', n + '. ', rich(l[0])) + l.slice(1).map(function (z, j) { return it(' pr', gap('（　　）', p.a.split('、')[j]), rich(z.replace('（　　）', ''))); }).join(''), x); }
+    else if (b.k === 'match') add('<p>' + gap('（　　）', p.a) + CIRC[n - 1] + rich(p.q) + '</p>', x);
+    else if (b.k === 'setq') add(p.end ? it('', '（' + n + '）', rich(p.q) + '<br>請寫出代號。<br>' + rich(p.q2)) + '<p>答：' + gap('（　　　）', p.a) + '</p>' : it('', gap('（　　）', p.a) + '（' + n + '）', rich(p.q) + '<br>' + rich(p.q2)), x);
+    else if (b.k === 'phrase') { var e = p.q.split('\n'); add('<div class="phr"><p>' + num(n) + rich(e[0]) + '</p><p>' + (PXKEY ? ky(p.a) : rich(e[1])) + '</p></div>', x); }
+    else if (b.k === 'make') { var q = p.q.match(/^(.*?)(（.*）)?$/); if (b.sp) add('<p>' + num0(n) + ' ' + rich(p.q) + '</p>' + room(b.sp, p.a), x); else add('<div class="mk">' + num(n) + '<span>' + esc(q[1]) + '<small>' + esc(q[2] || '') + '</small></span><i></i></div><div class="mk"><i>' + (PXKEY ? ky(p.a) : '') + '</i></div>', x); }
     else {                                                 // 填充、看圖、應用題
-      var t = rich(p.q); if (p.f) t = t.indexOf('{f}') >= 0 ? t.replace('<br>{f}', sizedFig(p.f)) : p.fr ? '<div class="fl">' + sizedFig(p.f) + '</div>' + t : t + sizedFig(p.f);
+      var pf = p.f, pa = p.a, t;                             // pf／pa＝教師用答案時補上畫好的圖
+      if (PXKEY && /^grid:/.test(pf)) { pf += ':' + pf.split(':')[3].split(',').map(function (z) { return +(pa.split(z)[1] || '').match(/^\d*/)[0]; }).join(','); pa = pa.split('圖名：')[1] || pa; }
+      if (PXKEY && /^geo:/.test(pf) && drawn(pa)) { var gz = pf.split(':'), o0 = /O (\d+) (\d+)/.exec(pf), cm = gz[1] / gz[3] * 10, dd = drawn(pa); pf += ';R ' + [o0[1], o0[2], +o0[1] + dd[1] * cm, o0[2], o0[1], o0[2] - dd[0] * cm].join(' '); }
+      t = fillQ(p.q, pa); if (t) pa = ''; else t = rich(p.q);
+      if (PXKEY && pa && !p.w && !p.rm) { t += '<br>' + ky(pa); pa = ''; }
+      if (p.f) t = t.indexOf('{f}') >= 0 ? t.replace('<br>{f}', sizedFig(pf)) : p.fr ? '<div class="fl">' + sizedFig(pf) + '</div>' + t : t + sizedFig(pf);
       if (p.tb) t = t.replace('<br>{t}', tbl(p.tb, rich)).replace(/(<\/table>)<br>/, '$1');
-      add(it((p.lh ? ' lh' : '') + (p.sp ? ' sp' : ''), n + '. ', t + (p.box ? '<div class="bx">' + rich(p.box) + '</div>' : '') + (p.w === 'st0' ? STEP0 + room(p.rm || 6) : p.rm ? room(p.rm) : p.w === 'st' ? STEPS : p.w ? '<div class="big"></div>' : '')), x);
+      add(it((p.lh ? ' lh' : '') + (p.sp ? ' sp' : ''), n + '. ', t + (p.box ? '<div class="bx">' + rich(p.box) + '</div>' : '') + (p.w === 'st0' ? STEP0 + room(p.rm || 6, pa) : p.rm ? room(p.rm, pa) : p.w === 'st' ? steps(pa) : p.w ? '<div class="big">' + (PXKEY ? ky(pa) : '') + '</div>' : '')), x);
     }
   }
   return out;
 }
 function passage(b, a, para, pn) {                             // 整份＝整篇短文；只練錯題＝只印考到的句子，其餘改回正確的字
-  var use = {}, full = a.length === b.it.length, n = 0, c = ''; a.forEach(function (x) { use[x.i] = 1; });
-  var one = function (s) { return s.replace(/【(\d+):([^|]+)\|([^】]+)】/g, function (_, k, show, plain) { if (!use[+k]) return plain; n++; return b.kind === 'zh' ? '「' + show + '」' : show; }); };
+  var use = {}, full = a.length === b.it.length, n = 0, c = '', an = []; a.forEach(function (x) { use[x.i] = x.p; });
+  var one = function (s) { return s.replace(/【(\d+):([^|]+)\|([^】]+)】/g, function (_, k, show, plain) { if (!use[+k]) return plain; n++; an.push(use[+k].a.split('→').pop()); if (PXKEY && b.kind === 'fix') return '\u0001' + show + '\u0002'; return b.kind === 'zh' ? '「' + show + '」' : show; }); };
   var segs = para.filter(function (s) { return full || (s.match(/【\d+/g) || []).some(function (m) { return use[+m.slice(1)]; }); });
   if (!segs.length) return '';
   if (b.lab) {                                             // 一題一句：題號在前，作答括號在句子前（cf）或句子後
-    var tx1 = rich(segs.map(one).join('')), cc = ''; for (; n > 0; n--) cc += '<span class="nb">（<u class="wc"></u>）</span>';
+    var tx1 = red(rich(segs.map(one).join(''))), cc = ''; an.forEach(function (z) { cc += '<span class="nb">（<u class="wc">' + (PXKEY ? ky(z) : '') + '</u>）</span>'; });
     return '<div class="it ps"><b>' + num0(pn) + '</b><div>' + (b.cf ? cc + tx1 : tx1 + '→' + cc) + '</div></div>';
   }
-  var h = full ? '<p class="psg">' + rich(segs.map(one).join('')) + '</p>' : segs.map(function (s) { return '<p class="psg one">' + rich(one(s).replace(/，$/, '。')) + '</p>'; }).join('');
-  for (; n > 0; n--) c += '<span>【<u></u>】</span>';
+  var h = full ? '<p class="psg">' + red(rich(segs.map(one).join(''))) + '</p>' : segs.map(function (s) { return '<p class="psg one">' + red(rich(one(s).replace(/，$/, '。'))) + '</p>'; }).join('');
+  an.forEach(function (z) { c += '<span>【<u>' + (PXKEY ? ky(z) : '') + '</u>】</span>'; });
   return h + '<div class="cells">' + c + '</div>';
 }
 function sheetOf(seat, keep, full) {
@@ -925,7 +950,7 @@ function sheetOf(seat, keep, full) {
 function flow(box, sh) {                                   // 把一份卷放進固定大小的頁面
   var v = sh.cls === 'cn', pg, cols, c, filled = [];
   var page = function (first) {
-    pg = document.createElement('section'); pg.className = 'pg ' + sh.cls + (first ? ' p1' : ''); if (sh.seat) pg.dataset.seat = sh.seat; if (sh.fs) pg.style.fontSize = 'calc(var(--m)*' + sh.fs + ')'; if (sh.lh) pg.style.lineHeight = 'calc(var(--m)*' + sh.lh + ')';
+    pg = document.createElement('section'); pg.className = 'pg ' + sh.cls + (sh.key ? ' an' : '') + (first ? ' p1' : ''); if (sh.seat) pg.dataset.seat = sh.seat; if (sh.fs) pg.style.fontSize = 'calc(var(--m)*' + sh.fs + ')'; if (sh.lh) pg.style.lineHeight = 'calc(var(--m)*' + sh.lh + ')';
     pg.innerHTML = (first ? '<div class="hd ' + (sh.hc || '') + '">' + sh.hd + '</div>' : '') + '<div class="bd"><div class="col"></div><div class="col"></div></div>';
     var w = document.createElement('div'); w.className = 'pgw'; w.appendChild(pg); box.appendChild(w); cols = pg.querySelectorAll('.col'); c = 0; filled.push(cols[0], cols[1]);
   };
@@ -946,17 +971,16 @@ function flow(box, sh) {                                   // 把一份卷放進
     for (var j = 1; j < k.length; j++) if (!k[j - 1].dataset.keep) k[j].style[v ? 'marginRight' : 'marginTop'] = g + 'px';
   });
 }
-function answerSheet(ok) {                                 // ok＝個人卷的座號；沒有＝整份或指定大題
-  var bl = [], keep = function (si) { return V.what === 'full' || !!V.secs[si]; };
-  var line = function (si, a) { var L = labels(bank()[si], a); return a.map(function (x, i) { return '<span>' + L[i] + ' <b>' + fmt(x.p.a) + '</b></span>'; }).join(''); };
-  if (ok) ok.forEach(function (s) {
-    var t = ''; eachSec(ownKeep(s), function (sec, si, a, no) { t += '<div class="aq">' + no + '、' + line(si, a) + '</div>'; });
-    bl.push({ h: '<div class="mine"><b>' + s + ' 號</b>' + t + '</div>' });
-  });
-  else eachSec(keep, function (sec, si, a, no) {
-    bl.push({ h: '<h4>' + no + '、' + esc(short(sec.name).replace(/^.、/, '')) + '</h4>', keep: 1 }, { h: '<div class="aq">' + line(si, a) + '</div>' });
-  });
-  return { cls: 'an' + (cnv() ? ' land' : ''), bl: bl, hd: '<h3>教師用答案　' + esc(exam().subj + ' ' + range(exam())) + ' 練習卷</h3>' };
+function answerSheet(ok) {                                 // 題目和學生卷一樣，答案寫在作答位置；ok＝個人卷的座號，各座號接著排、不另起頁
+  var sh, all = []; PXKEY = true;
+  try {
+    if (ok) {
+      sh = sheetOf(0, function () { return false; }, false);
+      ok.forEach(function (s) { all.push({ h: '<div class="seat0">' + s + ' 號</div>', keep: 1 }); all = all.concat(sheetOf(s, ownKeep(s), false).bl); }); sh.bl = all;
+    } else sh = sheetOf(0, function (si) { return V.what === 'full' || !!V.secs[si]; }, V.what === 'full');
+  } finally { PXKEY = false; }
+  sh.key = 1; sh.hd = '<h3>' + rich(lay().title) + '</h3><div><b class="ky">教師用答案</b></div>';
+  return sh;
 }
 function build(W) {                                        // 排好的卷放進 #out2；先用實際大小量，再縮到螢幕寬
   var own = V.what === 'own', ok = W.filter(function (s) { return nWrong(s) > 0; }), none = W.filter(function (s) { return !nWrong(s); }), o = $('#out2');
