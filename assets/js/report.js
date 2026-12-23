@@ -32,6 +32,9 @@
         const res = await fetch(`data/reports/${seat}.json`, { cache: "no-cache" });
         if (!res.ok) throw new Error("noseat");
         const report = await decrypt(await res.json(), seat, code);
+        // ✏️ 線上加強練習：交給 practice.js（紀錄用座號＋查詢碼向代理換憑證，存到 Notion 才能換載具接續）
+        const pracs = (report.evals || []).flatMap(ev => ["s1", "s3"].flatMap(k => ev[k]?.analysis || [])).map(e => e.prac).filter(Boolean);
+        window.Practice?.init({ seat: Number(seat), code, url: c.updateProxyUrl, list: [...new Map(pracs.map(p => [p.id, p])).values()] });
         showReport(report);
       } catch (err) {
         showForm(err.message === "noseat" ? "這個座號目前沒有已發布的報告，請確認座號或詢問老師。" : "查詢碼不正確，請再試一次或詢問老師。");
@@ -529,7 +532,7 @@
         </tbody></table></div>${lock}</details>`;
     return `<details class="qa-exam${latest ? "" : " old"}" style="--c:${QUIZ_COLOR[e.subject] || "#6b7280"}"${latest ? " open" : ""}>
       <summary class="qa-h"><b>${prefix ?? (latest ? "最近一次・" : "")}${App.esc(e.name)}</b><span class="quiz-muted">${md(e.date)}</span><span><span class="qa-score">${e.score}</span> 分</span><span class="qa-toggle"></span><span class="qa-chips">${chips}</span></summary>
-      <div class="qa-body">${weak.length ? bars(weak) : ""}${fineHtml}${tips}${whole}${wrong}</div></details>`;
+      <div class="qa-body">${weak.length ? bars(weak) : ""}${fineHtml}${tips}${e.prac && window.Practice ? Practice.entry(e.prac) : ""}${whole}${wrong}</div></details>`;
   }
   function quizAnalysis(list) {
     if (!list?.length) return "";
@@ -1094,7 +1097,7 @@
     if (sel) sel.onchange = () => showReport(report, Number(sel.value), anon);
     document.getElementById("report-anon").onclick = () => showReport(report, periodIdx, !anon);
     document.getElementById("report-print").onclick = () => window.print();
-    document.getElementById("report-exit").onclick = () => showForm();
+    document.getElementById("report-exit").onclick = () => { window.Practice?.init({ list: [] }); showForm(); };
   }
 
   showForm();

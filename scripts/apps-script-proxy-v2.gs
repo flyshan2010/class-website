@@ -6,6 +6,11 @@
  *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權、不必新增指令碼屬性。
  *   v2.33 調整（🧭 輔導紀錄）：不再讀寫「原撰寫者」（老師裁定只有一人使用；前端還送 by 也會忽略）；個案表改名「🧭 個案輔導」，錯誤訊息跟著換。
  *
+ * ── v2.34 升級步驟（2026-12-23，約 1 分鐘）──
+ *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權、不必新增指令碼屬性。
+ *   v2.34 新增（學習報告「✏️ 線上加強練習」）：pr_pull／pr_push（學生座號＋查詢碼換憑證，不驗教師口令）、pr_health（免口令，只回能不能讀資料庫）。
+ *   紀錄先放暫存區 pr:<卷>:<座號>，由 soFlush 落地到 Notion「✏️ 加強練習紀錄」。要停用：指令碼屬性 PR_PAUSED＝1。
+ *
  * ── v2.32 升級步驟（2026-12-22，約 1 分鐘）──
  *   全選覆蓋 → 部署 → 管理部署作業 → 鉛筆 → 版本「新增版本」→ 部署（沿用原網址）。不必再授權、不必新增指令碼屬性。
  *   v2.32 新增（教師專區「🧭 輔導紀錄」，全部驗教師口令）：counsel_load／counsel_student／counsel_save／counsel_mark／counsel_case。
@@ -227,7 +232,7 @@
  */
 
 const REPO = "flyshan2010/class-website";
-const PROXY_VERSION = "2.33"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
+const PROXY_VERSION = "2.34"; // 每次升版改這裡；action「version」免口令回這個值，部署後用它確認新版已上線
 const NOTION_VERSION = "2022-06-28"; // 收件匣沿用（database_id 端點）
 const NOTION_VERSION_DS = "2025-09-03"; // 兌換流用（data_sources 端點，與 sync-notion.mjs 相同）
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10MB/檔
@@ -263,6 +268,9 @@ function doPost(e) {
 
     // 🌌 自學星圖（v2.21）：只驗登入憑證，不驗教師口令
     if (String(body.action || "").indexOf("so_") === 0) return out_(soRoute_(props, body));
+
+    // ✏️ 學習報告線上加強練習（v2.34）：驗座號＋查詢碼或登入憑證，不驗教師口令
+    if (String(body.action || "").indexOf("pr_") === 0) return out_(prRoute_(props, body));
 
     // 檢核台同步（v2.11）：只驗裝置憑證，不驗教師口令（投影頁沒有口令可用）
     if (body.action === "state_get") return out_(stateGet_(props, body));
@@ -3590,12 +3598,17 @@ function soFlush() {
       if (!v || !v.dirty || Date.now() - (v.lt || 0) < SO_LAND_MS) return;
       due.push({ key: key, kind: m[1], a: m[2], seat: Number(m[3]), v: v });
     });
+    Object.keys(all).forEach(function (key) { // v2.34 加強練習紀錄
+      const m = /^pr:([^:]+):(\d+)$/.exec(key), v = m && soJson_(all[key], null);
+      if (v && v.dirty && Date.now() - (v.lt || 0) >= SO_LAND_MS) due.push({ key: key, kind: "pr", a: m[1], seat: Number(m[2]), v: v });
+    });
     due.sort(function (x, y) { return (x.v.lt || 0) - (y.v.lt || 0); });
     let work = 0;
     due.forEach(function (d) {
       if (!token || Date.now() - t0 > SO_FLUSH_BUDGET) return;
       work++;
-      if (d.kind === "s") soLandProg_(props, token, d.key, d.a, d.seat, d.v);
+      if (d.kind === "pr") prLand_(props, token, d.key, d.a, d.seat, d.v);
+      else if (d.kind === "s") soLandProg_(props, token, d.key, d.a, d.seat, d.v);
       else soLandLog_(props, token, d.key, d.a, d.seat, d.v);
     });
     if (work) trig.lastWork = Date.now();
@@ -3649,7 +3662,7 @@ function soRunAdd_(props, ms) {
 }
 function soPending_(props) {
   const all = props.getProperties();
-  return Object.keys(all).some(function (k) { return (k.indexOf("so:s:") === 0 || k.indexOf("so:log:") === 0) && (soJson_(all[k], {}).dirty === 1); });
+  return Object.keys(all).some(function (k) { return (k.indexOf("so:s:") === 0 || k.indexOf("so:log:") === 0 || k.indexOf("pr:") === 0) && (soJson_(all[k], {}).dirty === 1); });
 }
 function soStopTrigger_(props) {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "soFlush") ScriptApp.deleteTrigger(t); });
@@ -3661,7 +3674,7 @@ function soHousekeep_(props, trig) {
   const today = today_();
   let all = props.getProperties();
   const victims = function () {
-    return Object.keys(all).filter(function (k) { return k.indexOf("so:s:") === 0 || k.indexOf("so:log:") === 0; })
+    return Object.keys(all).filter(function (k) { return k.indexOf("so:s:") === 0 || k.indexOf("so:log:") === 0 || k.indexOf("pr:") === 0; })
       .map(function (k) { const v = soJson_(all[k], {}); return { k: k, at: v.at || 0, dirty: v.dirty, rr: !!v.rr, log: k.indexOf("so:log:") === 0, date: k.split(":")[2] }; })
       .filter(function (v) { return !v.dirty && !v.rr; });
   };
@@ -3683,6 +3696,143 @@ function soHousekeep_(props, trig) {
     props.deleteProperty(list[i].k);
   }
   soErr_(props, "暫存區超過 400KB，已逐出到 " + Math.round(total / 1024) + "KB");
+}
+
+// ---------- ✏️ 學習報告線上加強練習 pr_*（v2.34）----------
+// 一格＝一人一份相似卷 pr:<卷id>:<座號> = {n:總格數, c:{格:[這次對, 真的會, 日序]}, pos:整份練習做到第幾題, at, w:[[觀念,考卷率,練習率,格數,狀態]], dirty, lt, pid}
+// 對答在學生載具上做（題目與答案在加密報告裡），這裡只存結果；同一格以日期新的為準，同一天以後送來的為準。
+const DS_PRAC = "43fb1f9d-7e45-81da-98e9-000bb892fb25"; // ✏️ 加強練習紀錄
+const PR_EX = /^\d{3}[上下]-(國語|數學|社會)-[A-Za-z0-9_-]{1,24}$/;
+const PR_MAX_EX = 40; // 一位學生暫存區最多幾份卷
+function prRoute_(props, body) {
+  if (body.action === "pr_health") return prHealth_(props);
+  if (props.getProperty("PR_PAUSED") === "1") return { ok: false, paused: true, error: "線上加強練習的紀錄暫停中" };
+  if (body.action === "pr_pull") return prPull_(props, body);
+  if (body.action === "pr_push") return prPush_(props, body);
+  return { ok: false, error: "未知的動作：" + body.action };
+}
+function prDay_() { return Math.floor((Date.now() + 288e5) / 864e5); } // 臺灣日期的日序，和 practice.js today() 同一算法
+function prKey_(ex, seat) { return "pr:" + ex + ":" + seat; }
+// 免口令、只回狀態：部署後確認代理讀得到資料庫（1 分鐘內只查一次）
+function prHealth_(props) {
+  const cache = CacheService.getScriptCache(), hit = cache.get("pr:health");
+  if (hit) return JSON.parse(hit);
+  const token = props.getProperty("NOTION_TOKEN");
+  const res = token ? queryDS_(token, DS_PRAC, { page_size: 1 }) : { code: 0 };
+  const out = { ok: true, version: PROXY_VERSION, db: res.code === 200, code: res.code, paused: props.getProperty("PR_PAUSED") === "1" };
+  cache.put("pr:health", JSON.stringify(out), 60);
+  return out;
+}
+// 從 Notion 讀回這位學生本學年的紀錄 {卷id: 格子}；讀不到回 null。同一卷有兩列時取格數多的
+function prLoad_(props, seat) {
+  const token = props.getProperty("NOTION_TOKEN");
+  if (!token) return null;
+  let res = null;
+  for (let i = 0; i < 3; i++) {
+    res = queryDS_(token, DS_PRAC, { filter: { and: [{ property: "座號", number: { equals: seat } }, { property: "學年", select: { equals: soYearOf_(today_()) } }] }, page_size: 100 });
+    if (res.code !== 429) break;
+    Utilities.sleep(1000 + Math.floor(Math.random() * 1500));
+  }
+  if (!res || res.code !== 200) return null;
+  const out = {};
+  (res.data.results || []).forEach(function (pg) {
+    const p = pg.properties || {}, ex = plain_(p["標題"]).split("｜")[1] || "", s = soJson_(plain_(p["存檔"]), null);
+    if (!PR_EX.test(ex) || !s || !s.n) return;
+    if (out[ex] && Object.keys(out[ex].c).length >= Object.keys(s.c || {}).length) return;
+    out[ex] = { n: s.n, c: s.c || {}, pos: s.pos || 0, at: s.at || 0, w: s.w || [], dirty: 0, lt: 0, pid: pg.id };
+  });
+  return out;
+}
+function prPull_(props, body) {
+  const seat = Math.floor(Number(body.seat)), code = String(body.code || "").trim();
+  if (!(seat >= 1 && seat <= 99) || !code) return SO_BAD_LOGIN;
+  if (overLimit_("pr_pull_" + seat, 15)) return { ok: false, error: "嘗試太多次，請等一分鐘再試" };
+  const secret = soSecret_(props), fp = soFp_(code, secret);
+  let r = soRoster_(props, false);
+  if (!r) return SO_BUSY;
+  if (!r[seat] || r[seat][1] !== fp) { r = soRoster_(props, true); if (!r) return SO_BUSY; if (!r[seat] || r[seat][1] !== fp) return SO_BAD_LOGIN; }
+  const recs = prLoad_(props, seat);
+  if (!recs) return SO_BUSY; // 讀不到舊紀錄就不發憑證，避免新紀錄蓋掉舊的
+  const all = props.getProperties(), tail = ":" + seat;
+  Object.keys(all).forEach(function (k) { // 暫存區比 Notion 新
+    if (k.indexOf("pr:") !== 0 || k.slice(-tail.length) !== tail) return;
+    const v = soJson_(all[k], null);
+    if (v) recs[k.split(":")[1]] = v;
+  });
+  const out = {};
+  Object.keys(recs).forEach(function (ex) { const v = recs[ex]; out[ex] = { n: v.n, c: v.c, pos: v.pos, at: v.at }; });
+  const head = seat + "." + soDayNo_() + "." + fp;
+  return { ok: true, token: head + "." + soSign_(head, secret), recs: out };
+}
+function prPush_(props, body) {
+  const auth = soAuth_(props, body.token);
+  if (!auth || auth.test) return { ok: false, relogin: true, error: "請重新登入" };
+  const ex = String(body.ex || ""), n = Math.floor(Number(body.n)), c = body.c && typeof body.c === "object" ? body.c : {}, seat = auth.seat;
+  const idx = Object.keys(c);
+  if (!PR_EX.test(ex) || !(n >= 1 && n <= 200) || idx.length > n) return { ok: false, error: "上傳資料格式不對" };
+  const day = prDay_(), clean = {};
+  for (let k = 0; k < idx.length; k++) {
+    const i = Number(idx[k]), v = c[idx[k]];
+    if (!Number.isInteger(i) || i < 0 || i >= n || !Array.isArray(v) || !Number.isInteger(v[2]) || v[2] < 20000) return { ok: false, error: "上傳資料格式不對" };
+    clean[i] = [v[0] ? 1 : 0, v[0] && v[1] ? 1 : 0, Math.min(v[2], day)];
+  }
+  const w = (Array.isArray(body.w) ? body.w : []).slice(0, 20).map(function (x) { return [String(x[0] || "").slice(0, 40), Number(x[1]) || 0, Number(x[2]) || 0, Number(x[3]) || 0, String(x[4] || "").slice(0, 20)]; });
+  const key = prKey_(ex, seat);
+  let old = null;
+  if (!props.getProperty(key)) { // 暫存區沒有：先看 Notion 有沒有舊紀錄
+    const rs = prLoad_(props, seat);
+    if (!rs) return SO_BUSY;
+    old = rs[ex] || null;
+    const tail = ":" + seat;
+    if (Object.keys(props.getProperties()).filter(function (k) { return k.indexOf("pr:") === 0 && k.slice(-tail.length) === tail; }).length >= PR_MAX_EX) return { ok: false, error: "練習的卷太多，請告訴老師" };
+  }
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return SO_BUSY;
+  try {
+    let v = soJson_(props.getProperty(key), null) || old || { n: n, c: {}, pos: 0, at: 0, w: [], lt: 0, pid: "" };
+    if (v.n !== n) v = { n: n, c: {}, pos: 0, at: 0, w: [], lt: 0, pid: v.pid }; // 相似題改過格數：重新開始
+    Object.keys(clean).forEach(function (i) { if (!v.c[i] || clean[i][2] >= v.c[i][2]) v.c[i] = clean[i]; });
+    const at = Math.min(Number(body.at) || 0, Date.now());
+    if (at >= (v.at || 0)) { v.pos = Math.max(0, Math.min(n, Math.floor(Number(body.pos)) || 0)); v.at = at; v.w = w; }
+    v.dirty = 1;
+    const s = JSON.stringify(v);
+    if (soBytes_(s) > SO_CELL_LIMIT) { soErr_(props, "加強練習格子過大 " + key); return { ok: false, error: "紀錄過大，請告訴老師" }; }
+    props.setProperty(key, s);
+  } finally { lock.releaseLock(); }
+  soEnsureTrigger_(props);
+  return { ok: true };
+}
+function prLand_(props, token, key, ex, seat, v) {
+  const cells = Object.keys(v.c), w = v.w || [], subj = ex.split("-")[1], year = soYearOf_(today_());
+  const save = JSON.stringify({ n: v.n, c: v.c, pos: v.pos, at: v.at, w: w });
+  const p = {
+    "弱點數": { number: w.length },
+    "已解決": { number: w.filter(function (x) { return x[4] === "已解決"; }).length },
+    "弱點狀況": { rich_text: soChunks_(w.map(function (x) { return x[0] + "：考卷 " + x[1] + "%" + (x[3] ? " → 練習 " + x[2] + "%（" + x[3] + " 格）" : "") + "，" + x[4]; }).join("\n")) },
+    "做過格數": { number: cells.length }, "總格數": { number: v.n },
+    "真的會格數": { number: cells.filter(function (i) { return v.c[i][1]; }).length },
+    "最後練習": { date: { start: Utilities.formatDate(new Date(v.at || Date.now()), "Asia/Taipei", "yyyy-MM-dd'T'HH:mm:ss+08:00") } },
+    "存檔": { rich_text: soChunks_(save) },
+  };
+  let pid = v.pid;
+  if (!pid) {
+    const title = year + "｜" + ex + "｜" + soPad_(seat);
+    pid = soFindRow_(props, token, DS_PRAC, title);
+    if (pid === null) return;
+    if (!pid) {
+      const r = soRoster_(props, false);
+      if (!r || !r[seat]) { soErr_(props, "加強練習：名冊找不到座號 " + seat); return; }
+      p["標題"] = { title: [{ text: { content: title } }] };
+      p["學年"] = { select: { name: year } }; p["座號"] = { number: seat }; p["科目"] = { select: { name: subj } };
+      p["考卷"] = { rich_text: [{ text: { content: ex.replace(/^[^-]+-/, "") } }] };
+      p["學生"] = { relation: [{ id: r[seat][0] }] };
+    }
+  }
+  const res = pid ? soNotion_(props, token, "pages/" + pid, "patch", { properties: p })
+    : soNotion_(props, token, "pages", "post", { parent: { type: "data_source_id", data_source_id: DS_PRAC }, properties: p });
+  if (res.code !== 200) { soErr_(props, "加強練習寫入 " + res.code + " " + key); return; }
+  const id = pid || res.data.id, now = Date.now();
+  soMark_(props, key, function (x) { x.pid = id; x.lt = now; if (JSON.stringify({ n: x.n, c: x.c, pos: x.pos, at: x.at, w: x.w || [] }) === save) x.dirty = 0; });
 }
 
 // ---------- 🌌 教師專區・自學星圖 orbit_*（v2.27，P3 SPEC §4）----------
