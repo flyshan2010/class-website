@@ -531,7 +531,7 @@ test("so_test_clear：只清測試座號的暫存區；dry 回用量", () => {
 
 test("暫停開關、鎖拿不到、版本號", () => {
   const w = makeWorld();
-  assert.equal(w.post({ action: "version" }).version, "2.33");
+  assert.equal(w.post({ action: "version" }).version, "2.34");
   const s = session(w, 3); s.pull();
   w.lock.free = false;
   const busy = s.push(round("ggggggg"));
@@ -544,7 +544,7 @@ test("暫停開關、鎖拿不到、版本號", () => {
 test("v2.25 so_health：免口令只回數字；429 另計、卡住 60 分鐘才算；暫停中也查得到", () => {
   const w = makeWorld();
   let h = w.post({ action: "so_health" });
-  assert.deepEqual([h.ok, h.version, h.stuck, h.err7.fail, h.err7.retry, h.lastFail], [true, "2.33", 0, 0, 0, null]);
+  assert.deepEqual([h.ok, h.version, h.stuck, h.err7.fail, h.err7.retry, h.lastFail], [true, "2.34", 0, 0, 0, null]);
   const iso = (ms) => new Date(ms).toISOString();
   w.store.set("so:err", JSON.stringify([[iso(w.clock.t - 8 * 864e5), "自學紀錄寫入 500 舊的"], [iso(w.clock.t - 3600e3), "429 pages"],
     [iso(w.clock.t - 7200e3), "自學進度寫入 502 m-h-4a:3"], [iso(w.clock.t - 60e3), "暫存區超過 400KB，已逐出到 290KB"]]));
@@ -706,7 +706,7 @@ test("v2.27 orbit_class／orbit_student：不帶口令、錯口令都回口令�
     assert.equal(w.post({ action, seat: 1, pw: "錯的" }).error, "口令錯誤");
     assert.equal(w.post({ action, seat: 1, token: "x" }).error, "口令錯誤");
   }
-  assert.equal(w.post({ action: "version" }).version, "2.33");
+  assert.equal(w.post({ action: "version" }).version, "2.34");
 });
 
 test("v2.27 orbit_class：暫存區＋Notion 補齊（唯讀）；體驗座號不算；只有座號與數字；快取 60 秒", () => {
@@ -945,4 +945,66 @@ test("v2.31 修正：教師專區社會階層名從題本結構帶出來（v2.30
     assert.equal(T.names[0], "家鄉在哪裡"); assert.equal(T.names[9], "現代的節日");
     assert.ok(T.names.every((n) => n), "十層都有層名");
   } finally { ent.structure = keep; }
+});
+
+// ───────────── ✏️ 學習報告線上加強練習 pr_*（v2.34）─────────────
+const PRAC = "43fb1f9d-7e45-81da-98e9-000bb892fb25", EX = "115上-數學-L8-9";
+const dayOf = (w) => Math.floor((w.clock.t + 288e5) / 864e5);
+const prPull = (w, seat, code = `code${seat}`) => w.post({ action: "pr_pull", seat, code });
+const prPush = (w, token, c, x = {}) => w.post({ action: "pr_push", token, ex: EX, n: 54, c, pos: 3, at: w.clock.t, w: [["觀念甲", 55, 60, 5, "還沒解決"], ["觀念乙", 72, 100, 5, "已解決"]], ...x });
+
+test("pr：查詢碼驗證；壞憑證與壞資料擋下；體驗座號不收", () => {
+  const w = makeWorld();
+  assert.equal(prPull(w, 3, "nope").ok, false); assert.equal(prPull(w, 77).ok, false);
+  const r = prPull(w, 3); assert.equal(r.ok, true); assert.deepEqual(r.recs, {});
+  assert.equal(prPush(w, "3.1.aaaaaaaa.bbbb", { 0: [1, 1, dayOf(w)] }).relogin, true);
+  for (const bad of [{ ex: "x" }, { ex: "115上-數學-L8:9" }, { n: 0 }, { n: 999 }]) assert.equal(prPush(w, r.token, { 0: [1, 1, dayOf(w)] }, bad).ok, false);
+  for (const c of [{ 99: [1, 1, dayOf(w)] }, { 0: 1 }, { 0: [1, 1, "x"] }]) assert.equal(prPush(w, r.token, c).ok, false);
+  assert.ok(![...w.store.keys()].some((k) => k.startsWith("pr:")), "壞資料不進暫存區");
+  const demo = w.login(3, TEST_KEY); assert.equal(prPush(w, demo.token, { 0: [1, 1, dayOf(w)] }).ok, false);
+});
+
+test("pr：存檔 → 落地 Notion → 換載具接續；同一人同一卷只有一列；別人讀不到", () => {
+  const w = makeWorld(), d = dayOf(w), a = prPull(w, 3);
+  assert.equal(prPush(w, a.token, { 0: [1, 1, d], 1: [0, 0, d] }).ok, true);
+  assert.deepEqual(prPull(w, 3).recs[EX].c, { 0: [1, 1, d], 1: [0, 0, d] }, "還沒落地，另一台就讀得到");
+  assert.deepEqual(prPull(w, 4).recs, {});
+  w.flush();
+  let rows = w.rowsOf(PRAC); assert.equal(rows.length, 1);
+  const p = rows[0].properties;
+  assert.equal(w.text(p.標題), `115｜${EX}｜03`); assert.equal(p.學年.select.name, "115"); assert.equal(p.科目.select.name, "數學"); assert.equal(p.學生.relation[0].id, w.stu[3]);
+  assert.deepEqual([p.做過格數.number, p.總格數.number, p.真的會格數.number, p.弱點數.number, p.已解決.number], [2, 54, 1, 2, 1]);
+  assert.match(w.text(p.弱點狀況), /觀念甲：考卷 55% → 練習 60%（5 格），還沒解決/);
+  assert.equal(JSON.parse(w.store.get(`pr:${EX}:3`)).dirty, 0);
+  // 暫存區被清掉 → 從 Notion 接續，再存不會多一列、也不會蓋掉舊格
+  w.store.delete(`pr:${EX}:3`); w.clock.t += 864e5;
+  const b = prPull(w, 3); assert.equal(b.recs[EX].pos, 3); assert.equal(b.recs[EX].c[1][0], 0);
+  w.store.delete(`pr:${EX}:3`);
+  assert.equal(prPush(w, b.token, { 1: [1, 1, d + 1] }, { pos: 9 }).ok, true);
+  w.flush(); rows = w.rowsOf(PRAC); assert.equal(rows.length, 1);
+  const s = JSON.parse(w.text(rows[0].properties.存檔)); assert.deepEqual(s.c, { 0: [1, 1, d], 1: [1, 1, d + 1] }); assert.equal(s.pos, 9);
+});
+
+test("pr：兩台載具——舊日期的格蓋不掉新的；較舊的一包不改做到第幾題；未來日期壓回今天", () => {
+  const w = makeWorld(), d = dayOf(w), a = prPull(w, 3), t = w.clock.t;
+  prPush(w, a.token, { 0: [1, 1, d], 5: [1, 1, d + 30] }, { pos: 8, at: t });
+  prPush(w, a.token, { 0: [0, 0, d - 1], 2: [1, 1, d] }, { pos: 2, at: t - 5000 });
+  const r = prPull(w, 3).recs[EX]; assert.deepEqual(r.c, { 0: [1, 1, d], 2: [1, 1, d], 5: [1, 1, d] }); assert.equal(r.pos, 8);
+});
+
+test("pr：落地途中又有新紀錄不會漏；觸發器等落地完才停；暫停與健檢", () => {
+  const w = makeWorld(), d = dayOf(w), a = prPull(w, 3);
+  prPush(w, a.token, { 0: [1, 1, d] }); assert.equal(w.triggers.length, 1, "有上傳就建觸發器");
+  w.hooks.onWrite = () => { w.hooks.onWrite = null; prPush(w, a.token, { 1: [1, 1, d] }); };
+  w.flush(); assert.equal(JSON.parse(w.store.get(`pr:${EX}:3`)).dirty, 1);
+  assert.equal(w.triggers.length, 1); w.clock.t += 6 * 60e3; w.flush();
+  assert.equal(w.rowsOf(PRAC)[0].properties.做過格數.number, 2);
+  const h = w.post({ action: "pr_health" }); assert.deepEqual([h.ok, h.db, h.version], [true, true, "2.34"]);
+  w.store.set("PR_PAUSED", "1"); assert.equal(prPull(w, 3).paused, true);
+});
+
+test("pr：最大的格子仍在屬性單格上限內", () => {
+  const w = makeWorld(), d = dayOf(w), a = prPull(w, 3), c = {};
+  for (let i = 0; i < 100; i++) c[i] = [1, 1, d];
+  assert.equal(prPush(w, a.token, c, { n: 100, w: Array.from({ length: 20 }, () => ["觀".repeat(60), 50, 50, 5, "已訂正，明天再練一次確認"]) }).ok, true);
 });

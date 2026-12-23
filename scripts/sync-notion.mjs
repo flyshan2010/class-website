@@ -18,7 +18,7 @@ import { GOAL_TIER, backersNeededOf, goalBackersNeeded, inWindow, goalPrefix, ta
 import { quizRange, toQuiz, toTermExam, inRange, summarize, reviewTip } from "./classos/lib/term-quiz.mjs";
 import { termExamData } from "./classos/lib/midterm-report.mjs";
 import { trailOf, termSummary } from "./classos/lib/term-trail.mjs";
-import { matchExam, analyze, reportItem, missingCards } from "./classos/lib/quiz-errors.mjs";
+import { matchExam, analyze, reportItem, missingCards, practiceFor } from "./classos/lib/quiz-errors.mjs";
 import { rowFromRecord, teacherWeeks, seatWeek, weekKey as assessWeekKey } from "./classos/lib/assess-weak.mjs";
 import { bundleFromNotion, buildBookFiles } from "./classos/study-orbit/books.mjs";
 
@@ -932,6 +932,9 @@ async function quizBySeat(roster, bySeat) {
       else {
         item = reportItem({ subject: q.subject, name: q.name, date: q.date, open: e.open, paper: e.paper,
           review: e.review ? { label: "整課觀念複習", href: e.review } : null }, res, today, hasCard);
+        const prac = practiceFor(e.exam, item, hasCard); // ✏️ 線上加強練習：成績一入紀錄庫就開放（老師 2026-12-23）
+        if (prac?.manual) manual.push(`${q.subject}「${q.name}」${prac.manual}`);
+        else if (prac) item.prac = prac;
         for (const k of missingCards(item)) manual.push(`${q.subject}「${k}」沒有上架的📚觀念複習卡（報告不放連結）`);
       }
     }

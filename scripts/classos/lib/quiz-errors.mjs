@@ -137,5 +137,27 @@ export function reportItem(meta, result, today, hasCard = () => false) {
   return out;
 }
 
+/**
+ * ✏️ 線上加強練習（老師 2026-12-23 定案：平時考成績一上傳就開放）：把考卷的相似題 practice 整理成 assets/js/practice.js 要的樣子。
+ * 相似題和原卷逐格對齊，所以每格的知識點沿用原卷；只放相似題自己的答案，不含原卷答案（原卷答案仍照解答開放日）。
+ * 回 null＝這份卷沒有相似題；回 {manual}＝對不齊，不放練習。
+ */
+export function practiceFor(exam, item, hasCard = () => false) {
+  const p = exam.practice;
+  if (!p) return null;
+  const secs = exam.sections || [], ps = p.sections || [];
+  if (ps.length !== secs.length || ps.some((x, i) => (x.it || []).length !== secs[i].items.length)) return { manual: "相似題和考卷的格數對不起來，不放線上加強練習" };
+  const rate = new Map(item.kp.map((k) => [k.name, k.rate]));
+  const tags = {}, kp = {};
+  for (const t of new Set(secs.flatMap((s) => s.items.map((i) => i[3])))) {
+    const [name, tip] = exam.tags?.[t] || [];
+    if (!name || !rate.has(name)) return { manual: `相似題的知識點 ${t} 找不到名稱，不放線上加強練習` };
+    tags[t] = [name, tip || "", hasCard(item.subject, name) ? cardHref(item.subject, name) : null];
+    kp[t] = rate.get(name);
+  }
+  return { id: exam.id, subj: item.subject, name: `${item.subject} ${item.name}`, tags, kp,
+    secs: secs.map((s) => ({ n: s.name, t: s.items.map((i) => i[3]) })), p: ps };
+}
+
 /** 這份卷裡對不到觀念複習卡的知識點（給 sync 列「需人工」）。 */
 export const missingCards = (item) => [...new Set([...item.tips, ...item.wrong].filter((x) => !x.card).map((x) => x.name ?? x.tag))];
