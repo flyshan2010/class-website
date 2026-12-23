@@ -51,6 +51,17 @@
     return w.預排日?.includes(iso) ? `${w.學期名稱}第${w.週次}週・預排日` : w.標籤;
   };
 
+  /* 日期 → 學期名稱（四上／四下）。四上、四下的課次代碼相同（都有國L1-1）、週次也都從 1 起，
+     所以教材對應與週對齊一律「學期＋代碼／週次」，不可只看代碼（2026-12-24，GC 線）。
+     不在任何學期區間（寒暑假）→ 取最近一個已開學的學期。 */
+  const termOf = iso => {
+    const w = weekOfDate(iso);
+    if (w) return w.學期名稱;
+    const sems = (weeksDoc.學期 || []).slice().sort((a, b) => a.開學日.localeCompare(b.開學日));
+    const past = sems.filter(sm => sm.開學日 <= (iso || ""));
+    return (past[past.length - 1] || sems[0] || {}).學期名稱 || "";
+  };
+
   const days = planDoc.days || [];
   const dayByDate = new Map(days.map(d => [d.date, d]));
 
@@ -123,9 +134,9 @@
      那節被換成別科 → 拿掉；換成本科 → 補一格。9/9 第三節調自 9/10 時，數學本週就是
      週三兩格、週四零格，同日兩行進度才排得進兩節（2026-09-14）。鍵名仍是「星期|節次」，
      因為一週只算一次，週內星期與日期一對一。 */
-  const availOf = (week, subject, holidays) => {
+  const availOf = (week, subject, holidays, term) => {
     const list = (slots[subject] || []).filter(s => !holidays.has(s.dow));
-    days.filter(d => d.week === week && !d.holiday).forEach(d => {
+    days.filter(d => d.week === week && termOf(d.date) === term && !d.holiday).forEach(d => {
       Object.entries((ovDoc.days || {})[d.date] || {}).forEach(([period, ov]) => {
         const i = list.findIndex(s => s.dow === d.dow && s.period === period);
         const mine = SUBJ_BASE(ov.subject) === subject;
@@ -138,23 +149,24 @@
     });
     return list.sort((x, y) => x.dow - y.dow || x.order - y.order);
   };
-  const alignWeek = week => {
-    if (alignCache.has(week)) return alignCache.get(week);
+  const alignWeek = (week, term) => {
+    const cacheKey = `${term}|${week}`;
+    if (alignCache.has(cacheKey)) return alignCache.get(cacheKey);
     const wk = (planDoc.weeks || {})[String(week)] || {};
-    const holidays = new Set(days.filter(d => d.week === week && d.holiday).map(d => d.dow));
+    const holidays = new Set(days.filter(d => d.week === week && termOf(d.date) === term && d.holiday).map(d => d.dow));
     const plan = new Map();               // "星期|節次名" → {subject, text, unit}
     const extras = [];
     Object.keys(wk).forEach(subject => {
-      const entries = wk[subject] || [];
+      const entries = (wk[subject] || []).filter(e => !e.date || termOf(e.date) === term);
       if (!entries.length) return;
       const marked = entries.filter(e => SECTION_RE.test(e.text));
       const core = marked.length ? marked : entries;
       const ordered = [...core, ...entries.filter(e => !core.includes(e))];
-      const avail = availOf(week, subject, holidays);
+      const avail = availOf(week, subject, holidays, term);
       const taken = new Set();            // 已被占用的 avail index
       const put = (idx, e) => {
         taken.add(idx);
-        plan.set(`${avail[idx].dow}|${avail[idx].period}`, { subject, text: e.text, unit: e.unit || "", date: e.date || "" });
+        plan.set(`${avail[idx].dow}|${avail[idx].period}`, { subject, text: e.text, unit: e.unit || "", grade: e.grade || "", date: e.date || "" });
       };
       // ① 日期優先：同一天有幾節就依序吃掉幾筆（同日多筆進度時按原順序）
       const rest = [];
@@ -220,8 +232,13 @@
   // 節次代碼末尾可帶一個字母（數L6-2a／2b＝同一小節拆成兩節），不然這兩列會整個抓不到代碼
   const CODE_RE = /(?:^|\s)((?:國|數|社|自|英|健康|藝|綜)[A-Za-z]*\d+(?:-\d+)*[A-Za-z]?|SEL\d+(?:-\d+)*)(?=\s|$)/;
   const codeOf = l => (CODE_RE.exec(l.title || "") || [])[1] || "";
+  const gk = (grade, code) => `${grade || ""}|${code}`;      // 對照表的鍵＝年段｜代碼（四上、四下同號）
+  /* 查表：先找該學期；該列沒填年段才用無年段那筆。找不到就回 undefined，**不退回別學期的教材**。
+     只有連學期都判不出來（週次檔讀不到）才取第一筆同代碼的。 */
+  const pickBy = (map, grade, code) => map.get(gk(grade, code)) || map.get(gk("", code))
+    || (grade ? undefined : ([...map].find(([k]) => k.endsWith(`|${code}`)) || [])[1]);
   const lessonByCode = new Map();
-  lessons.forEach(l => { const c = codeOf(l); if (c && !lessonByCode.has(c)) lessonByCode.set(c, l); });
+  lessons.forEach(l => { const c = codeOf(l), k = gk(l.grade, c); if (c && !lessonByCode.has(k)) lessonByCode.set(k, l); });
   /* 拆節變體索引：數L8-3 → [數L8-3a, 數L8-3b]。
      課本一個小節備課時拆成兩節（8-3a／8-3b）是常態，但進度表寫的還是「8-3」，
      沒有這張表就會出現「教材明明做好了卻說尚未建立」。有了它，lesson-flow 一建好
@@ -231,8 +248,9 @@
     const c = codeOf(l);
     const m = /^(.*\d)[A-Za-z]$/.exec(c);
     if (!m) return;
-    if (!variantsByBase.has(m[1])) variantsByBase.set(m[1], []);
-    variantsByBase.get(m[1]).push(l);
+    const k = gk(l.grade, m[1]);
+    if (!variantsByBase.has(k)) variantsByBase.set(k, []);
+    variantsByBase.get(k).push(l);
   });
   /* 複習卷分輪索引：國R2 → [國R2-1, 國R2-2, …]。複習週一科十幾節，教材一定分輪做，
      但進度表那句話只還原得出 `國R2`。只收 R 卷（`<科目>R<1|2>-<輪>`），不動正課的
@@ -241,8 +259,9 @@
   lessons.forEach(l => {
     const m = R_PART_RE.exec(codeOf(l));
     if (!m) return;
-    if (!variantsByBase.has(m[1])) variantsByBase.set(m[1], []);
-    variantsByBase.get(m[1]).push(l);
+    const k = gk(l.grade, m[1]);
+    if (!variantsByBase.has(k)) variantsByBase.set(k, []);
+    variantsByBase.get(k).push(l);
   });
   // 排序要用數字：`國R2-10` 不能排在 `國R2-2` 前面（字串比對會排錯）
   const variantKey = l => {
@@ -252,14 +271,14 @@
   };
   variantsByBase.forEach(arr => arr.sort((a, b) => variantKey(a).localeCompare(variantKey(b))));
   // 先找完全相同的代碼，找不到才退回拆節變體（可能一次回傳 a、b 兩節）
-  const resolveLessons = code => {
-    const exact = lessonByCode.get(code);
+  const resolveLessons = (code, grade) => {
+    const exact = pickBy(lessonByCode, grade, code);
     if (exact) return [exact];
-    const split = variantsByBase.get(code);
+    const split = pickBy(variantsByBase, grade, code);
     if (split && split.length) return split.slice();
     // 反向：進度表指到 8-3a，但教材後來合併回一份 8-3——去掉尾碼再找一次
     const m = /^(.*\d)[A-Za-z]$/.exec(code);
-    const merged = m && lessonByCode.get(m[1]);
+    const merged = m && pickBy(lessonByCode, grade, m[1]);
     return merged ? [merged] : [];
   };
 
@@ -270,11 +289,11 @@
   lessons.forEach(l => {
     const m = /^數L(\d+)-(\d+)([A-Za-z]?)$/.exec(codeOf(l));
     if (!m) return;
-    const key = m[1], rank = Number(m[2]) * 100 + (m[3] ? m[3].toLowerCase().charCodeAt(0) - 96 : 0);
+    const key = gk(l.grade, m[1]), rank = Number(m[2]) * 100 + (m[3] ? m[3].toLowerCase().charCodeAt(0) - 96 : 0);
     const prev = mathUnitLast.get(key);
     if (!prev || rank > prev.rank) mathUnitLast.set(key, { rank, code: `數L${m[1]}-${m[2]}` });
   });
-  const mathUnitCode = n => (mathUnitLast.get(String(n)) || {}).code || `數L${n}`;
+  const mathUnitCode = (n, grade) => (pickBy(mathUnitLast, grade, String(n)) || {}).code || `數L${n}`;
 
   const CN_NUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
   const cnNum = s => {                               // 「十二」→12、「三」→3
@@ -302,10 +321,10 @@
   const AFTER_EXAM_RE = /寒假|暑假|閱讀分享|生活應用|課程總結|自主學習/;
   /* 期中／期末的分界自己從進度表長出來：最後一筆標「期中」的日期之後就是期末，
      換學年、考程挪動都不必回來改常數。 */
-  const midtermEnd = (() => {
-    let last = "";
+  const midtermEnds = (() => {
+    const last = {};                                 // 學期名稱 → 最後一筆期中的日期（兩學期各有一次期中）
     Object.values(planDoc.weeks || {}).forEach(subs => Object.values(subs || {}).forEach(es => (es || []).forEach(e => {
-      if (/期中/.test(e.text || "") || /R1(-\d+[A-Za-z]?)?$/.test(e.unit || "")) last = (e.date || "") > last ? e.date : last;
+      if (/期中/.test(e.text || "") || /R1(-\d+[A-Za-z]?)?$/.test(e.unit || "")) { const g = termOf(e.date); if ((e.date || "") > (last[g] || "")) last[g] = e.date; }
     })));
     return last;
   })();
@@ -316,6 +335,7 @@
     if (ONE_UNIT_RE.test(t) && !/期中|期末|考前/.test(t)) return null;
     const abbr = SUBJECT_ABBR[subject];
     if (!abbr) return null;
+    const midtermEnd = midtermEnds[termOf(date)] || "";
     /* 期中／期末：「考前」兩個字兩邊都會出現（「期中考考前總衝刺」也有），
        拿它判期末會把期中最後一輪誤判成 R2，所以只認「期中／期末」，其餘看日期。 */
     const term = /期末/.test(t) ? 2
@@ -349,16 +369,18 @@
           const c = /第([一二三四五六七八九十]+)課/.exec(e.text || "");
           if (!c) return;
           const n = cnNum(c[1]);
-          chiSeq.set(`${e.date}|${n}`, seen.get(n) || 0);
-          seen.set(n, (seen.get(n) || 0) + 1);
+          const sk = gk(termOf(e.date), n);            // 兩學期的同一週次在同一格，要分開數
+          chiSeq.set(`${e.date}|${n}`, seen.get(sk) || 0);
+          seen.set(sk, (seen.get(sk) || 0) + 1);
         });
     });
     const math = [];
     Object.values(planDoc.weeks || {}).forEach(subs => math.push(...((subs || {})["數學"] || [])));
     math.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-    let last = 0;
+    let last = 0, term = "";
     math.forEach(e => {
-      const t = e.text || "";
+      const t = e.text || "", g = termOf(e.date);
+      if (g !== term) { term = g; last = 0; }          // 換學期就重新起算，不沿用上學期最後的單元
       const m = /(?:^|[\s—－-])(\d+)-\d+/.exec(t);
       const u = /第([一二三四五六七八九十\d]+)單元|單元([一二三四五六七八九十\d]+)/.exec(t);
       if (m) last = Number(m[1]);
@@ -367,8 +389,9 @@
     });
   })();
 
-  const matchLesson = (subject, text, unit, date) => {
-    if (unit) return { lessons: resolveLessons(unit), code: unit, isExam: false, sure: true };
+  const matchLesson = (subject, text, unit, date, unitGrade) => {
+    const grade = unitGrade || termOf(date);
+    if (unit) return { lessons: resolveLessons(unit, grade), code: unit, isExam: false, sure: true };
     const t = text || "";
     if (subject === "國語") {
       /* 認不出課次時不要 return null——後面還有複習週的 R 卷規則要跑 */
@@ -381,14 +404,14 @@
         : Math.min(4, (chiSeq.get(`${date}|${cnNum(c[1])}`) || 0) + 1);
       if (!part) return null;
       const code = `國L${cnNum(c[1])}-${part}`;
-      return { lessons: resolveLessons(code), code, isExam: d ? d[1] === "五" : part === 4, sure: false };
+      return { lessons: resolveLessons(code, grade), code, isExam: d ? d[1] === "五" : part === 4, sure: false };
       }
     }
     if (subject === "數學") {
       const m = /(?:^|[\s—－-])(\d+)-(\d+)/.exec(t);
       if (m) {
         const code = `數L${Number(m[1])}-${Number(m[2])}`;
-        return { lessons: resolveLessons(code), code, isExam: false, sure: false };
+        return { lessons: resolveLessons(code, grade), code, isExam: false, sure: false };
       }
       /* 單元內練習（練習園地(七)／單元七全等實作與複習／綜合練習(二)）：
          寫了單元編號就用那一單元，沒寫就沿用當天之前最後上過的單元，
@@ -397,8 +420,8 @@
       if (u || /綜合練習|練習園地/.test(t)) {
         const n = u ? cnNum(u[1] || u[2]) : (mathUnitByDate.get(date) || 0);
         if (n) {
-          const code = mathUnitCode(n);
-          return { lessons: resolveLessons(code), code, isExam: false, sure: false };
+          const code = mathUnitCode(n, grade);
+          return { lessons: resolveLessons(code, grade), code, isExam: false, sure: false };
         }
       }
     }
@@ -407,13 +430,13 @@
       const m = /^\s*(\d+)-(\d+)/.exec(t);
       if (m) {
         const code = `社${Number(m[1])}-${Number(m[2])}`;
-        return { lessons: resolveLessons(code), code, isExam: false, sure: false };
+        return { lessons: resolveLessons(code, grade), code, isExam: false, sure: false };
       }
     }
     /* 複習週擺最後：先讓正課的課次規則吃飽（「週五：課後評量與驗收」有「驗收」兩字，
        但它是第八課的第四節，不是期末複習卷），正課認不出來才收斂到 R 卷。 */
     const rv = matchReview(subject, t, date);
-    if (rv) return { lessons: resolveLessons(rv), code: rv, isExam: false, sure: false };
+    if (rv) return { lessons: resolveLessons(rv, grade), code: rv, isExam: false, sure: false };
     return null;
   };
 
@@ -532,7 +555,7 @@
     if (!entry) {
       return `<div class="cp-slot" style="--accent:${color}">${head}</div>`;
     }
-    const hit = matchLesson(entry.subject, entry.text, entry.unit, entry.date || selected);
+    const hit = matchLesson(entry.subject, entry.text, entry.unit, entry.date || selected, entry.grade);
     const hits = hit?.lessons || [];
     // 一節可能對到多份教材（同一小節拆成 a／b 兩節），逐份列出，別只掛第一份
     const lessonBlock = l => {
@@ -582,7 +605,7 @@
     if (!day) return '<p class="empty-hint">這一天沒有課程安排。</p>';
     const isToday = selected === todayISO;
     const isPast = selected < todayISO;
-    const { plan, extras } = alignWeek(day.week);   // 依當下的日課表現算
+    const { plan, extras } = alignWeek(day.week, termOf(day.date));   // 依當下的日課表現算
 
     const title = `
       <div class="cp-day-head ${isPast ? "past" : ""}">
@@ -687,14 +710,14 @@
     const c = codeOf(l);
     const m = REV_RE.exec(c);
     if (!m) return;
-    const base = c.replace(/-\d+[A-Za-z]?$/, "");
+    const base = gk(l.grade, c.replace(/-\d+[A-Za-z]?$/, ""));
     revLastByBase.set(base, Math.max(revLastByBase.get(base) || 0, revLastOf(l.title)));
   });
   const sortKey = l => {
     const c = codeOf(l) || l.title || "";
     const rev = REV_RE.exec(c);
     if (rev) {
-      const base = c.replace(/-\d+[A-Za-z]?$/, "");
+      const base = gk(l.grade, c.replace(/-\d+[A-Za-z]?$/, ""));
       const last = revLastByBase.get(base) || 9999;       // 抓不到範圍就當成整學期複習，排最後
       return pad6(last) + "1" + (/P\d/.test(c) ? "1" : "0") + pad6(Number(rev[1])) + pad6(Number(rev[2] || 0));  // 同範圍：R 在前、P 在後
     }
@@ -844,13 +867,20 @@
         ? '<p class="empty-hint">目前沒有「進行中」的單元。</p>'
         : '<p class="empty-hint">還沒有教學單元。對 AI 說「/lesson-flow 開新單元」開始第一個單元吧！</p>');
     }
-    return filter + subjectsOf(list).map(sub => {
-      const rows = list.filter(l => (l.subject || "其他") === sub)
+    /* 同一科有兩個以上年段時，各年段分開列（本學期在前）：四上、四下課次同號，混在一起會排成一格 */
+    const nowTerm = termOf(todayISO);
+    const groups = subjectsOf(list).flatMap(sub => {
+      const gs = [...new Set(list.filter(l => (l.subject || "其他") === sub).map(l => l.grade || ""))]
+        .sort((a, b) => (b === nowTerm) - (a === nowTerm) || b.localeCompare(a, "zh-Hant"));
+      return gs.map(g => ({ sub, g, multi: gs.length > 1 }));
+    });
+    return filter + groups.map(({ sub, g, multi }) => {
+      const rows = list.filter(l => (l.subject || "其他") === sub && (l.grade || "") === g)
         .sort((a, b) => sortKey(a).localeCompare(sortKey(b), "zh-Hant"));
       const color = SUBJECT_COLOR[sub] || "#8395A7";
       return `<h3 class="bank-section-title" style="border-left:6px solid ${color};padding-left:12px">
                 ${SUBJECT_ICON[sub] || "📦"} ${App.esc(sub)}
-                <span class="meta">（${rows.length} 課）</span>
+                <span class="meta">（${multi && g ? `${App.esc(g)}・` : ""}${rows.length} 課）</span>
               </h3>${unitBlocks(rows, color)}`;
     }).join("");
   };

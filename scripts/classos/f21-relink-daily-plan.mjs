@@ -24,7 +24,10 @@
 import { queryAll, updatePage, isExecute, DS, forEachThrottled } from "./lib/notion.mjs";
 
 const SUBJECTS = ["國語", "數學", "社會"];
-const MIDTERM_END = "2026-11-06";        // 第一次定期評量最後一天；之後的複習屬期末（R2）
+/* 各學期第一次定期評量最後一天；之後的複習屬期末（R2）。新學期開學前補一筆，沒登記的學期會停下來。
+   課次四上、四下同號（都有國L1-1），所以代碼對照、週次分組都要帶年段（2026-12-24，GC 線）。 */
+const MIDTERM_ENDS = { "四上": "2026-11-06", "四下": "2027-04-16" };
+const termOfDate = iso => { const m = Number(iso.slice(5, 7)); return m >= 2 && m < 8 ? "四下" : "四上"; };
 const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
 const cnNum = s => (/^\d+$/.test(s) ? Number(s)
   : s.length === 1 ? CN[s] || 0
@@ -41,7 +44,7 @@ const relIds = (page, name) => (page.properties?.[name]?.relation ?? []).map(r =
 /** 進度文字 → 課次代碼。sure=false 代表靠順序或關鍵字推測，報表會標「❓ 推測」。 */
 function guessCode(subject, t, date, weekTexts, pos, hasCode) {
   if (!t) return { code: "", sure: true };
-  const term = date <= MIDTERM_END ? 1 : 2;      // 1＝期中卷、2＝期末卷
+  const term = date <= MIDTERM_ENDS[termOfDate(date)] ? 1 : 2;      // 1＝期中卷、2＝期末卷
 
   if (subject === "國語") {
     const c = /第([一二三四五六七八九十]+)課/.exec(t);
@@ -98,14 +101,19 @@ function guessCode(subject, t, date, weekTexts, pos, hasCode) {
 
 // ── 教學單元：代碼 → pageId ──
 const unitPages = await queryAll(DS.lessons);
-const byCode = new Map();
+const byCode = new Map();              // `${年段}|${代碼}` → pageId
 for (const p of unitPages) {
   const code = (CODE_RE.exec(title(p, "單元")) || [])[1];
-  if (code && !byCode.has(code)) byCode.set(code, p.id);
+  const key = `${p.properties?.["年段"]?.select?.name ?? ""}|${code}`;
+  if (code && !byCode.has(key)) byCode.set(key, p.id);
 }
-const idToCode = new Map([...byCode].map(([c, id]) => [id, c]));
-const hasCode = c => byCode.has(c);
-hasCode.codes = [...byCode.keys()];
+const idToCode = new Map([...byCode].map(([k, id]) => [id, k.split("|")[1]]));
+const hasCodeOf = grade => {
+  const f = c => byCode.has(`${grade}|${c}`);
+  f.codes = [...byCode.keys()].filter(k => k.startsWith(`${grade}|`)).map(k => k.split("|")[1]);
+  return f;
+};
+const hasCodeBy = Object.fromEntries(Object.keys(MIDTERM_ENDS).map(g => [g, hasCodeOf(g)]));
 console.log(`📚 教學單元 ${unitPages.length} 列，解析出課次代碼 ${byCode.size} 個`);
 
 // ── 每日課程進度：逐列比對 ──
@@ -131,7 +139,7 @@ for (const d of days) {
   d.pos = {};
   for (const s of SUBJECTS) {
     if (!d.texts[s]) continue;
-    const k = `${d.week}|${s}`;
+    const k = `${termOfDate(d.date)}|${d.week}|${s}`;
     const arr = weekTexts.get(k) ?? weekTexts.set(k, []).get(k);
     d.pos[s] = arr.length;
     arr.push(...lines(d.texts[s]));
@@ -144,11 +152,12 @@ let stat = { same: 0, change: 0, fill: 0, noMaterial: 0, none: 0, manual: 0 };
 const codesOf = ids => ids.map(id => idToCode.get(id) ?? "?").join("、");
 
 days.forEach(d => {
+  const grade = termOfDate(d.date), hasCode = hasCodeBy[grade];
   const props = {};
   for (const s of SUBJECTS) {
     const ls = lines(d.texts[s]);
     if (!ls.length) continue;
-    const wk = weekTexts.get(`${d.week}|${s}`) ?? [];
+    const wk = weekTexts.get(`${grade}|${d.week}|${s}`) ?? [];
     const guesses = ls.map((t, i) => guessCode(s, t, d.date, wk, (d.pos[s] ?? 0) + i, hasCode));
     const sure = guesses.every(g => g.sure);
     const now = d.rels[s];
@@ -182,7 +191,7 @@ days.forEach(d => {
     // 依行序的代碼；只合併「尾端」連續同代碼（planLines 沿用最後一個）。中段重複不能合併，否則後面各行會錯位。
     const codes = guesses.map(g => g.code);
     while (codes.length > 1 && codes.at(-1) === codes.at(-2)) codes.pop();
-    const target = codes.map(c => byCode.get(c));
+    const target = codes.map(c => byCode.get(`${grade}|${c}`));
     if (now.length === target.length && now.every((id, i) => id === target[i])) { stat.same++; continue; }
     props[`${s}單元`] = { relation: target.map(id => ({ id })) };
     const codeStr = codes.join("、");
