@@ -21,7 +21,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.5}
 header{position:sticky;top:0;z-index:5;background:rgba(11,15,24,.96);border-bottom:1px solid var(--line);padding:10px 16px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 80px}
 h1{font-size:19px;margin:0 0 6px}
 h2{font-size:17px;margin:22px 0 10px}
 h3{font-size:15px;margin:16px 0 6px;color:var(--mute)}
@@ -43,26 +43,47 @@ button.ghost{background:none}
 .seat.cur{background:var(--accent);color:#081120;border-color:var(--accent)}
 .seat.abs{opacity:.45;text-decoration:line-through}
 .seat small{display:block;font-size:11px;font-weight:400;opacity:.85}
-/* 題目格 */
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
-.q{padding:6px 4px;text-align:center;border-radius:8px;line-height:1.25}
-.q .n{display:block;font-size:15px}
-.q .p{display:block;font-size:11px;font-weight:400;color:var(--mute)}
-.q.full{background:var(--bad);border-color:var(--bad);color:#fff}
-.q.part{background:var(--warn);border-color:var(--warn);color:#1a0f05}
-.q.full .p,.q.part .p{color:inherit}
-/* 大題扣分（2026-10-29 老師指示：每大題標扣幾分，方便對考卷加總）*/
-.sh{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
-.sh h3{margin:0}
-.sh .line{flex:1;border-bottom:1px dashed var(--line)}
-.ded{font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ded.zero{color:var(--ok);background:rgba(86,197,150,.12)}
-.ded.some{color:#fff;background:var(--bad)}
-.ded small{font-weight:400;opacity:.85;margin-left:4px}
-.sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sum span{font-size:13px;padding:2px 9px;border-radius:6px;background:var(--surface-2);color:var(--mute);font-variant-numeric:tabular-nums}
-.sum span.some{color:#fff;background:rgba(239,107,107,.35)}
-.sum b{color:var(--ink)}
+/* 依學生登記（老師 2026-12-23 定案）：大題名稱＋虛線；一題一區，同一題的小格連成一塊，題與題之間留空 */
+html{overflow-y:scroll}
+.between{justify-content:space-between}
+.seats{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin:8px 0}
+.seat{padding:3px 0;line-height:1.2} .seat small{min-height:13px}
+.reg{padding:1px 14px 10px;margin:5px 0}
+.sh{display:flex;align-items:center;gap:8px;margin:7px 0 4px}
+.sh .nm{font-weight:700;color:#b9c4d6;line-height:1.3}
+.sh .line{flex:1;min-width:8px;border-bottom:1px dashed var(--line)}
+.sh .st{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ok);white-space:nowrap}
+.sh .st.some{color:#ff9c9c}
+.sh button{font-size:13px;font-weight:600;line-height:1.3;padding:2px 8px;color:#d5deeb}
+.qs{display:flex;flex-wrap:wrap;gap:8px 10px}
+.qs .z{display:grid;gap:1px;border:1px solid #5a6c8c;border-radius:9px;overflow:hidden;background:#111827}
+.q{min-width:0;min-height:41px;padding:1px 2px;text-align:center;line-height:1.25;border:0;border-radius:0;box-shadow:0 0 0 1px #3a475e;touch-action:manipulation}
+.q:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
+.q .n{display:block;font-size:15.5px;overflow-wrap:anywhere}
+.q .p{display:block;font-size:12px;font-weight:400;color:#aab6c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q.full{background:#d95f5c;color:#fff}
+.q.part{background:var(--warn);color:#1a0f05}
+.q.full .p,.q.part .p{color:inherit;font-weight:700}
+@media (hover:hover){.q:not(.full):not(.part):hover{background:#2b3750}}
+.sw{display:inline-flex;gap:8px;align-items:center;font-weight:700;cursor:pointer} .sw input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+#clr{font-size:13px;padding:2px 8px}
+/* 下方固定列：座號、分數、復原、缺考、下一位 */
+#regbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#121826;border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+#regbar .wrap{display:flex;gap:8px;align-items:center;padding-bottom:0}
+#regbar button{touch-action:manipulation} #regbar button:disabled,.sh button:disabled{opacity:.4;cursor:not-allowed}
+#regbar .who{font-size:20px;font-weight:700;white-space:nowrap}
+#regbar .sc{font-size:22px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#regbar .det{flex:1;min-width:0;font-size:13px;color:var(--mute);line-height:1.35}
+#regbar .go{font-size:17px;padding:9px 0;width:176px;flex:none}
+#pickseat{display:none}
+.barred .toast{bottom:auto;top:10px} .barred #cm-sync-chip{bottom:72px!important}   /* 同步狀態不要蓋住下方固定列 */
+/* 科目鍵 */
+.subj{display:inline-flex} .subj button{border-radius:0;margin-left:-1px} .subj button:first-child{border-radius:8px 0 0 8px;margin:0} .subj button:last-child{border-radius:0 8px 8px 0}
+.subj button:only-child{border-radius:8px}
+header .sub{margin-top:4px;gap:4px 12px} header .sub button{font-size:13px;font-weight:400;padding:0 8px;color:var(--mute)} header .sub a{font-size:13px;color:var(--mute)}
+header{padding:10px 0} #exam{max-width:100%;min-width:0} .tabs{gap:6px}
+@media (min-width:1001px){header .top,header .top>.row{flex-wrap:nowrap;min-width:0} header .top b,header .top .subj,header .tabs{flex:none;white-space:nowrap}}
+ .tabs button{padding:6px 10px}
 /* 依題目模式 */
 table{border-collapse:collapse;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
@@ -83,7 +104,18 @@ textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--ink
   padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 .scroll{overflow-x:auto}
-@media (max-width:640px){ .qs{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))} th,td{padding:5px 4px} }
+@media (max-width:640px){ th,td{padding:5px 4px} }
+@media (pointer:coarse),(max-width:760px){.q{min-height:52px}.sh button{padding:6px 9px}}
+@media (max-width:1000px){header{position:static}}
+@media (max-width:760px){.sh{flex-wrap:wrap}.sh .nm{flex:1 0 100%}.reg{padding:4px 10px 10px}.q{padding:4px 2px}.q .n{font-size:15px}}
+@media (max-width:560px){
+  #seatbox{display:none} #seatbox.open{display:block}
+  #seatbox .seats{grid-template-columns:repeat(7,1fr);gap:6px} #seatbox .seat{padding:6px 0}
+  #pickseat{display:inline-block} #regbar .who,#regbar .det{display:none}
+  #regbar .wrap{flex-wrap:wrap;gap:6px} #regbar button{padding-left:9px;padding-right:9px} #regbar .go{flex:1 0 100%;padding:9px 0}
+  #skip{margin-left:auto} .barred #main{padding-bottom:130px} .barred #cm-sync-chip{bottom:110px!important}
+  .tabs button{font-size:14px}
+}
 /* 🎯 大題名單／🖨️ 相似練習卷（老師 2026-12-22 定案範本）：樣式都包在 .px 或 .paper 底下，不影響前三個分頁 */
 .px .between{justify-content:space-between}
 .px input[type=number]{width:70px}
@@ -95,13 +127,17 @@ textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--ink
 .px .chip small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
 .px .chip.on small{color:inherit}
 .px .chip.sel{outline:2px solid var(--accent)}
+.px .chip.fullw{border:1px dashed var(--mark)}
+.px .fw{border-color:var(--mark)} .px .fw .no{display:inline-block;min-width:32px;text-align:center;padding:1px 7px;border-radius:7px;background:var(--mark);color:#1a1405;font-weight:700}
+.px .cut{margin-top:8px;font-size:14px;color:var(--mark)} .px .adj{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.px tr.fr td{opacity:.6} .px tr.fr td.fz{opacity:1;color:var(--mark)}
 .px .detail{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface-2);font-size:14px}
 .px .cnt{font-size:20px;font-variant-numeric:tabular-nums}
 .px .card th,.px .card td{padding:5px 8px;text-align:center;font-variant-numeric:tabular-nums}
 .px td.hit{background:rgba(239,107,107,.3);font-weight:700} .px td.z{color:var(--mute)}
 .px label.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 0;cursor:pointer}
 .px label.opt input{margin-top:5px}
-@media (max-width:640px){header label{max-width:100%} #exam{max-width:100%} .pxon header{position:static}}
+@media (max-width:640px){header label{max-width:100%} #exam{max-width:100%} header .row{max-width:100%}}
 /* 試卷紙張：照原卷版面。--m＝1 版面毫米（以 A4 為準；選 B4 時整張等比放大，版面不變） */
 .pgs{--m:1mm;color:#111;font-family:"BiauKai","DFKai-SB","標楷體","Kaiti TC",serif}
 .pgs.b4{--m:1.2238mm}
@@ -168,7 +204,7 @@ textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--ink
 .an .hd h3{font-size:calc(var(--m)*5);margin:0 0 calc(var(--m)*3);color:#111} .an .col{padding-right:calc(var(--m)*4)} .an .col+.col{padding:0 0 0 calc(var(--m)*4)}
 .an .aq{display:flex;flex-wrap:wrap;gap:0 calc(var(--m)*5)} .an .mine{border-top:calc(var(--m)*.25) solid #999;padding:calc(var(--m)*1) 0}
 @media print{
-  body.pxprint{background:#fff;margin:0} .pxprint header,.pxprint .noprint,.pxprint .toast{display:none!important}
+  body.pxprint{background:#fff;margin:0} .pxprint header,.pxprint .noprint,.pxprint .toast,.pxprint #regbar{display:none!important}
   .pxprint .wrap{max-width:none;padding:0}
   .pgs{zoom:1!important} .pgw{margin:0;break-after:page;break-inside:avoid} .pgs>.pgw:last-child{break-after:auto}
 }
@@ -180,24 +216,27 @@ textarea{width:100%;min-height:150px;background:var(--surface-2);color:var(--ink
 <body>
 <header>
   <div class="wrap" style="padding-bottom:0">
-    <h1>📝 平時卷錯題紀錄表 <a href="teacher.html" style="font-size:13px;color:var(--mute);margin-left:8px">← 回教師專區</a></h1>
-    <div class="row">
-      <label>考卷 <select id="exam"></select></label>
-      <button type="button" id="imp" title="Notion 讀不到時才用">📂 匯入考卷檔（備用）</button><input type="file" id="impf" accept=".json,application/json" multiple hidden>
+    <div class="row between top">
+      <div class="row"><b>📝 錯題紀錄表</b><span class="subj" id="subj" role="group" aria-label="科目"></span><select id="exam" aria-label="考卷"></select></div>
+      <span class="tabs row" id="modes">
+        <button data-m="seat">依學生登記</button>
+        <button data-m="q">依題目登記</button>
+        <button data-m="report">分析與成績</button>
+        <button data-m="list">大題名單</button>
+        <button data-m="paper">相似練習卷</button>
+      </span>
+    </div>
+    <div class="row sub">
+      <a href="teacher.html">← 回教師專區</a>
       <span class="hint" id="n"></span>
       <span class="hint" id="cloud"></span>
-      <span class="tabs row" id="modes">
-        <button data-m="seat">👤 依學生登記</button>
-        <button data-m="q">❓ 依題目登記</button>
-        <button data-m="report">📊 分析與成績</button>
-        <button data-m="list">🎯 大題名單</button>
-        <button data-m="paper">🖨️ 相似練習卷</button>
-      </span>
+      <button type="button" id="imp" title="Notion 讀不到時才用">📂 匯入考卷檔（備用）</button><input type="file" id="impf" accept=".json,application/json" multiple hidden>
     </div>
   </div>
 </header>
 
 <div class="wrap" id="main"></div>
+<div id="regbar" hidden></div>
 <div class="wrap" id="gate" hidden><div class="card">這一頁只給老師看。請先到 <a href="teacher.html" style="color:var(--accent)">教師專區</a> 輸入口令，再從那裡點「📝 錯題紀錄表」進來。</div></div>
 <div class="wrap" id="noseat" hidden><div class="card">讀不到全班座號（班網 data/reports/index.json）。請重新整理；還是不行就到教師專區按「立即更新班網」。</div></div>
 <div class="toast" id="toast"></div>
@@ -280,57 +319,89 @@ function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&
 function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('show'); }, 1600); }
 
 /* ── 畫面 ── */
-var main = document.getElementById('main');
+var main = document.getElementById('main'), bar = document.getElementById('regbar'), hist = [], lastGo = 0, kbd = false;
 function paint() {
   var px = S.mode === 'paper';           // 只有相似練習卷分頁套 A4 列印版面，其他分頁列印照舊
   document.body.classList.toggle('pxprint', px); document.body.classList.toggle('pxon', px || S.mode === 'list'); document.getElementById('pxpage').disabled = !px;
-  if (!EXAMS.length) { main.innerHTML = '<div class="card">這台電腦還沒有考卷。按上方「📂 匯入考卷」，選雲端硬碟 <b>班級事務/class-website/private/exams/</b> 裡的考卷檔（可一次選多份）。<div class="hint">考卷檔由 Claude「建錯題表」產生；不放在網站上，學年開放日前試卷與答案都不會公開。</div></div>'; return; }
+  if (!EXAMS.length) { bar.hidden = true; main.innerHTML = '<div class="card">這台電腦還沒有考卷。按上方「📂 匯入考卷」，選雲端硬碟 <b>班級事務/class-website/private/exams/</b> 裡的考卷檔（可一次選多份）。<div class="hint">考卷檔由 Claude「建錯題表」產生；不放在網站上，學年開放日前試卷與答案都不會公開。</div></div>'; return; }
   document.querySelectorAll('#modes button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === S.mode); });
+  bar.hidden = S.mode !== 'seat' || totalPts() !== 100; document.body.classList.toggle('barred', !bar.hidden);
   if (totalPts() !== 100) { main.innerHTML = '<div class="card lv-bad">⚠️ 這份卷配分合計 ' + totalPts() + ' 分，不是 100，請先核對題目資料。</div>'; return; }
-  if (S.mode === 'seat') paintSeat(); else if (S.mode === 'q') paintQ();
+  var k = kbd && document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : '';
+  if (S.mode === 'seat') { paintSeat(); if (k) { var f = main.querySelector('[data-k="' + k + '"]'); if (f) f.focus({ preventScroll: true }); } }   // 用 Tab 操作時焦點留在原格
+  else if (S.mode === 'q') paintQ();
   else if (S.mode === 'list') paintList(); else if (px) paintPaper(); else paintReport();
 }
 
-/* 模式一：依學生（拿著一張考卷，點錯的題目）*/
-function paintSeat() {
-  var s = S.cur, ex = exam();
-  var h = '<p class="hint">流程：點座號 → 照考卷點「錯的題目」（紅＝扣滿分；多分題再點會變橘＝部分扣分）→ 對照考卷上的分數 → 「下一位」。</p>';
-  h += '<div class="card"><div class="seats">' + seats().map(function (x) {
-    var c = 'seat' + (x === s ? ' cur' : '') + (touched(x) ? ' done' : '') + (isAbs(x) ? ' abs' : '');
-    var sub = isAbs(x) ? '缺考' : (touched(x) ? score(x) : '');
-    return '<button class="' + c + '" data-seat="' + x + '">' + x + '<small>' + (sub === '' ? '&nbsp;' : sub) + '</small></button>';
-  }).join('') + '</div></div>';
-  h += '<div class="card"><div class="row" style="justify-content:space-between">' +
-       '<div><b style="font-size:20px">' + s + ' 號</b>　算出分數：<b style="font-size:22px" class="' + (isAbs(s) ? 'hint' : '') + '">' + (isAbs(s) ? '缺考' : score(s) + ' 分') + '</b></div>' +
-       '<div class="row"><button id="allok">✓ 全對</button><button id="abs">' + (isAbs(s) ? '取消缺考' : '缺考') + '</button>' +
-       '<button id="clr" class="ghost">清除此人</button><button id="next" class="on">下一位 →</button></div></div>';
-  var secD = ex.sections.map(function (sec, si) {
-    var d = 0, w = 0, p = 0;
-    sec.items.forEach(function (it) { var v = ded(si + ':' + it[0], s); d += v; if (v) w++; p += +it[1] || 0; });
-    return { d: d, w: w, p: p };
+/* ══ 題號文字 → 題號＋小標 ══
+   只看現有題號文字，不改考卷格式：「①甲邊對應邊」＝題號①、小標「甲邊對應邊」；拆不出來就整串當題號。
+   記錄用的 id 仍是原本的「大題序:題號」。 */
+var CI = '\u2460-\u2473', HEAD = new RegExp('^(\\d+|[' + CI + ']|[(（][^)）]*[)）])[-－–、.．:：\\s]*'),
+  TAIL = new RegExp('^([^\\d(（' + CI + ']+?)[-－\\s]*(\\d+|[' + CI + ']|[(（][^)）]*[)）])$');
+function layout(items) {                 // 回傳一題一組 [{h 題號, a:[{i 第幾格, u 小標}]}]；相鄰同題號歸同一題
+  var out = []; items.forEach(function (it, i) {
+    var t = String(it[0]), m = HEAD.exec(t), w = m ? null : TAIL.exec(t), h = m ? m[1] : w ? w[1] : t, u = m ? t.slice(m[0].length) : w ? w[2] : '', p = out[out.length - 1];
+    if (p && p.h === h && (u || p.a[0].u)) p.a.push({ i: i, u: u }); else out.push({ h: h, a: [{ i: i, u: u }] });
   });
-  if (!isAbs(s)) h += '<div class="sum">' + ex.sections.map(function (sec, si) {
-    return '<span class="' + (secD[si].d ? 'some' : '') + '">' + esc(sec.name.split('、')[0]) + ' <b>' + (secD[si].d ? '−' + secD[si].d : '0') + '</b></span>';
-  }).join('') + '<span>合計扣 <b>' + secD.reduce(function (a, x) { return a + x.d; }, 0) + '</b></span></div>';
-  if (!isAbs(s)) ex.sections.forEach(function (sec, si) {
-    var x = secD[si];
-    h += '<div class="sh"><h3>' + esc(sec.name) + '</h3><span class="line"></span><span class="ded ' + (x.d ? 'some' : 'zero') + '">' +
-         (x.d ? '扣 ' + x.d + ' 分<small>錯 ' + x.w + ' 題・得 ' + (x.p - x.d) + '/' + x.p + '</small>' : '✓ 全對 ' + x.p + '/' + x.p) + '</span></div><div class="qs">' + sec.items.map(function (it) {
-      var q = { id: si + ':' + it[0], pts: it[1] }, v = ded(q.id, s);
-      var c = 'q' + (v === 0 ? '' : v === q.pts ? ' full' : ' part');
-      var p = v === 0 ? it[1] + '分' + (it[2] ? '・' + esc(it[2]) : '') : (v === q.pts ? '扣 ' + v : '部分扣 ' + v);
-      return '<button class="' + c + '" data-q="' + esc(q.id) + '" data-pts="' + q.pts + '"><span class="n">' + esc(it[0]) + '</span><span class="p">' + p + '</span></button>';
-    }).join('') + '</div>';
-  });
-  h += '</div>';
-  main.innerHTML = h;
-  main.querySelectorAll('[data-seat]').forEach(function (b) { b.onclick = function () { S.cur = +b.dataset.seat; save(); paint(); }; });
-  main.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { cycle({ id: b.dataset.q, pts: +b.dataset.pts }, s); markOk(s, false); paint(); }; });
-  document.getElementById('next').onclick = function () { if (!touched(s) && !isAbs(s)) markOk(s, true); S.cur = nextSeat(s); save(); paint(); };
-  document.getElementById('allok').onclick = function () { items().forEach(function (q) { setDed(q.id, s, 0); }); markOk(s, true); toast(s + ' 號 全對 100 分'); S.cur = nextSeat(s); save(); paint(); };
-  document.getElementById('abs').onclick = function () { var d = D(); if (d.abs[s]) delete d.abs[s]; else d.abs[s] = 1; save(); paint(); };
-  document.getElementById('clr').onclick = function () { if (!confirm('清除 ' + s + ' 號這份考卷的登記？')) return; items().forEach(function (q) { setDed(q.id, s, 0); }); markOk(s, false); delete D().abs[s]; save(); paint(); };
+  return out;
 }
+
+/* 模式一：依學生（拿著一張考卷，點錯的題目）*/
+function tile() {                        // 全頁每格同寬：先算一排放得下幾格，再平分寬度
+  var m = document.documentElement.clientWidth <= 760, w = main.clientWidth - 32 - (m ? 22 : 30), n = Math.max(3, Math.floor((w + 10) / (m ? 100 : 106)));
+  return { n: n, w: Math.floor((w - (n - 1) * 10) / n) - 2 };
+}
+function keep() { lastGo = 0; hist.push(JSON.stringify({ exam: S.exam, cur: S.cur, ded: D().ded, abs: D().abs, ok: D().ok || {} })); if (hist.length > 60) hist.shift(); }
+function undo() {                        // 只復原這次開頁、在「依學生登記」做的動作
+  if (!hist.length) return; var o = JSON.parse(hist.pop());
+  S.exam = o.exam; S.cur = o.cur; D().ded = o.ded; D().abs = o.abs; D().ok = o.ok; save(); fillSel(); paint(); toast('已復原，回到 ' + S.cur + ' 號');
+}
+function paintSeat() {
+  var W = tile(), s = S.cur, lost = function (x) { return 100 - score(x); }, h = '<div id="seatbox" class="' + (V.seatOpen ? 'open' : '') + '"><div class="seats">' + SEATS.map(function (x) {
+    var t = isAbs(x) ? '缺考' : touched(x) ? score(x) : '';
+    return '<button class="seat' + (x === s ? ' cur' : '') + (touched(x) ? ' done' : '') + (isAbs(x) ? ' abs' : '') + '" data-seat="' + x + '" data-k="s' + x + '">' + x + '<small>' + t + '</small></button>';
+  }).join('') + '</div></div>';
+  h += '<div class="row between"><span class="hint">點錯的題目：紅＝全錯；再點變橘＝部分扣分，每次少扣 1 分，扣到 0 就是對</span><span class="row">' + (touched(s) ? '<button id="clr" class="ghost">清除 ' + s + ' 號的登記</button>' : '') + '<label class="hint sw"><input type="checkbox" id="show"' + (V.show ? ' checked' : '') + '>顯示答案</label></span></div>';
+  if (isAbs(s)) h += '<div class="card">' + s + ' 號缺考，不用登記。</div>';
+  else h += '<div class="card reg">' + exam().sections.map(function (sec, si) {
+    var d = 0, p = 0; sec.items.forEach(function (it) { d += ded(si + ':' + it[0], s); p += it[1]; });
+    return '<div class="sec"><div class="sh"><span class="nm">' + esc(sec.name) + '</span><span class="line"></span><span class="st' + (d ? ' some' : '') + '">' + (d ? '扣 ' + d + '・得 ' : '✓ ') + (p - d) + '/' + p + '</span>' +
+      '<button data-sec="' + si + '" data-to="1" data-k="w' + si + '"' + (d === p ? ' disabled' : '') + '>大題全錯</button><button data-sec="' + si + '" data-to="0" data-k="r' + si + '"' + (d ? '' : ' disabled') + '>大題全對</button></div><div class="qs">' + layout(sec.items).map(function (g) {
+      return '<div class="z" style="grid-template-columns:repeat(' + Math.min(g.a.length, W.n) + ',' + W.w + 'px)">' + g.a.map(function (x) {
+        var i = x.i, it = sec.items[i], id = si + ':' + it[0], v = ded(id, s), full = v === it[1];
+        return '<button class="q' + (full ? ' full' : v ? ' part' : '') + '" title="' + esc(it[0] + (it[2] ? '　' + it[2] : '')) + '" data-q="' + esc(id) + '" data-pts="' + it[1] + '" data-k="m' + si + '-' + i + '"><span class="n">' + esc(it[0]) + '</span><span class="p">' + (full ? '扣 ' + v : v ? '部分扣 ' + v : it[1] + '分' + (V.show && it[2] ? '・' + esc(it[2]) : '')) + '</span></button>';
+      }).join('') + '</div>';
+    }).join('') + '</div></div>';
+  }).join('') + '</div>';
+  main.innerHTML = h;
+  var t = touched(s), ab = isAbs(s), L = lost(s);
+  bar.innerHTML = '<div class="wrap"><button id="pickseat" aria-expanded="' + V.seatOpen + '">' + s + ' 號 ▾</button><span class="who">' + s + ' 號</span><span class="sc">' + (ab ? '缺考' : t ? score(s) + ' 分' : '—') + '</span>' +
+    '<span class="det">' + (ab ? '' : L ? '共扣 ' + L + ' 分：' + exam().sections.map(function (x, si) { var n = 0; x.items.forEach(function (it) { n += ded(si + ':' + it[0], s); }); return n ? x.name.split('、')[0] + ' −' + n : ''; }).filter(Boolean).join('　') : t ? '全對，已登記' : '還沒登記') + '</span>' +
+    '<button id="undo"' + (hist.length ? '' : ' disabled') + '>↩ 復原</button><button id="abs">' + (ab ? '取消缺考' : '缺考') + '</button>' + (t || ab ? '' : '<button id="skip">先跳過</button>') +
+    '<button id="go" class="go on">' + (t || ab ? '下一位 →' : '✓ 全對，下一位') + '</button></div>';
+  all('[data-seat]', function (b) { b.onclick = function () { S.cur = +b.dataset.seat; V.seatOpen = false; save(); paint(); }; });
+  all('[data-q]', function (b) { b.onclick = function () { var v = ded(b.dataset.q, s); keep(); setDed(b.dataset.q, s, v ? v - 1 : +b.dataset.pts); markOk(s, false); paint(); }; });
+  all('[data-to]', function (b) { b.onclick = function () { keep(); var si = +b.dataset.sec; exam().sections[si].items.forEach(function (it) { setDed(si + ':' + it[0], s, +b.dataset.to ? it[1] : 0); }); markOk(s, false); paint(); }; });
+  $('#show').onchange = function () { V.show = this.checked; paint(); };
+  if ($('#clr')) $('#clr').onclick = function () { keep(); items().forEach(function (q) { if (ded(q.id, s)) setDed(q.id, s, 0); }); markOk(s, false); paint(); toast('已清除 ' + s + ' 號的登記（按錯可以復原）'); };
+  $('#pickseat').onclick = function () { V.seatOpen = !V.seatOpen; paint(); if (V.seatOpen) scrollTo(0, 0); };
+  $('#undo').onclick = undo;
+  $('#abs').onclick = function () { keep(); if (ab) delete D().abs[s]; else D().abs[s] = 1; save(); paint(); };
+  if ($('#skip')) $('#skip').onclick = function () { move(1); };
+  $('#go').onclick = go;
+}
+function go() {
+  if (Date.now() - lastGo < 350) return;          // 連點兩下不會把下一位誤記成全對
+  var s = S.cur; if (!isAbs(s) && !touched(s)) { keep(); markOk(s, true); }
+  var msg = s + ' 號 ' + (isAbs(s) ? '缺考' : score(s) + ' 分') + '，已登記';
+  if (s === SEATS[SEATS.length - 1]) {
+    var left = SEATS.filter(function (x) { return !isAbs(x) && !touched(x); });
+    if (left.length) { S.cur = left[0]; msg += '；還有 ' + left.length + ' 人沒登記'; } else msg += '；全班都登記好了';
+  } else S.cur = SEATS[SEATS.indexOf(s) + 1];
+  lastGo = Date.now(); save(); paint(); scrollTo(0, 0); toast(msg);
+}
+function move(n) { var i = SEATS.indexOf(S.cur) + n; if (i < 0 || i >= SEATS.length) return; S.cur = SEATS[i]; save(); paint(); scrollTo(0, 0); }
+
 function markOk(s, v) { var d = D(); if (!d.ok) d.ok = {}; if (v) d.ok[s] = 1; else delete d.ok[s]; save(); }
 
 /* 模式二：依題目（一題一列，點錯的座號；也可直接打「3,5,12」或「5(-2)」）*/
@@ -455,7 +526,7 @@ function paintReport() {
   };
   document.getElementById('done').onclick = function () {
     if (!confirm('成績已經上傳到紀錄庫（看到「✅ 已寫入」）了嗎？\n清掉後，這份卷在所有電腦上的登記都會刪除（雲端空間有限，記錄完就清）。')) return;
-    delete S.data[S.exam]; save(); paint(); toast('已清掉「' + ex.title + '」的登記');
+    delete S.data[S.exam]; hist = []; save(); paint(); toast('已清掉「' + ex.title + '」的登記');
   };
   document.getElementById('json').onclick = function () {
     var blob = new Blob([JSON.stringify({ exam: ex.id, seats: SEATS, data: D(), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
@@ -473,16 +544,40 @@ function level(r) {
    只算已登記、沒缺考的座號；沒登記的人不當成 100 分，另外列出來。
    畫面選項放 V（不進 S，不會被跨電腦同步帶走）；標準分數記在這台瀏覽器。 */
 var BELOWKEY = 'quizErrors.below.v1';
-var V = { exam: '', min: 1, view: 'sec', sort: 'seat', open: '', below: loadBelow(), who: null, what: 'full', secs: {}, ans: true, made: false, size: loadSize() };
+var V = { exam: '', min: 1, view: 'sec', sort: 'seat', open: '', below: loadBelow(), who: null, what: 'full', secs: {}, ans: true, show: true, seatOpen: false, adj: false, made: false, size: loadSize() };
 function loadBelow() { try { var n = +localStorage.getItem(BELOWKEY); return n >= 1 && n <= 100 ? n : 80; } catch (e) { return 80; } }
+/* 寫整份的人：每份卷各記各的，存在該卷登記的 full 欄 {below 標準分數, add 老師加的, sub 老師取消的, cut 大題名單要不要扣除}。
+   沒動過就用預設值、不寫入；動過才存，跟著登記跨電腦同步，按「已記錄完」一起清掉。 */
+function F() { return D().full || { below: V.below, add: {}, sub: {}, cut: true }; }
+function FW() { return D().full || (D().full = F()); }
+function autoFull(s) { return isTaker(s) && score(s) < F().below; }
+function isFull(s) { var f = F(); return !!f.add[s] || (!f.sub[s] && autoFull(s)); }
+function fulls() { return SEATS.filter(isFull); }
+function isCut(s) { return F().cut && isFull(s); }
+function flipFull(s) { var was = isFull(s), auto = autoFull(s), f = FW(); delete f.add[s]; delete f.sub[s]; if (was && auto) f.sub[s] = 1; if (!was && !auto) f.add[s] = 1; }
+function setFull(a) { SEATS.forEach(function (s) { if (isFull(s) !== (a.indexOf(s) >= 0)) flipFull(s); }); }
+function fullDone() { V.made = false; V.open = ''; save(); paint(); }
 function setBelow(v) {
   v = Math.round(+v);
-  if (v >= 1 && v <= 100) { V.below = v; try { localStorage.setItem(BELOWKEY, v); } catch (e) {} } else toast('請填 1 到 100');
-  V.who = null; V.made = false; paint();
+  if (!(v >= 1 && v <= 100)) { toast('請填 1 到 100'); return paint(); }
+  var f = FW(); V.below = f.below = v; f.add = {}; f.sub = {}; try { localStorage.setItem(BELOWKEY, v); } catch (e) {}
+  fullDone();
+}
+function fullChips() {
+  var f = F();
+  return '<div class="row">分數低於 <input type="number" id="below" min="1" max="100" value="' + f.below + '" aria-label="標準分數"> 分 <button id="fauto">選這些人</button><button id="fall">全班</button><button id="fno">全部取消</button><span class="hint">點座號可以個別加入或取消</span></div><div class="chips">' +
+    SEATS.map(function (s) { return '<button class="chip ' + on(isFull(s)) + '" data-full="' + s + '" aria-pressed="' + isFull(s) + '">' + s + '<small>' + (isAbs(s) ? '缺考' : touched(s) ? score(s) + '分' : '未登記') + (f.add[s] ? '・加' : f.sub[s] ? '・取消' : '') + '</small></button>'; }).join('') + '</div>';
+}
+function bindFull() {
+  if (!$('#below')) return;
+  $('#below').onchange = function () { setBelow(this.value); };
+  $('#fauto').onclick = function () { setBelow($('#below').value); };
+  $('#fall').onclick = function () { setFull(SEATS); fullDone(); };
+  $('#fno').onclick = function () { setFull([]); fullDone(); };
+  all('[data-full]', function (b) { b.onclick = function () { flipFull(+b.dataset.full); fullDone(); }; });
 }
 var SIZEKEY = 'quizErrors.paper.v1';               // 紙張：原卷 A4／B4 比例相同，選 B4 只是等比放大
 function loadSize() { try { return localStorage.getItem('quizErrors.paper.v1') === 'B4' ? 'B4' : 'A4'; } catch (e) { return 'A4'; } }
-function belowBox() { return '低於 <input type="number" id="below" min="1" max="100" value="' + V.below + '" aria-label="標準分數"> 分'; }
 function pxSync() { if (V.exam !== S.exam) { V.exam = S.exam; V.open = ''; V.secs = {}; V.who = null; V.made = false; } }   // 換卷就重來
 function $(s) { return document.querySelector(s); }
 function all(s, f) { Array.prototype.forEach.call(main.querySelectorAll(s), f); }
@@ -491,8 +586,8 @@ function isTaker(s) { return !isAbs(s) && touched(s); }
 function wrong(s, si) { return !isTaker(s) ? [] : exam().sections[si].items.filter(function (it) { return ded(si + ':' + it[0], s) === it[1]; }); }
 function part(s, si) { return !isTaker(s) ? [] : exam().sections[si].items.filter(function (it) { var d = ded(si + ':' + it[0], s); return d && d < it[1]; }); }
 function nWrong(s) { return exam().sections.reduce(function (n, x, si) { return n + wrong(s, si).length; }, 0); }
-function hits(si) { return SEATS.filter(function (s) { return wrong(s, si).length >= V.min; }); }
-function low() { return takers().filter(function (s) { return score(s) < V.below; }); }
+function hitsAll(si) { return SEATS.filter(function (s) { return wrong(s, si).length >= V.min; }); }
+function hits(si) { return hitsAll(si).filter(function (s) { return !isCut(s); }); }   // 扣除寫整份的人
 function short(n) { return n.replace(/（.*/, ''); }
 function range(e) { var m = String(e.title).match(/（([^）]+)）/); return m ? m[1] : e.name; }
 function fmt(t) { return esc(t).replace(/(?:(\d+)又)?(\d+)\/(\d+)/g, function (_, w, n, d) { return (w || '') + '<span class="fr"><i>' + n + '</i><i>' + d + '</i></span>'; }); }
@@ -502,8 +597,10 @@ function copySeats(t) {
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, old); else old();
 }
 function pick(a) { V.who = {}; a.forEach(function (s) { V.who[s] = 1; }); }
-function isPicked(s) { return V.who ? !!V.who[s] : low().indexOf(s) >= 0; }   // 還沒動過選擇＝跟著標準分數走
-function chosen() { return SEATS.filter(isPicked); }
+function autoWho() {                    // 指定大題＝所選大題名單的聯集；個人卷＝有錯題的人；都照設定扣除寫整份的人
+  return SEATS.filter(function (s) { return !isCut(s) && exam().sections.some(function (x, si) { return V.what === 'own' ? wrong(s, si).length : V.secs[si] && wrong(s, si).length >= V.min; }); });
+}
+function chosen() { return V.what === 'full' ? fulls() : V.who ? SEATS.filter(function (s) { return V.who[s]; }) : autoWho(); }
 function on(x) { return x ? 'on' : ''; }
 /* 這份卷的相似題＝考卷 JSON 的 practice 欄 {layout, sections}，跟考卷一起從 Notion「📝 平時卷」讀（不公開）。
    practice.sections 與考卷 sections 逐格對齊；對不上就不出卷，並說明原因。 */
@@ -607,65 +704,76 @@ function fig(f) {
 
 /* ── 分頁一：大題名單 ── */
 function paintList() {
-  pxSync(); var e = exam(), L = low(), h = '<div class="px">' + regNote();
-  h += '<div class="card row between"><div class="row">列出每一大題 <b>錯</b> <button data-min="-1" aria-label="減少">−</button><b class="cnt">' + V.min + '</b><button data-min="1" aria-label="增加">＋</button> <b>格以上（含 ' + V.min + ' 格）</b>的座號 <span class="hint">整格沒拿到分才算錯，只扣部分分數不算</span></div>' +
+  pxSync(); var e = exam(), W = fulls(), f = F();
+  var h = '<div class="px">' + regNote() + (bank() ? '' : noBank()) + '<div class="card fw"><div class="row between"><div><b>要寫整份考卷的人</b>　<b class="cnt" id="fulln">' + W.length + '</b> 人　' + (W.map(function (s) { return '<span class="no">' + s + '</span>'; }).join(' ') || '<span class="hint">沒有人</span>') + '</div>' +
+    '<div class="row"><button id="adj" aria-expanded="' + V.adj + '">' + (V.adj ? '收起' : '調整這些人') + '</button><button id="quick"' + (W.length && bank() ? '' : ' disabled') + '>🖨️ 這些人寫整份</button></div></div>' +
+    '<label class="sw" style="margin-top:8px"><input type="checkbox" id="cut"' + (f.cut ? ' checked' : '') + '>下面的大題名單扣除這些人</label>' + (V.adj ? '<div class="adj">' + fullChips() + '</div>' : '') + '</div>';
+  h += '<div class="card row between"><div class="row">列出每一大題 <b>錯</b> <button data-min="-1" aria-label="減少">−</button><b class="cnt">' + V.min + '</b><button data-min="1" aria-label="增加">＋</button> <b>格以上</b>的座號 <span class="hint">整格全錯才算，只扣部分分數不算</span></div>' +
     '<div class="row"><button data-v="sec" class="' + on(V.view === 'sec') + '">依大題</button><button data-v="all" class="' + on(V.view === 'all') + '">全班總表</button></div></div>';
   if (V.view === 'sec') {
     h += '<div class="row hint">排序 <button data-sort="seat" class="' + on(V.sort === 'seat') + '">座號</button><button data-sort="n" class="' + on(V.sort === 'n') + '">錯最多在前</button>　點座號看錯哪幾題</div>';
     e.sections.forEach(function (sec, si) {
-      var a = hits(si), op = V.open.split('-');
+      var a = hits(si), c = hitsAll(si).filter(isCut), op = V.open.split('-');
       if (V.sort === 'n') a.sort(function (x, y) { return wrong(y, si).length - wrong(x, si).length || x - y; });
-      h += '<div class="card"><div class="row between"><div><b>' + esc(sec.name) + '</b>　<b class="cnt">' + a.length + '</b> 人 <span class="hint">（這大題共 ' + sec.items.length + ' 格）</span></div><div class="row">' +
+      h += '<div class="card" data-card="' + si + '"><div class="row between"><div><b>' + esc(sec.name) + '</b>　<b class="cnt">' + a.length + '</b> 人 <span class="hint">（這大題共 ' + sec.items.length + ' 格）</span></div><div class="row">' +
         '<button data-copy="' + si + '"' + (a.length ? '' : ' disabled') + '>複製座號</button><button data-go="' + si + '"' + (a.length && bank() ? '' : ' disabled') + '>🖨️ 這些人練這一大題</button></div></div><div class="chips">' +
-        (a.map(function (s) { return '<button class="chip' + (+op[0] === si && +op[1] === s && V.open ? ' sel' : '') + '" data-open="' + si + '-' + s + '">' + s + '<small>錯 ' + wrong(s, si).length + '</small></button>'; }).join('') || '<span class="hint">沒有人達到這個條件</span>') + '</div>';
+        (a.map(function (s) { return '<button class="chip' + (V.open === si + '-' + s ? ' sel' : '') + '" data-open="' + si + '-' + s + '" data-k="o' + si + '-' + s + '">' + s + '<small>錯 ' + wrong(s, si).length + '</small></button>'; }).join('') || '<span class="hint">' + (c.length ? '扣除後沒有人' : '沒有人達到這個條件') + '</span>') + '</div>';
       if (V.open && +op[0] === si && a.indexOf(+op[1]) >= 0) h += '<div class="detail"><b>' + op[1] + ' 號</b> 錯：' + wrong(+op[1], si).map(function (it) { return esc(it[0]); }).join('、') + (part(+op[1], si).length ? '<div class="hint">只扣部分分數，不算錯：' + part(+op[1], si).map(function (it) { return esc(it[0]); }).join('、') + '</div>' : '') + '</div>';
+      if (c.length) h += '<div class="cut">已扣除 ' + c.length + ' 人（寫整份）：' + c.join('、') + ' 號</div>';
       h += '</div>';
     });
   } else {
-    h += '<div class="card scroll"><table><tr><th>座號</th><th>分數</th>' + e.sections.map(function (x) { return '<th>' + esc(short(x.name)) + '</th>'; }).join('') + '</tr>' +
-      SEATS.map(function (s) { if (!isTaker(s)) return '<tr><td><b>' + s + '</b></td><td class="z" colspan="' + (e.sections.length + 1) + '">' + (isAbs(s) ? '缺考' : '未登記') + '</td></tr>'; return '<tr><td><b>' + s + '</b></td><td>' + score(s) + '</td>' + e.sections.map(function (x, si) { var n = wrong(s, si).length; return '<td class="' + (n >= V.min ? 'hit' : n ? '' : 'z') + '">' + n + '</td>'; }).join('') + '</tr>'; }).join('') +
-      '<tr><th colspan="2">達條件人數</th>' + e.sections.map(function (x, si) { return '<th>' + hits(si).length + ' 人</th>'; }).join('') + '</tr></table><div class="hint">數字＝整格全錯的格數，只扣部分分數不算；紅底＝達到上面設定的條件。</div></div>';
+    h += '<div class="card scroll"><table><tr><th>座號</th><th>分數</th>' + e.sections.map(function (x) { return '<th>' + esc(short(x.name)) + '</th>'; }).join('') + '</tr>' + SEATS.map(function (s) {
+      if (!isTaker(s)) return '<tr><td><b>' + s + '</b></td><td class="z" colspan="' + (e.sections.length + 1) + '">' + (isAbs(s) ? '缺考' : '未登記') + '</td></tr>';
+      var c = isCut(s);
+      return '<tr class="' + (c ? 'fr' : '') + '"><td class="' + (c ? 'fz' : '') + '"><b>' + s + '</b>' + (c ? ' 寫整份' : '') + '</td><td>' + score(s) + '</td>' + e.sections.map(function (x, si) { var n = wrong(s, si).length; return '<td class="' + (n >= V.min && !c ? 'hit' : n ? '' : 'z') + '">' + n + '</td>'; }).join('') + '</tr>';
+    }).join('') + '<tr><th colspan="2">' + (f.cut ? '扣除後人數' : '達條件人數') + '</th>' + e.sections.map(function (x, si) { return '<th>' + hits(si).length + ' 人</th>'; }).join('') + '</tr></table></div>';
   }
-  h += '<div class="card row between"><div><b>這份卷' + belowBox() + '：' + L.length + ' 人</b> <span class="hint">' + (L.join('、') || '無') + '</span></div><button id="quick" class="on big"' + (L.length && bank() ? '' : ' disabled') + '>⚡ 一鍵出相似卷</button></div>' + (bank() ? '' : noBank()) + '<p class="hint">名單取自登記；按過「🧹 已記錄完」的卷，登記已清掉，這裡就沒有名單，所以要印練習卷請先印再清。</p></div>';
-  main.innerHTML = h;
+  main.innerHTML = h + '<p class="hint">名單取自登記；按過「🧹 已記錄完」的卷，登記已清掉，這裡就沒有名單，所以要印練習卷請先印再清。</p></div>'; bindFull();
+  $('#adj').onclick = function () { V.adj = !V.adj; paint(); };
+  $('#cut').onchange = function () { FW().cut = this.checked; fullDone(); };
+  $('#quick').onclick = function () { V.what = 'full'; make(); };
   all('[data-min]', function (b) { b.onclick = function () { V.min = Math.max(1, Math.min(20, V.min + +b.dataset.min)); paint(); }; });
   all('[data-v]', function (b) { b.onclick = function () { V.view = b.dataset.v; paint(); }; });
   all('[data-sort]', function (b) { b.onclick = function () { V.sort = b.dataset.sort; paint(); }; });
   all('[data-open]', function (b) { b.onclick = function () { V.open = V.open === b.dataset.open ? '' : b.dataset.open; paint(); }; });
   all('[data-copy]', function (b) { b.onclick = function () { copySeats(hits(+b.dataset.copy).join('、')); }; });
-  all('[data-go]', function (b) { b.onclick = function () { pick(hits(+b.dataset.go)); V.what = 'sec'; V.secs = {}; V.secs[b.dataset.go] = 1; make(); }; });
-  $('#below').onchange = function () { setBelow(this.value); };
-  $('#quick').onclick = function () { pick(L); V.what = 'full'; make(); };
+  all('[data-go]', function (b) { b.onclick = function () { V.what = 'sec'; V.secs = {}; V.secs[b.dataset.go] = 1; V.who = null; make(); }; });
 }
 function noBank() { return '<div class="card note">' + esc(bankErr()) + '</div>'; }
 function make() { S.mode = 'paper'; V.made = true; save(); paint(); var o = $('#out2'); if (!o) return;
   var hd = $('header'); o.style.scrollMarginTop = (getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'; o.scrollIntoView(); }
 
 /* ── 分頁二：相似練習卷 ── */
-var WHAT = [['full', '整份相似卷', '大題、題數、配分、版面都和原卷一樣，滿分 100，全部人同一份'], ['sec', '只練指定大題', '全部人同一份'], ['own', '每人只練自己錯的題', '一人一份，座號先印好']];
+var WHAT = [['full', '整份相似卷', '給「要寫整份考卷的人」；大題、題數、配分、版面都和原卷一樣，滿分 100'], ['sec', '只練指定大題', '全部人同一份'], ['own', '每人只練自己錯的題', '一人一份，座號先印好']];
 function paintPaper() {
   pxSync(); if (!bank()) { main.innerHTML = '<div class="px">' + noBank() + '</div>'; return; }
   var e = exam(), W = chosen(), h = '<div class="px"><div class="noprint">' + regNote();
-  h += '<h2>① 誰要練</h2><div class="card"><div class="row">分數' + belowBox() + ' <button id="plow">選這些人</button><button id="pall">全班</button><button id="pno">全部取消</button><b>已選 ' + W.length + ' 人</b></div><div class="chips">' +
-    SEATS.map(function (s) { return '<button class="chip ' + on(isPicked(s)) + '" data-who="' + s + '" aria-pressed="' + isPicked(s) + '">' + s + '<small>' + (isAbs(s) ? '缺考' : touched(s) ? score(s) + '分' : '未登記') + '</small></button>'; }).join('') + '</div></div>';
-  h += '<h2>② 練什麼</h2><div class="card">' + WHAT.map(function (o) {
+  h += '<h2>① 練什麼</h2><div class="card">' + WHAT.map(function (o) {
     return '<label class="opt"><input type="radio" name="what" value="' + o[0] + '"' + (V.what === o[0] ? ' checked' : '') + '><span><b>' + o[1] + '</b> <span class="hint">' + o[2] + '</span></span></label>'; }).join('');
   if (V.what === 'sec') h += '<div class="chips">' + e.sections.map(function (x, si) { return '<button class="chip ' + on(V.secs[si]) + '" data-sec="' + si + '">' + esc(short(x.name)) + '</button>'; }).join('') + '</div>';
   h += '<label class="opt"><input type="checkbox" id="ans"' + (V.ans ? ' checked' : '') + '><span>最後附教師用答案</span></label>' +
     '<div class="row">紙張 ' + ['A4', 'B4'].map(function (z) { return '<button data-size="' + z + '" class="' + on(V.size === z) + '">' + z + '</button>'; }).join('') + ' <span class="hint">版面照原卷；列印時「邊界」選無、縮放 100%</span></div></div>';
+  h += '<h2>② 誰要練</h2><div class="card">';
+  if (V.what === 'full') h += fullChips();
+  else h += '<div class="row"><button id="pauto">恢復自動名單</button><button id="pall">全班</button><button id="pno">全部取消</button><span class="hint">' + (F().cut ? '虛線框＝已經要寫整份的人，預設不選；要加也可以點' : '目前沒有扣除寫整份的人') + '</span></div><div class="chips">' + SEATS.map(function (s) {
+    var y = W.indexOf(s) >= 0; return '<button class="chip ' + on(y) + (isCut(s) ? ' fullw' : '') + '" data-who="' + s + '" aria-pressed="' + y + '">' + s + '<small>' + (isCut(s) ? '寫整份' : isAbs(s) ? '缺考' : touched(s) ? score(s) + '分' : '未登記') + '</small></button>'; }).join('') + '</div>';
+  h += '<div style="margin-top:8px"><b>已選 <span id="resn">' + W.length + '</span> 人</b>　<span id="resl">' + (W.join('、') || '無') + '</span></div></div>';
   var ready = W.length && (V.what !== 'sec' || Object.keys(V.secs).length);
   h += '<div class="row"><button id="mk" class="on big"' + (ready ? '' : ' disabled') + '>⚡ 產生練習卷</button>' + (V.made && ready ? '<button id="pr" class="big">🖨️ 列印／存成 PDF</button>' : '') + '</div></div>';
   if (V.made && ready) h += '<div id="out2"></div>';
   main.innerHTML = h + '</div>';
   if (V.made && ready) build(W);
   var redo = function () { V.made = false; paint(); };
-  $('#below').onchange = function () { setBelow(this.value); };
-  $('#plow').onclick = function () { V.who = null; redo(); };
-  $('#pall').onclick = function () { pick(SEATS); redo(); };
-  $('#pno').onclick = function () { pick([]); redo(); };
-  all('[data-who]', function (b) { b.onclick = function () { if (!V.who) pick(low()); V.who[b.dataset.who] = !V.who[b.dataset.who]; redo(); }; });
-  all('[name=what]', function (b) { b.onchange = function () { V.what = b.value; redo(); }; });
-  all('[data-sec]', function (b) { b.onclick = function () { var k = b.dataset.sec; if (V.secs[k]) delete V.secs[k]; else V.secs[k] = 1; redo(); }; });
+  bindFull();
+  if ($('#pauto')) {
+    $('#pauto').onclick = function () { V.who = null; redo(); };
+    $('#pall').onclick = function () { pick(SEATS); redo(); };
+    $('#pno').onclick = function () { pick([]); redo(); };
+  }
+  all('[data-who]', function (b) { b.onclick = function () { if (!V.who) pick(chosen()); var s = b.dataset.who; if (V.who[s]) delete V.who[s]; else V.who[s] = 1; redo(); }; });
+  all('[name=what]', function (b) { b.onchange = function () { V.what = b.value; V.who = null; redo(); }; });
+  all('[data-sec]', function (b) { b.onclick = function () { var k = b.dataset.sec; if (V.secs[k]) delete V.secs[k]; else V.secs[k] = 1; V.who = null; redo(); }; });
   $('#ans').onchange = function () { V.ans = this.checked; paint(); };
   all('[data-size]', function (b) { b.onclick = function () { V.size = b.dataset.size; try { localStorage.setItem(SIZEKEY, V.size); } catch (e) {} paint(); }; });
   $('#mk').onclick = make;
@@ -912,7 +1020,7 @@ function pollUp(id, head, n) {
 /* ── 初始化 ── */
 var pwOk = false; try { pwOk = !!sessionStorage.getItem('teacherPw'); } catch (e) {}   // 班網教師專區口令（teacher.js 存的）
 if (!pwOk || !SEATS.length) {
-  main.hidden = true; document.querySelector('header .row').hidden = true;
+  main.hidden = true; ['modes', 'exam', 'imp'].forEach(function (i) { document.getElementById(i).style.display = 'none'; });
   document.getElementById(pwOk ? 'noseat' : 'gate').hidden = false;
   throw new Error('quiz: gate');
 }
@@ -939,16 +1047,26 @@ function upLabel(e) {
 }
 fetch('data/quiz-status.json?t=' + Date.now(), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
   .then(function (j) { if (j && j.uploaded) { upCount = j.uploaded; fillSel(); } }).catch(function () {});
-function fillSel() {
+var lastOf = {};                          // 科目 → 上次看的考卷
+function openExam(id) {                   // 換卷：從第一個還沒登記的座號開始
+  S.exam = id; S.cur = SEATS.filter(function (s) { return !isAbs(s) && !touched(s); })[0] || SEATS[0];
+  save(); fillSel(); paint(); scrollTo(0, 0);
+}
+function fillSel() {                      // 選單只列目前科目的考卷
   EXAMS.sort(function (a, b) { return examInfo(a).key.localeCompare(examInfo(b).key); });
-  var html = '', g = null;
-  EXAMS.forEach(function (e) {
+  if (!EXAMS.some(function (e) { return e.id === S.exam; })) S.exam = EXAMS.length ? EXAMS[0].id : '';
+  var html = '', g = null, cur = EXAMS.length ? exam().subj : '', sj = ['國語', '數學', '社會'].filter(function (n) { return EXAMS.some(function (e) { return e.subj === n; }); });
+  EXAMS.forEach(function (e) { if (sj.indexOf(e.subj) < 0) sj.push(e.subj); });
+  if (cur) lastOf[cur] = S.exam;
+  var box = document.getElementById('subj');
+  box.innerHTML = sj.map(function (n) { return '<button data-subj="' + esc(n) + '" class="' + (n === cur ? 'on' : '') + '" aria-pressed="' + (n === cur) + '">' + esc(n) + '</button>'; }).join('');
+  box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var n = b.dataset.subj, a = EXAMS.filter(function (e) { return e.subj === n; }); openExam((a.filter(function (e) { return e.id === lastOf[n]; })[0] || a[0]).id); }; });
+  EXAMS.filter(function (e) { return e.subj === cur; }).forEach(function (e) {
     var k = examInfo(e).group;
     if (k !== g) { html += (g === null ? '' : '</optgroup>') + '<optgroup label="' + esc(k) + '">'; g = k; }
     html += '<option value="' + esc(e.id) + '">' + esc(upLabel(e) + e.title) + '</option>';
   });
   sel.innerHTML = EXAMS.length ? html + '</optgroup>' : '<option value="">（尚未匯入）</option>';
-  if (!EXAMS.some(function (e) { return e.id === S.exam; })) S.exam = EXAMS.length ? EXAMS[0].id : '';
   sel.value = S.exam;
 }
 fillSel();
@@ -990,10 +1108,21 @@ impf.onchange = function () {
     toast((ok.length ? '已匯入 ' + ok.length + ' 份' : '') + (bad.length ? '　⚠️ ' + bad.join('；') : ''));
   });
 };
-sel.onchange = function () { S.exam = sel.value; S.cur = 1; save(); paint(); };
+sel.onchange = function () { sel.blur(); openExam(sel.value); };
 document.getElementById('n').textContent = '全班 ' + SEATS.length + ' 人';
 if (SEATS.indexOf(S.cur) < 0) S.cur = SEATS[0];
-document.querySelectorAll('#modes button').forEach(function (b) { b.onclick = function () { S.mode = b.dataset.m; V.made = false; save(); paint(); scrollTo(0, 0); }; });
+document.querySelectorAll('#modes button').forEach(function (b) { b.onclick = function () { S.mode = b.dataset.m; V.made = false; hist = []; save(); paint(); scrollTo(0, 0); }; });
+var lastW = innerWidth; addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; if (S.mode === 'seat') paint(); } });   // 轉向時重排
+/* 電腦鍵盤：→ ← 換人（不登記）、Enter＝下一位、⌘Z／Ctrl+Z＝復原；只在「依學生登記」有效 */
+addEventListener('pointerdown', function () { kbd = false; }, true);
+addEventListener('keydown', function (e) {
+  if (e.key === 'Tab') kbd = true;
+  if (S.mode !== 'seat' || bar.hidden || /^(INPUT|SELECT|TEXTAREA|A)$/.test(e.target.tagName) || e.altKey || document.querySelector('[role=dialog]')) return;
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); move(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+  else if (e.key === 'Enter' && !e.repeat && !(kbd && e.target.tagName === 'BUTTON')) { e.preventDefault(); go(); }
+});
 paint();
 })(window.__SEATS || []);
 }
