@@ -73,6 +73,7 @@ html{overflow-y:scroll}
 #regbar button{touch-action:manipulation} #regbar button:disabled,.sh button:disabled{opacity:.4;cursor:not-allowed}
 #regbar .who{font-size:20px;font-weight:700;white-space:nowrap}
 #regbar .sc{font-size:22px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#regbar .sc.got{font-size:34px;line-height:1.1;color:#ffd84d}   /* 有分數才變黃色大字，方便和考卷對總分（老師 2026-12-24 定案）；不用紅色，紅＝扣分 */
 #regbar .det{flex:1;min-width:0;font-size:13px;color:var(--mute);line-height:1.35}
 #regbar .go{font-size:17px;padding:9px 0;width:176px;flex:none}
 #pickseat{display:none}
@@ -378,7 +379,7 @@ function paintSeat() {
   }).join('') + '</div>';
   main.innerHTML = h;
   var t = touched(s), ab = isAbs(s), L = lost(s);
-  bar.innerHTML = '<div class="wrap"><button id="pickseat" aria-expanded="' + V.seatOpen + '">' + s + ' 號 ▾</button><span class="who">' + s + ' 號</span><span class="sc">' + (ab ? '缺考' : t ? score(s) + ' 分' : '—') + '</span>' +
+  bar.innerHTML = '<div class="wrap"><button id="pickseat" aria-expanded="' + V.seatOpen + '">' + s + ' 號 ▾</button><span class="who">' + s + ' 號</span><span class="sc' + (!ab && t ? ' got' : '') + '">' + (ab ? '缺考' : t ? score(s) + ' 分' : '—') + '</span>' +
     '<span class="det">' + (ab ? '' : L ? '共扣 ' + L + ' 分：' + exam().sections.map(function (x, si) { var n = 0; x.items.forEach(function (it) { n += ded(si + ':' + it[0], s); }); return n ? x.name.split('、')[0] + ' −' + n : ''; }).filter(Boolean).join('　') : t ? '全對，已登記' : '還沒登記') + '</span>' +
     '<button id="undo"' + (hist.length ? '' : ' disabled') + '>↩ 復原</button><button id="abs">' + (ab ? '取消缺考' : '缺考') + '</button>' + (t || ab ? '' : '<button id="skip">先跳過</button>') +
     '<button id="go" class="go on">' + (t || ab ? '下一位 →' : '✓ 全對，下一位') + '</button></div>';
