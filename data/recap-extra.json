@@ -245,8 +245,8 @@
   },
   "economy": {
     "totals": {
-      "supply": 19355,
-      "txCount": 5404,
+      "supply": 19390,
+      "txCount": 5411,
       "spend": 17571
     },
     "weeks": [
@@ -430,7 +430,7 @@
         "week": 17,
         "label": "四上第17週(12/21-12/25)",
         "salary": 1111,
-        "reward": 300,
+        "reward": 335,
         "penalty": 180,
         "interest": 0,
         "spend": 710,
