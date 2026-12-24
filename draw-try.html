@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>線上畫圖題（試用）</title>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261224-1" />
+<link rel="stylesheet" href="assets/css/practice.css?v=20261224-1" />
+</head>
+<body>
+<!-- 老師試用頁：題目是另外編的，不是考卷或相似卷的題目；畫圖與批改和學習報告同一份程式。不連雲端、不存紀錄。 -->
+<main style="max-width:720px;margin:0 auto;padding:24px 16px">
+  <h1 style="font-size:1.6rem">線上畫圖題（試用）</h1>
+  <p>畫圖和批改跟學生看到的一樣，題目是另外編的。這裡的作答不會存進任何紀錄。</p>
+  <div id="go"></div>
+</main>
+<script src="assets/js/practice-draw.js?v=20261224-1"></script>
+<script src="assets/js/practice.js?v=20261224-1"></script>
+<script>
+(function () {
+  try { localStorage.removeItem('cw.prac.v1.try'); } catch (e) {}
+  var P = {
+    id: 'try', subj: '數學', name: '畫圖題試用（4 題）',
+    kp: { T: 50, B: 50 },
+    tags: { T: ['畫三角形', '用三角板畫直角，用直尺量邊長。'], B: ['畫長條圖', '先填刻度，再看統計表畫長條，最後寫圖名。'] },
+    secs: [{ n: '畫三角形', t: ['T', 'T', 'T'] }, { n: '畫長條圖', t: 'BBBBBBBBBB'.split('') }],
+    p: [
+      { k: 'fill', it: [
+        { f: 'geo:330:240:80:O 100 228;T 86 232 A', q: '以A為頂點，畫出∠A為直角、且直角的兩邊分別為3公分、4公分的直角三角形。', a: '∠A是直角，直角的兩邊分別是3公分、4公分' },
+        { f: 'geo:330:170:80:O 100 158;T 86 162 A', q: '以A為頂點，畫出∠A為直角、兩腰分別為2.5公分的等腰直角三角形。', a: '∠A是直角，兩腰都是2.5公分' },
+        { q: '用三角板和直尺，畫出直角的兩邊為2公分、3.5公分的直角三角形。', a: '直角的兩邊分別是2公分、3.5公分的直角三角形' }
+      ] },
+      { k: 'fill', it: [
+        { f: 'grid:數量（本）:30:故事,科學,漫畫,歷史:書籍', tb: [['書籍', '故事', '科學', '漫畫', '歷史'], ['數量（本）', '22', '13', '27', '8']],
+          q: '下表是{_森林圖書角}各種書籍數量統計表。\n請根據統計表畫成長條圖。\n{t}\n{f}',
+          a: '縱軸刻度由下往上10、15、20、25、30；長條畫到故事22、科學13、漫畫27、歷史8；圖名：各種書籍數量' }, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ] }
+    ]
+  };
+  // 長條圖一題 10 格（刻度 5、長條 4、圖名 1），直接組好，不靠答案的頓號數
+  var qs = Practice._t.api.build({ secs: [P.secs[0]], p: [P.p[0]], tags: P.tags, kp: P.kp }), g = P.p[1].it[0];
+  qs.push({ k: 'draw', sec: '畫長條圖', f: g.f, tb: g.tb, t: g.q, ref: g.a, cells: P.secs[1].t.map(function (t, j) { return { i: 3 + j, tag: t, a: '', w: 'txt' }; }) });
+  P._qs = qs;
+  Practice.init({ seat: 'try', code: '', url: '', list: [P] });
+  document.getElementById('go').innerHTML = Practice.entry(P);
+})();
+</script>
+</body>
+</html>
