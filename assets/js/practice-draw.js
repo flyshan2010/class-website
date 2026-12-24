@@ -60,21 +60,27 @@ function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a)
 function txt(p, x, y, t, a) { var e = el('text', Object.assign({ x: x, y: y, 'text-anchor': 'middle', fill: '#2d3436', stroke: 'none', 'font-size': 15 }, a || {}), p); e.textContent = t; return e; }
 
 function mountTri(box, sp, on) {
-  var A = sp.at ? [2.2, 5.6] : null, segs = [], cur = null, drag = null, lock = false, n = ++uid;
-  var T = { ruler: { on: false, p: [.8, .5], r: 0 }, sq: { on: false, p: [3.2, 6.8], r: 0 } };
-  box.innerHTML = '<div class="dt"><button type="button" data-t="ruler" aria-pressed="false">📏 直尺</button><button type="button" data-t="sq" aria-pressed="false">📐 三角板</button><span></span><button type="button" data-u>復原</button><button type="button" data-z>重畫</button></div><div class="dp"></div><p class="mut dh"></p>';
+  var A = sp.at ? [2.2, 5.6] : null, segs = [], cur = null, drag = null, lock = false, n = ++uid, T = null, raf = 0;
+  // 尺規一次只放一個，免得疊在一起。s＝大小（公分，只改工具多長，1 大格永遠是 1 公分）；記住上次的位置與大小
+  var TL = {
+    ruler: { k: 'ruler', p: [1.2, .6], r: 0, s: 7, lo: 4, hi: 9, st: 1, q: [0, 180], h: '把直尺的 0 對準一個點，再沿著尺的上緣畫線。' },
+    sq: { k: 'sq', p: [3.6, 6.4], r: 0, s: 5, lo: 4, hi: 7, st: 1, q: [0, 90, 180, 270], h: '把三角板的直角對準一個點，再沿著兩邊畫線；邊上有刻度可以量長度。' },
+    pro: { k: 'pro', p: [5, 4.6], r: 0, s: 3.2, lo: 2.8, hi: 4, st: .4, q: [0, 180], h: '把量角器的中心點對準頂點，0 度線對準一條邊；再從頂點畫到要的度數。' }
+  };
+  var bt = function (a, t, l) { return '<button type="button" ' + a + (l ? ' aria-label="' + l + '"' : '') + '>' + t + '</button>'; };
+  box.innerHTML = '<div class="dt">' + bt('data-t="ruler" aria-pressed="false"', '📏 直尺') + bt('data-t="sq" aria-pressed="false"', '📐 三角板') + bt('data-t="pro" aria-pressed="false"', '<svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18a10 10 0 0 1 20 0ZM8 18a4 4 0 0 1 8 0"/></svg> 量角器') + '<span></span>' + bt('data-u', '復原') + bt('data-z', '重畫') + '</div>' +
+    '<div class="dt ds" hidden><i>大小</i>' + bt('data-sz="-1"', '－', '工具變小') + bt('data-sz="1"', '＋', '工具變大') + '<i>轉動</i>' + bt('data-tn="-1"', '↺', '向左轉 5 度') + bt('data-tn="1"', '↻', '向右轉 5 度') + '<span></span>' + bt('data-off', '✕ 收起來') + '</div><div class="dp"></div><p class="mut dh"></p>';
   var $ = function (s) { return box.querySelector(s); };
   var svg = el('svg', { viewBox: '0 0 ' + W * U + ' ' + H * U, class: 'dsvg', role: 'img', 'aria-label': '畫圖紙' }, $('.dp'));
   var df = el('defs', {}, svg), cp = el('clipPath', { id: 'lz' + n }, df); el('circle', { cx: 0, cy: 0, r: 46 }, cp);
-  var sc = el('g', { id: 'sc' + n }, svg), ink = el('g', {}, sc), gt = el('g', {}, sc), mk = el('g', {}, sc);
+  var sc = el('g', { id: 'sc' + n }, svg), gt = el('g', {}, sc), ink = el('g', { style: 'pointer-events:none' }, sc), mk = el('g', {}, sc);   // 線畫在尺的上面，才不會被蓋住
   var lens = el('g', { style: 'display:none;pointer-events:none' }, svg);
   var c = function (v) { return (v * U).toFixed(1); };
   function dir(t) { var a = t.r * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }
   function edges() {                                       // 可以靠著畫線的邊：[起點, 方向, 長度]
-    var o = [], d;
-    if (T.sq.on) { d = dir(T.sq); o.push([T.sq.p, d, 6], [T.sq.p, [d[1], -d[0]], 6]); }
-    if (T.ruler.on) { d = dir(T.ruler); o.push([T.ruler.p, d, 8]); }
-    return o;
+    if (!T) return []; var d = dir(T);
+    if (T.k === 'sq') return [[T.p, d, T.s], [T.p, [d[1], -d[0]], T.s]];
+    return T.k === 'pro' ? [[T.p, d, T.s], [T.p, [-d[0], -d[1]], T.s]] : [[T.p, d, T.s]];
   }
   function proj(p, e) { var x = (p[0] - e[0][0]) * e[1][0] + (p[1] - e[0][1]) * e[1][1], y = (p[0] - e[0][0]) * -e[1][1] + (p[1] - e[0][1]) * e[1][0]; return { x: x, y: Math.abs(y), len: e[2] }; }
   function pts() { var o = A ? [A] : []; segs.forEach(function (s) { o.push(s[0], s[1]); }); return o; }
@@ -88,76 +94,108 @@ function mountTri(box, sp, on) {
     });
     return b;
   }
-  function snap(p, from) { return near(p, .32) || (from && onEdge(p, .9, from)) || onEdge(p, .35) || p; }
+  function onArc(p, from) {                                // 從量角器中心畫到圓弧：對齊最近的 1 度
+    if (!T || T.k !== 'pro' || !from || d2(from, T.p) > .06 || Math.abs(d2(p, T.p) - T.s) > .4) return null;
+    var a = Math.round(((T.r - Math.atan2(p[1] - T.p[1], p[0] - T.p[0]) * 180 / Math.PI) % 360 + 360) % 360);
+    if (a > 180) return null; a = (T.r - a) * Math.PI / 180; return [T.p[0] + T.s * Math.cos(a), T.p[1] + T.s * Math.sin(a)];
+  }
+  function snap(p, from) { return near(p, .32) || onArc(p, from) || (from && onEdge(p, T && T.k === 'pro' ? .3 : .9, from)) || onEdge(p, .35) || p; }
   function lim(p) { return [Math.max(.1, Math.min(W - .1, p[0])), Math.max(.1, Math.min(H - .1, p[1]))]; }
   function line(p, s, a) { return el('line', Object.assign({ x1: c(s[0][0]), y1: c(s[0][1]), x2: c(s[1][0]), y2: c(s[1][1]), stroke: '#2d3436', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, a || {}), p); }
   function ruled(g, L, up) {                                // 沿著 x 軸往右的刻度；up＝刻度畫在哪一側
-    for (var i = 0; i <= L * 10; i++) el('line', { x1: i * U / 10, y1: 0, x2: i * U / 10, y2: up * (i % 10 ? i % 5 ? 5 : 9 : 13), stroke: '#24506e', 'stroke-width': i % 10 ? .7 : 1.2 }, g);
+    var a = '', b = ''; for (var i = 0; i <= L * 10; i++) { var s = 'M' + i * U / 10 + ' 0v' + up * (i % 10 ? i % 5 ? 5 : 9 : 13); if (i % 10) a += s; else b += s; }
+    el('path', { d: a, stroke: '#24506e', 'stroke-width': .7, fill: 'none' }, g); el('path', { d: b, stroke: '#24506e', 'stroke-width': 1.3, fill: 'none' }, g);
   }
-  function knob(g, x, y, t, r) { var k = el('g', { 'data-r': t, style: 'cursor:grab' }, g); el('circle', { cx: x, cy: y, r: 20, fill: 'transparent' }, k); el('circle', { cx: x, cy: y, r: r, fill: '#1F5FA8' }, k); txt(k, x, y + 5, '⟳', { fill: '#fff', 'font-size': 14 }); }
+  var IC = { r: 'M5.500-3.200A6.300 6.300 0 1 0 6.300 1M6.600-7.500V-2.700H1.800', s: 'M-5.500 5.500L5.500-5.500M0-5.500H5.500V0M-5.500 0V5.500H0', x: 'M-4.800-4.800L4.800 4.800M4.800-4.800L-4.800 4.800' };
+  function knob(g, x, y, k) { var b = el('g', { 'data-kn': k, transform: 'translate(' + x + ' ' + y + ')', style: 'cursor:' + (k === 'x' ? 'pointer' : 'grab') }, g); el('circle', { r: 21, fill: 'transparent' }, b); el('circle', { r: 13, fill: k === 'x' ? '#B03A2E' : '#1F5FA8' }, b); el('path', { d: IC[k], fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, b); }
+  function build() {                                       // 換工具或改大小才重畫；移動、轉動只改位置，拖起來才順
+    gt.textContent = ''; box.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', !!T && T.k === b.dataset.t); });
+    $('.ds').hidden = !T || lock; if (!T || lock) return;
+    var L = T.s * U, i, a, x, y, v, t1 = '', t2 = '', blue = { fill: '#24506e' }, at = function (d, r) { d *= Math.PI / 180; return [r * Math.cos(d), -r * Math.sin(d)]; };
+    if (T.k === 'ruler') {
+      el('rect', { x: -10, y: 0, width: L + 20, height: 62, rx: 5, fill: '#bfe3f7', 'fill-opacity': .6, stroke: '#3b7ea6', 'data-g': 1 }, gt);
+      ruled(gt, T.s, 1); for (i = 0; i <= T.s; i++) txt(gt, i * U, 26, i, Object.assign({ 'font-size': 12 }, blue));
+      knob(gt, L * .2, 45, 'x'); knob(gt, L * .5, 45, 'r'); knob(gt, L * .8, 45, 's');
+    } else if (T.k === 'sq') {
+      el('path', { d: 'M0 0H' + L + 'L0 ' + -L + 'Z', fill: '#ffd98a', 'fill-opacity': .5, stroke: '#b07a10', 'data-g': 1 }, gt);
+      ruled(gt, T.s, -1); v = el('g', { transform: 'rotate(-90)' }, gt); ruled(v, T.s, 1);
+      for (i = 1; i < T.s; i++) { txt(gt, i * U, -17, i, Object.assign({ 'font-size': 12 }, blue)); txt(gt, 21, -i * U + 4, i, Object.assign({ 'font-size': 12 }, blue)); }
+      el('path', { d: 'M12 0V-12H0', fill: 'none', stroke: '#b07a10', 'stroke-width': 1.6 }, gt);
+      a = Math.max(46, L * .24); knob(gt, a, -a, 'r'); knob(gt, a, -a - 44, 'x'); knob(gt, a + 44, -a, 's');
+    } else {
+      el('path', { d: 'M' + -L + ' 0A' + L + ' ' + L + ' 0 0 1 ' + L + ' 0Z', fill: '#c9efd9', 'fill-opacity': .55, stroke: '#2f7d57', 'data-g': 1 }, gt);
+      for (i = 0; i <= 180; i++) { x = at(i, L); y = at(i, L - (i % 10 ? i % 5 ? 5 : 8 : 11)); a = 'M' + x[0].toFixed(2) + ' ' + x[1].toFixed(2) + 'L' + y[0].toFixed(2) + ' ' + y[1].toFixed(2); if (i % 10) t1 += a; else t2 += a; }
+      el('path', { d: t1, stroke: '#1d5a3d', 'stroke-width': .6 }, gt); el('path', { d: t2, stroke: '#1d5a3d', 'stroke-width': 1.3 }, gt);
+      for (i = 0; i <= 180; i += 10) [[L - 19, i, 10], [L - 34, 180 - i, 8.5]].forEach(function (z, j) {   // 外圈從右邊 0 度起，內圈從左邊 0 度起
+        var q = at(i, z[0]); txt(gt, 0, 0, z[1], { 'font-size': z[2], fill: j ? '#9a4a12' : '#1d4a34', 'font-weight': i % 90 ? 400 : 700, transform: i % 180 ? 'translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ') rotate(' + (90 - i) + ') translate(0 3)' : 'translate(' + q[0].toFixed(1) + ' -3)' });
+      });
+      el('path', { d: 'M' + -L + ' 0H' + L + 'M0 0V' + (45 - L), stroke: '#2f7d57', 'stroke-width': .9, 'stroke-dasharray': '3 3', fill: 'none' }, gt); el('path', { d: 'M-7 0H7M0 0V-9', stroke: '#c0392b', 'stroke-width': 2 }, gt);
+      knob(gt, -38, -24, 'x'); knob(gt, 0, -52, 'r'); knob(gt, 38, -24, 's');
+    }
+    gt.querySelectorAll('text,path:not([data-g])').forEach(function (e) { if (!e.closest('[data-kn]')) e.style.pointerEvents = 'none'; });
+    place();
+  }
+  function place() { if (T) gt.setAttribute('transform', 'translate(' + c(T.p[0]) + ' ' + c(T.p[1]) + ') rotate(' + T.r.toFixed(2) + ')'); }
   function draw() {
-    var i, g, h, v, L = 6 * U;
-    ink.textContent = ''; gt.textContent = '';
+    ink.textContent = '';
     if (A) { el('circle', { cx: c(A[0]), cy: c(A[1]), r: 4.5, fill: '#2d3436' }, ink); txt(ink, A[0] * U - 15, A[1] * U + 20, 'A', { 'font-size': 18, 'font-weight': 700 }); }
     segs.concat(cur ? [cur] : []).forEach(function (s) { line(ink, s); [0, 1].forEach(function (i) { el('circle', { cx: c(s[i][0]), cy: c(s[i][1]), r: 3, fill: '#2d3436' }, ink); }); });
-    if (lock) return;
-    if (T.sq.on) {
-      g = el('g', { transform: 'translate(' + c(T.sq.p[0]) + ' ' + c(T.sq.p[1]) + ') rotate(' + T.sq.r + ')' }, gt);
-      el('path', { d: 'M0 0H' + L + 'L0 ' + -L + 'ZM44 -44V' + (150 - L) + 'L' + (L - 150) + ' -44Z', fill: '#ffd98a', 'fill-opacity': .5, stroke: '#b07a10', 'stroke-width': 1, 'fill-rule': 'evenodd', 'data-g': 'sq' }, g);
-      ruled(g, 6, -1); v = el('g', { transform: 'rotate(-90)' }, g); ruled(v, 6, 1);
-      for (i = 1; i < 6; i++) { txt(g, i * U, -17, i, { 'font-size': 12, fill: '#24506e' }); txt(g, 21, -i * U + 4, i, { 'font-size': 12, fill: '#24506e' }); }
-      el('path', { d: 'M12 0V-12H0', fill: 'none', stroke: '#b07a10', 'stroke-width': 1.4 }, g); knob(g, L / 2 - 18, -L / 2 + 18, 'sq', 14);
-    }
-    if (T.ruler.on) {
-      h = el('g', { transform: 'translate(' + c(T.ruler.p[0]) + ' ' + c(T.ruler.p[1]) + ') rotate(' + T.ruler.r + ')' }, gt);
-      el('rect', { x: -10, y: 0, width: 8 * U + 20, height: 46, rx: 4, fill: '#bfe3f7', 'fill-opacity': .62, stroke: '#3b7ea6', 'stroke-width': 1, 'data-g': 'ruler' }, h);
-      ruled(h, 8, 1); for (i = 0; i <= 8; i++) txt(h, i * U, 26, i, { 'font-size': 12, fill: '#24506e' }); knob(h, 7.5 * U, 32, 'ruler', 12);
-    }
-    gt.querySelectorAll('text,line').forEach(function (e) { e.style.pointerEvents = 'none'; });
   }
   function hint(t) { $('.dh').textContent = t; }
   function at(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
   function zoom(p) {                                       // 放大鏡：手指會遮住刻度
-    if (!p) { lens.style.display = 'none'; return; }
+    if (!p) { lens.style.display = 'none'; lens.textContent = ''; return; }
     lens.style.display = ''; lens.textContent = '';
     var X = p[0] < W / 2 && p[1] < 3.6 ? W * U - 54 : 54, z = el('g', { transform: 'translate(' + X + ' 54)' }, lens);
     el('circle', { r: 48, fill: '#fff', stroke: '#1F5FA8', 'stroke-width': 3 }, z);
     el('use', { href: '#sc' + n, transform: 'scale(2.2) translate(' + -p[0] * U + ' ' + -p[1] * U + ')' }, el('g', { 'clip-path': 'url(#lz' + n + ')' }, z));
   }
-  function align(t, tight) {                               // 靠近已有的線或水平就對齊；直尺不會自動轉成直角
-    var q = t === T.sq ? [0, 90, 180, 270] : [0, 180], c0 = q.slice(), i, d;
+  function align(t, tight) {                               // 靠近已有的線或水平就對齊；直尺和量角器不會自動轉成直角
+    var c0 = t.q.slice(), i, d;
     segs.forEach(function (s) {
       var l = d2(s[0], s[1]); if (proj(t.p, [s[0], [(s[1][0] - s[0][0]) / l, (s[1][1] - s[0][1]) / l], 9]).y > .3) return;
-      var a = Math.atan2(s[1][1] - s[0][1], s[1][0] - s[0][0]) * 180 / Math.PI; q.forEach(function (z) { c0.unshift(a + z); });
+      var a = Math.atan2(s[1][1] - s[0][1], s[1][0] - s[0][0]) * 180 / Math.PI; t.q.forEach(function (z) { c0.unshift(a + z); });
     });
     for (i = 0; i < c0.length; i++) { d = ((t.r - c0[i]) % 360 + 540) % 360 - 180; if (Math.abs(d) < tight) { t.r = c0[i]; return; } }
   }
+  function use(k) { if (lock) return; T = k && !(T && T.k === k) ? TL[k] : null; drag = cur = null; zoom(); hint(T ? T.h : '工具收起來了，要用再點上面的按鈕。'); build(); draw(); }
+  function size(v) { v = Math.max(T.lo, Math.min(T.hi, +(T.lo + Math.round((v - T.lo) / T.st) * T.st).toFixed(1))); if (v !== T.s) { T.s = v; build(); } }
   svg.addEventListener('touchstart', function (e) { if (!lock) e.preventDefault(); }, { passive: false });
   svg.onpointerdown = function (e) {
     if (lock || drag) return; e.preventDefault();
-    var p = at(e), k = e.target.closest('[data-r]'), g = e.target.closest('[data-g]'), t;
+    var p = at(e), k = e.target.closest('[data-kn]'), g = e.target.closest('[data-g]');
     try { svg.setPointerCapture(e.pointerId); } catch (x) {}
-    if (k && !near(p, .2)) { t = T[k.getAttribute('data-r')]; drag = { rot: Math.atan2(p[1] - t.p[1], p[0] - t.p[0]) * 180 / Math.PI - t.r, t: t }; }
-    else if (g && !near(p, .32) && !onEdge(p, .22)) { t = T[g.getAttribute('data-g')]; drag = { t: t, off: [p[0] - t.p[0], p[1] - t.p[1]] }; }
+    if (k) { k = k.getAttribute('data-kn'); drag = k === 'x' ? { off: [p[0] - T.p[0], p[1] - T.p[1]], x: p } : k === 'r' ? { rot: Math.atan2(p[1] - T.p[1], p[0] - T.p[0]) * 180 / Math.PI - T.r } : { sz: T.s, a: p }; }
+    else if (g && !near(p, .32) && !onEdge(p, .2)) drag = { off: [p[0] - T.p[0], p[1] - T.p[1]] };
     else { p = snap(p); drag = { line: 1 }; cur = [p, p]; draw(); zoom(p); }
     drag.id = e.pointerId;
   };
-  svg.onpointermove = function (e) {
-    if (!drag || e.pointerId !== drag.id) return; var p = at(e), s;
-    if (drag.line) { cur = [cur[0], snap(lim(p), cur[0])]; zoom(cur[1]); }
-    else if (drag.off) { p = lim([p[0] - drag.off[0], p[1] - drag.off[1]]); s = near(p, .35); drag.t.p = s || p; if (s) align(drag.t, 12); }
-    else { drag.t.r = Math.atan2(p[1] - drag.t.p[1], p[0] - drag.t.p[0]) * 180 / Math.PI - drag.rot; align(drag.t, 5); }
-    draw();
+  function move(p) {
+    var s, d, x, y;
+    if (drag.x) { if (d2(drag.x, p) < .25) return; drag.x = null; }   // 按 ✕ 才收起；按著拖就是移動
+    if (drag.line) { cur = [cur[0], snap(lim(p), cur[0])]; draw(); zoom(cur[1]); }
+    else if (drag.off) { p = lim([p[0] - drag.off[0], p[1] - drag.off[1]]); s = near(p, .4); T.p = s || p; if (s) align(T, 12); place(); }
+    else if (drag.a) { d = dir(T); x = (p[0] - drag.a[0]) * d[0] + (p[1] - drag.a[1]) * d[1]; y = (p[0] - drag.a[0]) * d[1] - (p[1] - drag.a[1]) * d[0]; size(drag.sz + (T.k === 'ruler' ? x : x + y)); }
+    else { T.r = Math.atan2(p[1] - T.p[1], p[0] - T.p[0]) * 180 / Math.PI - drag.rot; align(T, 4); place(); }
+  }
+  svg.onpointermove = function (e) {                       // 一個畫面只更新一次
+    if (!drag || e.pointerId !== drag.id) return; drag.to = at(e);
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; if (drag && drag.to) { var p = drag.to; drag.to = null; move(p); } });
   };
   svg.onpointerup = svg.onpointercancel = function (e) {
     if (!drag || e.pointerId !== drag.id) return;
+    if (drag.to) move(drag.to);
+    if (drag.x && e.type === 'pointerup') return use(null);
     if (drag.line && e.type === 'pointerup' && d2(cur[0], cur[1]) > .4) { segs.push(cur); on(); }
     cur = drag = null; zoom(); draw();
   };
-  box.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { if (lock) return; var t = T[b.dataset.t]; t.on = !t.on; b.setAttribute('aria-pressed', t.on); hint('按住尺的中間可以移動，按住藍色圓點可以轉動。沿著尺的邊畫，線就會直。'); draw(); }; });
+  box.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { use(b.dataset.t); }; });
+  box.querySelectorAll('[data-sz]').forEach(function (b) { b.onclick = function () { if (T && !lock) size(T.s + b.dataset.sz * T.st); }; });
+  box.querySelectorAll('[data-tn]').forEach(function (b) { b.onclick = function () { if (!T || lock) return; var v = +b.dataset.tn; T.r = v > 0 ? Math.floor(T.r / 5 + 1.001) * 5 : Math.ceil(T.r / 5 - 1.001) * 5; place(); }; });
+  $('[data-off]').onclick = function () { use(null); };
   $('[data-u]').onclick = function () { if (!lock) { segs.pop(); on(); draw(); } };
   $('[data-z]').onclick = function () { if (!lock) { segs = []; on(); draw(); } };
-  hint('先拿出直尺和三角板。這裡的 1 公分，就是直尺上的 1 大格。'); draw();
+  hint('先點一個工具。這裡的 1 公分，就是直尺上的 1 大格。'); build(); draw();
   function mark(r) {
     var ok = '#047857', no = '#B03A2E', v = r && r.okA ? r.p : A || [2.2, 5.6], L = sp.legs.slice().sort(function (a, b) { return a - b; }), u = [1, 0], w, l;
     if (!r || !r.ok) {                                     // 正確圖形用虛線疊上去；直角頂點與第一條邊的方向照學生畫的
@@ -183,7 +221,7 @@ function mountTri(box, sp, on) {
     grade: function (give) {
       var r = gradeTri(segs, sp, A), y;
       if (!r && !give) return { warn: segs.length < 3 ? '還沒畫完：要有三條邊，圍成一個三角形。' : '三條邊的端點要接在一起，圍成一個三角形。' };
-      lock = true; box.querySelectorAll('.dt button').forEach(function (b) { b.disabled = true; }); hint(''); draw(); mark(r);
+      lock = true; box.querySelectorAll('.dt button').forEach(function (b) { b.disabled = true; }); hint(''); build(); draw(); mark(r);
       y = r ? sayTri(r, sp) : { good: [], bad: ['這題沒有畫完'] };
       return { mk: [!!(r && r.ok)], mine: [r ? '兩邊 ' + r1(r.len[0]) + '、' + r1(r.len[1]) + ' 公分，夾角 ' + Math.round(r.ang) + ' 度' : '沒有畫完'], good: y.good, bad: y.bad };
     }
