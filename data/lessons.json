@@ -3677,6 +3677,38 @@
     }
   },
   {
+    "title": "國L1-1 稻間鴨 第一節 字詞語詞及大意",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "生字：十三個生字分四家族（苗禾穗／雄赳昂巡／呷甲喚／豐季燦）",
+      "部件辨字：「甲」不出頭、「申」出頭（呷鴨押／伸神）",
+      "形近字：喚換煥、昂仰迎、苗描笛、季秀委",
+      "疊字語詞：雄赳赳、氣昂昂、金燦燦",
+      "課文結構與大意：耕種背景 → 經過 → 結果"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L1-2～1-4 同屬第一課，原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/3.review.html"
+    }
+  },
+  {
     "title": "成語補充 成語51～75 看圖記成語",
     "subject": "國語",
     "grade": "四上",
