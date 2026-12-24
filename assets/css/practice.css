@@ -139,6 +139,14 @@ body.prac-open{overflow:hidden}
 .prac .fb ul{margin:4px 0 0 1.2em}
 .prac .fb li.g{color:var(--ok)}
 @media(max-width:520px){.prac .dt{gap:6px}.prac .dt button{padding:2px 10px}.prac .dbar input{height:30px}}
+/* 尺規工具：控制列與圖示 */
+.prac .dt[hidden]{display:none}
+.prac .dt .pi{width:1.3em;height:1.3em;vertical-align:-.25em}
+.prac .ds{align-items:center;background:var(--l);border-radius:12px;padding:6px 10px}
+.prac .ds i{font-style:normal;font-size:.9em;font-weight:700}
+.prac .ds [data-sz],.prac .ds [data-tn]{min-width:52px;padding:2px 10px;font-size:1.15em;font-weight:700}
+.prac .ds [data-off]{color:#B03A2E;border-color:#B03A2E;font-weight:700}
+@media(max-width:520px){.prac .ds{gap:4px;padding:6px}.prac .ds i{font-size:.78em}.prac .ds [data-sz],.prac .ds [data-tn]{min-width:40px;padding:2px 4px}.prac .ds [data-off]{padding:2px 8px;font-size:.85em}}
 /* 學習報告裡的入口 */
 .prac-card{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border:2px solid var(--c);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff}
 .prac-card>div{flex:1 1 14em}
