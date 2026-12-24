@@ -279,7 +279,7 @@
     "date": "2026-12-21",
     "dateEnd": "2026-12-24",
     "dateAuto": true,
-    "note": "期末複習 W17（12/21–12/24）4 節，第 1 輪（L7–L12 字詞語詞與成語）。老師 2026-08-30 裁示：納入統整三的字詞規則；前測由 20 題調成 16 題（選擇12＋填答4）。切法為【部首推義＋字族橫切＋破音字＋成語情境】；網頁與紙本為平行題本，撞題檢查 0 處（初版 7 處真撞題已逐題改寫）。實測：1600×900 全頁最高 850（drag-match 頁初版 1025，zones 改二欄後降到 785）；四寬度 RWD 無橫向捲動；逐步揭露三項通過；字級全頁 ≥24px；drag-match 點選作答實測三個 chip 皆判對。紙本：六合一×2（0.前測 20 分鐘 12＋5＋2／4.評量 40 分鐘 15＋5＋2）＋差異化三份（基礎 10／進階 8／挑戰 5）＋3a.錯字清單_逐生（搭配教學頁收尾的「做出自己的錯字清單」，第三輪衝刺會拿出來重考），存 Drive 正本，未進公開 repo。",
+    "note": "期末複習 W17（12/21–12/24）4 節，第 1 輪（L7–L12 字詞語詞與成語）。老師 2026-08-30 裁示：納入統整三的字詞規則；前測由 20 題調成 16 題（選擇12＋填答4）。切法為【部首推義＋字族橫切＋破音字＋成語情境】；網頁與紙本為平行題本，撞題檢查 0 處（初版 7 處真撞題已逐題改寫）。實測：1600×900 全頁最高 850（drag-match 頁初版 1025，zones 改二欄後降到 785）；四寬度 RWD 無橫向捲動；逐步揭露三項通過；字級全頁 ≥24px；drag-match 點選作答實測三個 chip 皆判對。紙本：六合一×2（0.前測 20 分鐘 12＋5＋2／4.評量 40 分鐘 15＋5＋2）＋差異化三份（基礎 10／進階 8／挑戰 5）＋3a.錯字清單_逐生（搭配教學頁收尾的「做出自己的錯字清單」，第三輪衝刺會拿出來重考），存 Drive 正本，未進公開 repo。2026-12-24 加總結影片：1.teach 第 26 頁（重點總結前），影片名「國R2-1期末總複習第1輪總結影片」，82 秒，YouTube 不公開 https://youtu.be/4xMe4Zwpizo ；看不到影片時展開旁白稿；Drive 序號 1a，檔名同影片名；lessons 0e25b3f。",
     "links": {
       "material": "",
       "pretest": "https://flyshan2010.github.io/lessons/4上-國語-國R2-1-期末總複習第1輪/0.pretest.html",
@@ -3734,6 +3734,75 @@
       "differentiated": "",
       "exam": "",
       "review": ""
+    }
+  },
+  {
+    "title": "社P4 期末相似題總複習｜單元三、四",
+    "subject": "社會",
+    "grade": "四上",
+    "version": "康軒",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "範圍單元三、四，共 7 個重點：信仰與生活、老街、生活作息與曆法、原住民族的祭典、漢人的節慶、現代的節日、短文與開放題"
+    ],
+    "date": "2026-12-24",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "44 頁，一頁只做一件事。自編相似題，無個資。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-社會-社P4-期末相似題總複習/3.review.html"
+    }
+  },
+  {
+    "title": "國P4 期末相似題總複習｜L7～L12",
+    "subject": "國語",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "範圍第 7～12 課，共 8 個重點：字音字形、改錯字、語詞與成語、字義、詞性與部首、修辭與句意、課文理解、短語和造句、短文閱讀"
+    ],
+    "date": "2026-12-24",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "49 頁，一頁只做一件事。自編相似題，無個資。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-國語-國P4-期末相似題總複習/3.review.html"
+    }
+  },
+  {
+    "title": "數P5 期末相似題總複習｜L6～L10",
+    "subject": "數學",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "範圍第 6～10 單元，共 7 個重點：小數的位值與大小、小數的加減、除法、三角形、全等圖形、兩步驟算式與括號、折線圖和長條圖"
+    ],
+    "date": "2026-12-24",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "47 頁，一頁只做一件事。自編相似題，無個資，答案程式驗算。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-數學-數P5-期末相似題總複習/3.review.html"
     }
   },
   {
