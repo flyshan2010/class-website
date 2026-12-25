@@ -21,7 +21,7 @@
     "date": "2027-01-08",
     "dateEnd": "2027-01-11",
     "dateAuto": true,
-    "note": "期末複習 W19（1/04–1/08）＋W20 的 1/11，共 5 節；第 4 輪（重點衝刺，模擬卷比照定期評量配分）。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；quiz 正解逐題檢查 0 異常；五頁線上 HTTP 200。撞題：依 U35 數學判準逐題比數值，同資料夾與前三輪均 0 處（改掉 2 題）。紙本：六合一×3（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答／4b.錯題回鍋卷 20 分鐘（1/11））＋差異化三份，存 Drive 正本，未進公開 repo。",
+    "note": "期末複習 W19（1/04–1/08）＋W20 的 1/11，共 5 節；第 4 輪（重點衝刺，模擬卷比照定期評量配分）。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；quiz 正解逐題檢查 0 異常；五頁線上 HTTP 200。撞題：依 U35 數學判準逐題比數值，同資料夾與前三輪均 0 處（改掉 2 題）。紙本：六合一×3（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答／4b.錯題回鍋卷 20 分鐘（1/11））＋差異化三份，存 Drive 正本，未進公開 repo。 2026-12-25 加總結影片：1.teach 第 55 頁（重點總結前），影片名「數R2-4期末總複習第4輪總結影片」，98 秒，YouTube 不公開 https://youtu.be/kTUX5tC0Qhc",
     "links": {
       "material": "",
       "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-4-期末總複習第4輪/0.pretest.html",
@@ -3674,6 +3674,102 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/3.review.html"
+    }
+  },
+  {
+    "title": "國L1-3 稻間鴨 第三節 形式深究",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "圖像詩：用字、顏色、位置畫出稻田",
+      "類疊：疊字與類字，動作更活潑",
+      "動作句型：（）過來，（）過去；（）呀（），（）呀（）",
+      "雙關、擬人、感嘆：換個說法",
+      "順敘：照稻子長大的順序寫"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L1-1、1-2、1-4 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-3 無條件進入法",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "無條件進入法：指定位數後面不是全部為 0，就進 1",
+      "取概數到千位、百位：只用千元鈔、百元鈔付錢",
+      "剛好整千、整百：後面全部是 0，不用進 1",
+      "最少要買幾盒才夠：有剩下的，再多 1 盒",
+      "和無條件捨去法對照：同一個數，概數不同"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件捨去法只在教學頁對照，評量不考；四捨五入法（1-4）本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/3.review.html"
+    }
+  },
+  {
+    "title": "社1-3 家鄉的服務業",
+    "subject": "社會",
+    "grade": "四下",
+    "version": "康軒",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "服務業的意義：提供服務，滿足食衣住行育樂的需求",
+      "四種服務人員：火車司機、便利商店店員、記者、銀行行員",
+      "服務方式大不同：依需求選擇、科技帶來的新服務",
+      "新興職業：網路媒體、線上教學、寵物相關職業",
+      "小小探究家：用流程圖看鉛筆怎麼來、各行各業分工"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "臺南在地例子 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/18nbkgvqSAk_8wMPTsKhQSYWR-KJmA3wk/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/3.review.html"
     }
   },
   {
