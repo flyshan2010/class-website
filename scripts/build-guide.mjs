@@ -13,7 +13,7 @@
  *   <!-- no-web:start -->  …  <!-- no-web:end -->
  *
  * 支援的 Markdown 子集（手冊實際只用到這些）：標題 #/##/###、表格、引言 >、
- * 有序／無序清單（含縮排續行）、**粗體**、水平線、段落、裸網址。
+ * 有序／無序清單（項目底下可縮排放續行、子清單、表格、段落，編號不中斷）、**粗體**、水平線、段落、裸網址。
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -26,79 +26,96 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
 // 行內語法：先 escape 再套粗體與連結，避免把使用者內容當成標記
+// 網址遇到 < 就停：粗體先轉成 <strong>，不停會把 </strong> 和後面的文字吃進連結
 const inline = s => esc(s)
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-  .replace(/(https?:\/\/[^\s，。）)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  .replace(/(https?:\/\/[^\s<，。、；（）)「」]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 
 const md = await readFile(SRC, "utf8");
 
 // 抽掉維護者專用段落
 const body = md.replace(/<!--\s*no-web:start\s*-->[\s\S]*?<!--\s*no-web:end\s*-->\n?/g, "");
-const lines = body.split("\n");
+const indentOf = l => l.match(/^\s*/)[0].length;
+const isItem = l => /^\s*(-|\d+\.)\s+/.test(l);
 
-const sections = [];   // { title, html[] }
-let cur = null;        // 目前 section
-const push = h => { if (!cur) sections.push(cur = { title: "", html: [] }); cur.html.push(h); };
+// 把一段 Markdown 行轉成區塊 HTML 陣列；清單項目的內容會遞迴呼叫自己
+function blocks(lines) {
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const raw = lines[i];
+    const line = raw.trim();
 
-let i = 0;
-while (i < lines.length) {
-  const raw = lines[i];
-  const line = raw.trim();
+    if (!line || /^-{3,}$/.test(line)) { i++; continue; }
 
-  if (!line || /^-{3,}$/.test(line)) { i++; continue; }
+    if (line.startsWith("### ")) { out.push(`<h3>${inline(line.slice(4).trim())}</h3>`); i++; continue; }
 
-  if (line.startsWith("# ")) { i++; continue; }  // H1＝頁面標題，由版型負責
-
-  if (line.startsWith("## ")) {
-    sections.push(cur = { title: line.slice(3).trim(), html: [] });
-    i++; continue;
-  }
-
-  if (line.startsWith("### ")) { push(`<h3>${inline(line.slice(4).trim())}</h3>`); i++; continue; }
-
-  // 表格：本行以 | 開頭，且下一行是分隔列
-  if (line.startsWith("|") && /^\|[\s:|-]+\|$/.test((lines[i + 1] ?? "").trim())) {
-    const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
-    const head = cells(line);
-    i += 2;
-    const rows = [];
-    while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(cells(lines[i++]));
-    push(`<div class="guide-table-wrap"><table class="guide-table">
+    // 表格：本行以 | 開頭，且下一行是分隔列
+    if (line.startsWith("|") && /^\|[\s:|-]+\|$/.test((lines[i + 1] ?? "").trim())) {
+      const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const head = cells(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(cells(lines[i++]));
+      out.push(`<div class="guide-table-wrap"><table class="guide-table">
 <thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join("")}</tr></thead>
 <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("\n")}</tbody>
 </table></div>`);
-    continue;
-  }
-
-  // 引言
-  if (line.startsWith(">")) {
-    const buf = [];
-    while (i < lines.length && lines[i].trim().startsWith(">")) buf.push(lines[i++].trim().replace(/^>\s?/, ""));
-    push(`<blockquote class="guide-note">${buf.map(inline).join("<br />")}</blockquote>`);
-    continue;
-  }
-
-  // 清單（有序／無序）；縮排續行併入前一項
-  const isItem = l => /^(-\s+|\d+\.\s+)/.test(l.trim());
-  if (isItem(raw)) {
-    const ordered = /^\d+\.\s+/.test(line);
-    const items = [];
-    while (i < lines.length) {
-      const l = lines[i];
-      if (isItem(l)) { items.push(l.trim().replace(/^(-\s+|\d+\.\s+)/, "")); i++; continue; }
-      if (l.trim() && /^\s+\S/.test(l) && items.length) { items[items.length - 1] += " " + l.trim(); i++; continue; }
-      break;
+      continue;
     }
-    const tag = ordered ? "ol" : "ul";
-    push(`<${tag} class="guide-list">${items.map(t => `<li>${inline(t)}</li>`).join("")}</${tag}>`);
-    continue;
-  }
 
-  // 一般段落（連續非空行併成一段）
-  const buf = [];
-  while (i < lines.length && lines[i].trim() && !/^(#|>|\||-\s|\d+\.\s|-{3,})/.test(lines[i].trim())) buf.push(lines[i++].trim());
-  push(`<p>${buf.map(inline).join(" ")}</p>`);
+    // 引言
+    if (line.startsWith(">")) {
+      const buf = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) buf.push(lines[i++].trim().replace(/^>\s?/, ""));
+      out.push(`<blockquote class="guide-note">${buf.map(inline).join("<br />")}</blockquote>`);
+      continue;
+    }
+
+    // 清單：比項目符號縮排更深的行（含隔著空行的表格、段落）都屬於該項目
+    if (isItem(raw)) {
+      const base = indentOf(raw);
+      const ordered = /^\d/.test(line);
+      const start = ordered ? parseInt(line, 10) : 1;
+      const items = [];
+      while (i < lines.length) {
+        const l = lines[i];
+        if (!l.trim()) {
+          let j = i;
+          while (j < lines.length && !lines[j].trim()) j++;
+          if (j < lines.length && indentOf(lines[j]) > base) { items.at(-1).push(""); i = j; continue; }
+          // 空行後接同一種清單的下一項：仍是同一份清單
+          if (j < lines.length && isItem(lines[j]) && indentOf(lines[j]) === base && /^\s*\d/.test(lines[j]) === ordered) { i = j; continue; }
+          break;
+        }
+        if (indentOf(l) > base) { items.at(-1).push(l); i++; continue; }
+        if (isItem(l) && /^\s*\d/.test(l) === ordered) { items.push([l.trim().replace(/^(-|\d+\.)\s+/, "")]); i++; continue; }
+        break;
+      }
+      const tag = ordered ? "ol" : "ul";
+      const attr = start !== 1 ? ` start="${start}"` : "";
+      // 項目開頭那段文字不包 <p>，維持緊湊
+      const li = items.map(it => `<li>${blocks(it).join("").replace(/^<p>([\s\S]*?)<\/p>/, "$1")}</li>`).join("");
+      out.push(`<${tag} class="guide-list"${attr}>${li}</${tag}>`);
+      continue;
+    }
+
+    // 一般段落（連續非空行併成一段）
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^(#|>|\||-\s|\d+\.\s|-{3,})/.test(lines[i].trim())) buf.push(lines[i++].trim());
+    if (!buf.length) throw new Error(`看不懂這一行，請改寫手冊或補支援：${line}`);
+    out.push(`<p>${inline(buf.join(" "))}</p>`);
+  }
+  return out;
 }
+
+// 依 ## 切章節；H1＝頁面標題，由版型負責，不輸出
+const raws = [{ title: "", lines: [] }];
+for (const l of body.split("\n")) {
+  if (l.startsWith("## ")) raws.push({ title: l.slice(3).trim(), lines: [] });
+  else if (!l.startsWith("# ")) raws.at(-1).lines.push(l);
+}
+const sections = raws.map(r => ({ title: r.title, html: blocks(r.lines) }));
 
 const withTitle = sections.filter(s => s.title);
 const nav = withTitle.map((s, n) => `<a href="#g${n + 1}">${inline(s.title)}</a>`).join("");
