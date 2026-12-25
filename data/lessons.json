@@ -85,7 +85,7 @@
     "date": "2027-01-04",
     "dateEnd": "2027-01-07",
     "dateAuto": true,
-    "note": "期末複習 W18（12/28、12/30–12/31）3 節，第 3 輪（綜合模擬與訂正）。本輪不重講觀念，只處理「最常錯的那一步」，並加入跨單元多步驟題。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；65 題 quiz 正解逐題檢查一致；五頁線上 HTTP 200。撞題：依 U35 數學判準（同題型不同數字不算撞）逐題比數值與答案，真撞題 6 處已改掉 4 題，餘 2 處為無數字題幹的假陽性（選項與答案均不同）。紙本：六合一×2（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答）＋差異化三份（基礎 6／進階 6／挑戰 5），存 Drive 正本，未進公開 repo。",
+    "note": "期末複習 W18（12/28、12/30–12/31）3 節，第 3 輪（綜合模擬與訂正）。本輪不重講觀念，只處理「最常錯的那一步」，並加入跨單元多步驟題。實測：1600×900 投影三份最高 810px（teach 810／practice 807／review 810）無溢出；逐步揭露三項通過；65 題 quiz 正解逐題檢查一致；五頁線上 HTTP 200。撞題：依 U35 數學判準（同題型不同數字不算撞）逐題比數值與答案，真撞題 6 處已改掉 4 題，餘 2 處為無數字題幹的假陽性（選項與答案均不同）。紙本：六合一×2（0.前測 20 分鐘 10 選 4 填／4.評量 40 分鐘 15 選 5 填 2 問答）＋差異化三份（基礎 6／進階 6／挑戰 5），存 Drive 正本，未進公開 repo。 2026-12-25 加總結影片：1.teach 第 66 頁（重點總結前），影片名「數R2-3期末總複習第3輪總結影片」，98 秒，YouTube 不公開 https://youtu.be/NncwUyLhykc",
     "links": {
       "material": "",
       "pretest": "https://flyshan2010.github.io/lessons/4上-數學-數R2-3-期末總複習第3輪/0.pretest.html",
@@ -3674,6 +3674,102 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/3.review.html"
+    }
+  },
+  {
+    "title": "國L1-2 稻間鴨 第二節 內容理解",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "閱讀三步驟：找一找、想一想、說一說",
+      "線索推論：小農夫＝鴨子、小祕密＝剛冒出的稻穗",
+      "兩種叫聲：呷呷呷（吃害蟲）、甲甲甲（最好的稻禾）",
+      "稻子長大與鴨子走動：苗 → 禾 → 稻 → 穗",
+      "主旨：人和大自然互相幫忙，和諧共處"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L1-1、1-3、1-4 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/3.review.html"
+    }
+  },
+  {
+    "title": "社1-2 家鄉的工業",
+    "subject": "社會",
+    "grade": "四下",
+    "version": "康軒",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "工業的意義：把原料加工，做成產品",
+      "工廠怎麼生產：牛奶、襪子、自行車、電子工廠與生產線分工",
+      "早期和現在：從手工到機器、遠端監控，人也要學習",
+      "紡織業轉型：研發機能布料、寶特瓶做球衣",
+      "環保再利用：咖啡渣和魚鱗也能做衣服"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "臺南在地例子、無人工廠各 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1Sf3Iei3V8r0JcPIWsY9PGdrDuBYyI8HY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-2 無條件捨去法",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "無條件捨去法：指定位數後面的數全部捨去寫成 0",
+      "取概數到千位、百位：只算整千元、整百元",
+      "裝滿幾袋：裝不滿的捨去，和除法的商一樣",
+      "記法：用「≈」表示大約等於",
+      "取到不同位數：同一個數，概數不同"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件進入法（1-3）、四捨五入法（1-4）本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/3.review.html"
     }
   },
   {
