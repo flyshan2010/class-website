@@ -57,7 +57,13 @@
   const latestWeekly = weekly[0];
   const latestAlbum = gallery[0];
 
+  // 說明網頁的入口放在最上面：手機的「關於我們」分頁列要滑到底才看得到。跟著 guide 項的 hidden 一起開關
+  const guide = App.navItem("guide");
+  const helpLink = guide && !guide.hidden
+    ? `<p class="home-help"><a href="${App.esc(guide.href)}">❓ 不會用？看這裡</a></p>` : "";
+
   document.getElementById("main").innerHTML = `
+    ${helpLink}
     ${App.sparPoster(c.spar, true)}
     <div class="home-layout">
       <aside class="side-menu" aria-label="功能選單">
