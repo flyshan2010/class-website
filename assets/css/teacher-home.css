@@ -86,6 +86,8 @@ body.tz-on :focus-visible { outline: 3px solid #2a78d6; outline-offset: 2px; }
 #tz .tz-panel .cn-teal { background: #0f766e; color: #fff; }
 #tz .tz-seg { background: #f7e6d5; border-radius: 99px; padding: 4px; } #tz .tz-seg button { border-radius: 99px; color: var(--ink); }
 #tz .tz-seg button.on { background: var(--navy); color: #fff; box-shadow: none; }
+/* 自學星圖科目鈕的科目色寫在行內樣式，選中時要蓋回白字才看得清楚 */
+#tz #o-books button.on { color: #fff !important; }
 #tz #stu-seg { display: flex; background: #fff; border-radius: 28px; } #tz #stu-seg button { flex: 1 1 auto; min-height: 44px; font-size: 17px; } #tz #stu-seg button.on { background: #ffd98a; color: var(--ink); }
 #tz .tz-chip { background: #fbf1e6; min-height: 38px; padding: 4px 14px; } #tz .tz-chip:hover { background: #ffebc2; }
 #tz .tz-row { border-top: 2px solid #fbf1e6; } #tz .tz-row:first-child { border-top: 0; } #tz .tz-row.hot, #tz .tz-fold.hot { background: #fff6dc; }
