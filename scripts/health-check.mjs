@@ -330,6 +330,15 @@ async function checkStudyOrbitLanding() {
   if (!h.stuck && !e.fail && !e.evict) ok(`自學星圖落地正常${e.retry ? `（近 7 天 Notion 忙碌自動重試 ${e.retry} 次）` : ""}${h.paused ? "・目前暫停中" : ""}`);
 }
 
+// ── 觀念複習卡第二版：Notion 改過的卡會退回顯示原文，要提醒重做那張 ──
+async function checkReviewEasy() {
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, [path.join(ROOT, "scripts/review-easy-check.mjs")], { encoding: "utf8" });
+  if (r.status === 0) ok("觀念複習卡第二版與 Notion 一致");
+  else warn("觀念複習卡", (r.stdout || r.stderr || "檢查沒有跑完").trim().split("\n").filter(l => l.includes("⚠️") || r.stderr).map(l => l.replace("⚠️", "").trim()).join("；"),
+    "請 Claude 照 Notion 新內容改 assets/js/review-easy/ 的那張卡，再跑 node scripts/review-easy-check.mjs --stamp");
+}
+
 // ── 執行與輸出 ──────────────────────────────────────────────────────────
 await checkPagesLive();
 await checkSyncFresh();
@@ -344,6 +353,7 @@ await checkCrossFile();
 await checkSwapPlanMoved();
 await checkKnownTypos();
 await checkStudyOrbitLanding();
+await checkReviewEasy();
 
 const reds = findings.filter(f => f.level === "red");
 const warns = findings.filter(f => f.level === "warn");
