@@ -440,7 +440,7 @@
     "date": "2026-12-14",
     "dateEnd": "2026-12-16",
     "dateAuto": true,
-    "note": "期末複習 W16（12/14–12/16）3 節，第 1 輪（單元三、四收尾複習與習作訂正）。切法為【因果串連＋習作訂正診斷】；網頁與紙本為平行題本，撞題檢查 0 處。實測：1600×900 全頁最高 850（與社R1-4 已上線值相同）；四寬度 RWD 無橫向捲動；逐步揭露三項通過（一次一件／整頁攤開不洩答案／作答後才出現）；字級全頁 ≥24px。教學頁含 AI 生圖「清代街屋剖面圖」（內嵌 base64，單檔離線可用）。紙本：六合一×2（0.前測 20 分鐘／4.評量 40 分鐘）＋差異化三份（基礎 8／進階 6／挑戰 4）＋3a.習作訂正檢核_逐生（本輪定位就是收資料），存 Drive 正本，未進公開 repo。",
+    "note": "期末複習 W16（12/14–12/16）3 節，第 1 輪（單元三、四收尾複習與習作訂正）。切法為【因果串連＋習作訂正診斷】；網頁與紙本為平行題本，撞題檢查 0 處。實測：1600×900 全頁最高 850（與社R1-4 已上線值相同）；四寬度 RWD 無橫向捲動；逐步揭露三項通過（一次一件／整頁攤開不洩答案／作答後才出現）；字級全頁 ≥24px。教學頁含 AI 生圖「清代街屋剖面圖」（內嵌 base64，單檔離線可用）。紙本：六合一×2（0.前測 20 分鐘／4.評量 40 分鐘）＋差異化三份（基礎 8／進階 6／挑戰 4）＋3a.習作訂正檢核_逐生（本輪定位就是收資料），存 Drive 正本，未進公開 repo。 2026-12-26 加總結影片：1.teach 第 26 頁（重點總結前），影片名「社R2-1期末總複習第1輪總結影片」，97 秒，YouTube 不公開 https://youtu.be/X5nQT7KARYI",
     "links": {
       "material": "",
       "pretest": "https://flyshan2010.github.io/lessons/4上-社會-社R2-1-期末總複習第1輪/0.pretest.html",
@@ -3677,6 +3677,70 @@
     }
   },
   {
+    "title": "國L1-4 稻間鴨 第四節 綜合整理",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "讀詩看三層：大意、主旨、寫法",
+      "整課地圖：背景 → 經過 → 結果",
+      "延伸閱讀〈傘〉：字排成一把傘，大的照顧小的",
+      "寫作〈稻間鴨自序〉：用「我」寫三段",
+      "大自然的好朋友：互相幫忙"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L1-1～1-3 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-4 四捨五入法",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "四捨五入法：看指定位數的下一位，0 到 4 就捨去，5 到 9 就進 1",
+      "看長條圖和數線：有沒有超過一半",
+      "剛好在正中間：數學上約定進 1",
+      "只看下一位，不從個位一路進上來",
+      "指定位數是 9，再加 1 要往前進位"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件捨去法、無條件進入法只拿來對照結果；「判斷用哪一種方法」是 1-5 的內容，本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/3.review.html"
+    }
+  },
+  {
     "title": "國L1-3 稻間鴨 第三節 形式深究",
     "subject": "國語",
     "grade": "四下",
@@ -3890,7 +3954,7 @@
     "date": "",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。取概數的方法留到 1-2～1-4，本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。取概數的方法留到 1-2～1-4，本節不教也不考。2026-12-26 加總結影片：課程教學第 27 頁，四下數1-1生活中的概數總結影片，89 秒，YouTube 不公開，頁內附旁白稿，Drive 序號 1a，lessons 4a5f67c，線上 200。影片網址 https://youtu.be/erOlZ5ulItA 。日期留空，等四下每日課程進度建好後由班網自動帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/0.pretest.html",
@@ -3990,6 +4054,61 @@
       "differentiated": "",
       "exam": "",
       "review": ""
+    }
+  },
+  {
+    "title": "社P4 L3平時卷檢討複習｜單元三",
+    "subject": "社會",
+    "grade": "四上",
+    "version": "康軒",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "依全班錯題挑出 4 個重點：",
+      "原住民族的祭典",
+      "信仰帶來的力量",
+      "老街怎麼形成",
+      "各地老街的特色"
+    ],
+    "date": "2026-12-26",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "L3 平時卷考後檢討，33 頁，一頁只做一件事。只有全班合計得分率與自編題，無個資、無原卷題目。產生器：教學簡報/_工具/平時卷複習/exam_kit.py 檢討_社會",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-社會-社P4-L3平時卷檢討複習/3.review.html"
+    }
+  },
+  {
+    "title": "國P4 L7-8平時卷檢討複習｜L7～L8",
+    "subject": "國語",
+    "grade": "四上",
+    "version": "翰林",
+    "status": "已完成",
+    "stages": [],
+    "points": [
+      "依全班錯題挑出 5 個重點：",
+      "找出錯字",
+      "同音字和形近字",
+      "讀音和詞性",
+      "譬喻句",
+      "讀懂話裡的意思"
+    ],
+    "date": "2026-12-26",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "L7-8 平時卷考後檢討，54 頁，一頁只做一件事。第二大題依老師說明改教「怎麼找出錯字」。只有全班合計得分率與自編題，無個資、無原卷題目。產生器：教學簡報/_工具/平時卷複習/exam_kit.py 檢討_國語",
+    "links": {
+      "material": "",
+      "pretest": "",
+      "site": "",
+      "differentiated": "",
+      "exam": "",
+      "review": "https://flyshan2010.github.io/lessons/4上-國語-國P4-L7-8平時卷檢討複習/3.review.html"
     }
   },
   {
