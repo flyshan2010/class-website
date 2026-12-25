@@ -1,7 +1,11 @@
 // 📚 觀念複習卡（BY 線，老師 2026-10-18 定案範本 ClassOS_v3.5_藍圖/觀念複習卡與錯題公開_範本.html）
 // 資料：data/review-cards.json（sync 從 Notion「📚 觀念複習卡」只讀「上架」卡）。無個資、不含平時卷原題。
 // 每科一頁：review.html?s=社會#地形特徵 → 直接跳到該張卡（學習報告的複習建議與錯題都連到這裡）。
+// 第二版（老師 2026-12-25 定案）：EASY 有列的科目改成「選一張卡、一頁一重點」，內容在 review-easy/，畫在 Shadow DOM。
+// Notion 仍是正本：卡片內容指紋與第二版的 src 不符（老師改過那張卡）或載入失敗，就照舊顯示 Notion 內容。
 (async () => {
+  const ver = new URL(document.currentScript.src).search; // 要在第一個 await 之前取
+  const EASY = { 數學: "math" };
   await App.init("review");
   const main = document.getElementById("main");
   const data = await App.fetchJSON("data/review-cards.json").catch(() => ({ subjects: [], cards: [] }));
@@ -44,16 +48,54 @@
   };
 
   const mine = (data.cards || []).filter(c => c.subject === subj);
+  const tabs = subjects.length > 1 ? `<nav class="rc-tabs">${subjects.map(s => `<a href="review.html?s=${encodeURIComponent(s)}" class="${s === subj ? "active" : ""}" style="--c:${COLOR[s]}">${ICON[s] || ""} ${esc(s)}</a>`).join("")}</nav>` : "";
+  const hashName = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } };
+
+  if (EASY[subj] && mine.length) {
+    const easy = await Promise.all([
+      import(`./review-easy/lib.js${ver}`), import(`./review-easy/${EASY[subj]}.js${ver}`),
+      fetch(`assets/css/review-easy.css${ver}`).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))),
+    ]).then(([lib, m, css]) => ({ lib, css, cards: new Map(m.default(lib).map(c => [c.n, c])) })).catch(() => null);
+    if (easy) {
+      main.innerHTML = `
+        <h2 class="page-title"><span class="dot"></span>📚 觀念複習卡</h2>
+        <p class="rc-muted">一次看一張卡：先看重點，再看例題。最後自己做「自我檢查」，想好了才看答案。</p>
+        ${tabs}
+        <div class="rc-one" style="--c:${COLOR[subj]}">
+          <select class="rc-pick" aria-label="選一張複習卡">${mine.map((c, i) => `<option value="${i}">${i + 1}. ${esc(c.name)}</option>`).join("")}</select>
+          <div class="rc-slot"></div>
+        </div>`;
+      const pick = main.querySelector(".rc-pick"), slot = main.querySelector(".rc-slot");
+      const show = i => {
+        const c = mine[i], e = easy.cards.get(c.name);
+        pick.value = i;
+        if (!e || e.src !== easy.lib.finger(c.sections)) { slot.innerHTML = card(c); return; }
+        slot.innerHTML = "<div></div>";
+        const href = /^https:\/\//.test(c.href || "") ? esc(c.href) : "";
+        easy.lib.mount(slot.firstChild, e, { css: easy.css, color: COLOR[subj],
+          more: href ? `📖 想再看上課內容：<a href="${href}" target="_blank" rel="noopener">${esc(c.lessons?.[0] || "教學頁")}</a>` : "" });
+      };
+      const go = () => {
+        const i = mine.findIndex(c => c.name === hashName());
+        show(Math.max(i, 0));
+        if (i >= 0) pick.scrollIntoView({ block: "start", behavior: "instant" });
+      };
+      pick.addEventListener("change", () => { history.replaceState(null, "", `#${encodeURIComponent(mine[pick.value].name)}`); show(+pick.value); });
+      window.addEventListener("hashchange", go);
+      go();
+      return;
+    }
+  }
   main.innerHTML = `
     <h2 class="page-title"><span class="dot"></span>📚 觀念複習卡</h2>
     <p class="rc-muted">一個觀念一張卡：先看重點和例題，再自己做「自我檢查」，寫完才打開答案。學習報告裡的 👉 複習卡 會直接帶你到要加強的那一張。</p>
-    ${subjects.length > 1 ? `<nav class="rc-tabs">${subjects.map(s => `<a href="review.html?s=${encodeURIComponent(s)}" class="${s === subj ? "active" : ""}" style="--c:${COLOR[s]}">${ICON[s] || ""} ${esc(s)}</a>`).join("")}</nav>` : ""}
+    ${tabs}
     ${mine.length ? `<div class="rc-toc">${mine.map(c => `<a href="#${encodeURIComponent(c.name)}" style="--c:${COLOR[c.subject]}">${esc(c.name)}</a>`).join("")}</div>
       ${mine.map(card).join("")}` : `<p class="empty-hint">${want && !subjects.includes(want) ? `${esc(want)}還沒有上架的觀念複習卡。` : "還沒有上架的觀念複習卡。"}</p>`}`;
 
   // 從報告點進來（#卡名）→ 捲到那張卡並短暫標亮
   const jump = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    const id = hashName();
     const el = id && document.getElementById(id);
     if (!el) return;
     el.scrollIntoView({ block: "start", behavior: "instant" }); // 全站 scroll-behavior:smooth，跳卡片不要慢慢滑

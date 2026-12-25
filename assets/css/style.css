@@ -2160,7 +2160,9 @@ a.qa-chip.link::after { content: "👉 複習卡"; display: inline-block; white-
 
 /* 📚 觀念複習卡 review.html（BY 線，2026-10-18 定案範本） */
 .rc-muted { color: var(--ink-soft); font-size: .85rem; }
-.rc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+nav.rc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } /* 寫 nav. 才不會被後面學期回顧的 .rc-tabs 蓋掉 */
+.rc-one { max-width: 560px; margin: 0 auto; }
+.rc-pick { font: inherit; color: inherit; width: 100%; padding: 8px; margin: 4px 0 12px; border-radius: 12px; border: 2px solid var(--c); background: #fff; scroll-margin-top: 12px; }
 .rc-tabs a { padding: 6px 14px; border-radius: 99px; border: 2px solid var(--c); color: var(--c); text-decoration: none; font-weight: 700; }
 .rc-tabs a.active { background: var(--c); color: #fff; }
 .rc-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
