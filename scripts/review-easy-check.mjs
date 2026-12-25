@@ -3,7 +3,7 @@
 //   node scripts/review-easy-check.mjs --stamp  第二版內容已照 Notion 新內容改好後，重蓋指紋 src
 import { readFileSync, writeFileSync } from "node:fs";
 const root = new URL("../", import.meta.url);
-const FILES = { 數學: "math" };
+const FILES = { 數學: "math", 社會: "social" };
 const load = f => import("data:text/javascript;base64," + readFileSync(new URL(`assets/js/review-easy/${f}.js`, root)).toString("base64"));
 const lib = await load("lib");
 const cards = JSON.parse(readFileSync(new URL("data/review-cards.json", root), "utf8")).cards;
