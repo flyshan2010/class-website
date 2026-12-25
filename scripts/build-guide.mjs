@@ -1,134 +1,61 @@
 #!/usr/bin/env node
 /**
- * build-guide.mjs — 由《班網學生（家長）操作手冊》產生班網分頁 guide.html
- *
- * 為什麼要「產生」而不是手寫網頁：
- *   同一份內容維護兩處必然漂移（2026-08-09 已實測 Notion 手冊副本漂了 4 處，鐵則 8 因此由三處改兩處）。
- *   這裡讓 `docs/學生操作手冊.md` 保持唯一正本，網頁只是它的呈現，改完 md 跑一次本腳本即可。
+ * build-guide.mjs — 產生學生說明網頁 guide.html（整檔覆寫，不要手改 guide.html）
  *
  * 用法：node scripts/build-guide.mjs
- *   輸入 docs/學生操作手冊.md → 輸出 guide.html（整檔覆寫，不要手改 guide.html）
+ *   內容：scripts/guide-content.mjs（一題一答的學生版，老師 2026-12-25 定案）
+ *   版型：scripts/lib/guide-blocks.mjs、assets/css/guide.css、assets/js/guide.js
  *
- * 維護者專用、不想出現在學生網頁上的段落，在 md 裡用註解夾住即可（GitHub 上看 md 不受影響）：
- *   <!-- no-web:start -->  …  <!-- no-web:end -->
- *
- * 支援的 Markdown 子集（手冊實際只用到這些）：標題 #/##/###、表格、引言 >、
- * 有序／無序清單（項目底下可縮排放續行、子清單、表格、段落，編號不中斷）、**粗體**、水平線、段落、裸網址。
+ * docs/學生操作手冊.md 是完整、詳細的規則正本；本頁是給學生看的精簡版。功能有改，兩邊都要改。
+ * 產生前會核對：說明裡寫到的 [按鈕]，字樣要真的出現在班網或自學星圖的程式裡，對不到就停下來不寫檔。
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { TOPICS, HOT, KEY_RULES } from "./guide-content.mjs";
+import { buttons } from "./lib/guide-blocks.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SRC = path.join(ROOT, "docs", "學生操作手冊.md");
-const OUT = path.join(ROOT, "guide.html");
+const die = m => { console.error(`❌ ${m}`); process.exit(1); };
 
-const esc = s => String(s ?? "").replace(/[&<>"']/g, m =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-
-// 行內語法：先 escape 再套粗體與連結，避免把使用者內容當成標記
-// 網址遇到 < 就停：粗體先轉成 <strong>，不停會把 </strong> 和後面的文字吃進連結
-const inline = s => esc(s)
-  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-  .replace(/(https?:\/\/[^\s<，。、；（）)「」]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-
-const md = await readFile(SRC, "utf8");
-
-// 抽掉維護者專用段落
-const body = md.replace(/<!--\s*no-web:start\s*-->[\s\S]*?<!--\s*no-web:end\s*-->\n?/g, "");
-const indentOf = l => l.match(/^\s*/)[0].length;
-const isItem = l => /^\s*(-|\d+\.)\s+/.test(l);
-
-// 把一段 Markdown 行轉成區塊 HTML 陣列；清單項目的內容會遞迴呼叫自己
-function blocks(lines) {
-  const out = [];
-  let i = 0;
-  while (i < lines.length) {
-    const raw = lines[i];
-    const line = raw.trim();
-
-    if (!line || /^-{3,}$/.test(line)) { i++; continue; }
-
-    if (line.startsWith("### ")) { out.push(`<h3>${inline(line.slice(4).trim())}</h3>`); i++; continue; }
-
-    // 表格：本行以 | 開頭，且下一行是分隔列
-    if (line.startsWith("|") && /^\|[\s:|-]+\|$/.test((lines[i + 1] ?? "").trim())) {
-      const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
-      const head = cells(line);
-      i += 2;
-      const rows = [];
-      while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(cells(lines[i++]));
-      out.push(`<div class="guide-table-wrap"><table class="guide-table">
-<thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join("")}</tr></thead>
-<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("\n")}</tbody>
-</table></div>`);
-      continue;
-    }
-
-    // 引言
-    if (line.startsWith(">")) {
-      const buf = [];
-      while (i < lines.length && lines[i].trim().startsWith(">")) buf.push(lines[i++].trim().replace(/^>\s?/, ""));
-      out.push(`<blockquote class="guide-note">${buf.map(inline).join("<br />")}</blockquote>`);
-      continue;
-    }
-
-    // 清單：比項目符號縮排更深的行（含隔著空行的表格、段落）都屬於該項目
-    if (isItem(raw)) {
-      const base = indentOf(raw);
-      const ordered = /^\d/.test(line);
-      const start = ordered ? parseInt(line, 10) : 1;
-      const items = [];
-      while (i < lines.length) {
-        const l = lines[i];
-        if (!l.trim()) {
-          let j = i;
-          while (j < lines.length && !lines[j].trim()) j++;
-          if (j < lines.length && indentOf(lines[j]) > base) { items.at(-1).push(""); i = j; continue; }
-          // 空行後接同一種清單的下一項：仍是同一份清單
-          if (j < lines.length && isItem(lines[j]) && indentOf(lines[j]) === base && /^\s*\d/.test(lines[j]) === ordered) { i = j; continue; }
-          break;
-        }
-        if (indentOf(l) > base) { items.at(-1).push(l); i++; continue; }
-        if (isItem(l) && /^\s*\d/.test(l) === ordered) { items.push([l.trim().replace(/^(-|\d+\.)\s+/, "")]); i++; continue; }
-        break;
-      }
-      const tag = ordered ? "ol" : "ul";
-      const attr = start !== 1 ? ` start="${start}"` : "";
-      // 項目開頭那段文字不包 <p>，維持緊湊
-      const li = items.map(it => `<li>${blocks(it).join("").replace(/^<p>([\s\S]*?)<\/p>/, "$1")}</li>`).join("");
-      out.push(`<${tag} class="guide-list"${attr}>${li}</${tag}>`);
-      continue;
-    }
-
-    // 一般段落（連續非空行併成一段）
-    const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(#|>|\||-\s|\d+\.\s|-{3,})/.test(lines[i].trim())) buf.push(lines[i++].trim());
-    if (!buf.length) throw new Error(`看不懂這一行，請改寫手冊或補支援：${line}`);
-    out.push(`<p>${inline(buf.join(" "))}</p>`);
-  }
-  return out;
+// ── 核對一：按鈕字樣 ──
+const jsDir = path.join(ROOT, "assets/js");
+const files = [path.join(ROOT, "data/site-config.json"),
+  ...(await readdir(jsDir)).filter(f => f.endsWith(".js")).map(f => path.join(jsDir, f))];
+let site = (await Promise.all(files.map(f => readFile(f, "utf8")))).join("\n");
+const orbit = await readFile(path.join(ROOT, "../study-orbit/index.html"), "utf8").catch(() => "");
+const plain = s => s.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}▶⏯]/gu, "").trim();
+const missing = [...buttons].filter(b => { const t = plain(b) || b; return !site.includes(t) && !orbit.includes(t); });
+if (missing.length) {
+  const msg = `這些按鈕字樣在網站上找不到：${missing.join("、")}`;
+  if (orbit) die(`${msg}（按鈕改名了就改 scripts/guide-content.mjs）`);
+  console.warn(`⚠️ 找不到自學星圖 study-orbit/，沒辦法全部核對。${msg}`);
 }
 
-// 依 ## 切章節；H1＝頁面標題，由版型負責，不輸出
-const raws = [{ title: "", lines: [] }];
-for (const l of body.split("\n")) {
-  if (l.startsWith("## ")) raws.push({ title: l.slice(3).trim(), lines: [] });
-  else if (!l.startsWith("# ")) raws.at(-1).lines.push(l);
-}
-const sections = raws.map(r => ({ title: r.title, html: blocks(r.lines) }));
+// ── 核對二：題目代號不重複、常見問題連得到 ──
+const ids = TOPICS.flatMap(([t, , , , , , qs]) => [t, ...qs.map(q => `${t}-${q[0]}`)]);
+if (new Set(ids).size !== ids.length) die("題目代號重複");
+for (const [id] of HOT) if (!ids.includes(id)) die(`「大家最常問」連不到：${id}`);
 
-const withTitle = sections.filter(s => s.title);
-const nav = withTitle.map((s, n) => `<a href="#g${n + 1}">${inline(s.title)}</a>`).join("");
-const cards = withTitle.map((s, n) => `      <section class="card guide-card" id="g${n + 1}">
-        <h2>${inline(s.title)}</h2>
-${s.html.map(h => "        " + h).join("\n")}
-      </section>`).join("\n\n");
+const tag = k => k ? '<small class="gq-tag">🔑 要查詢碼</small>' : '<small class="gq-tag">不用查詢碼</small>';
+const tiles = TOPICS.map(([id, e, t, a, s, k]) =>
+  `<a class="gq-tile" href="#${id}" style="--a:${a};--s:${s}"><i>${e}</i><b>${t}</b>${tag(k)}</a>`).join("\n        ");
+const item = (id, q) => `<details class="gq-q" name="${id}" id="${id}-${q[0]}"><summary>${q[1]}</summary><div class="gq-a">${q[2]}</div></details>`;
+const views = TOPICS.map(([id, e, t, a, s, k, qs]) => {
+  const help = qs.filter(q => q[3] === "help");
+  return `    <section class="gq-view" id="${id}" style="--a:${a};--s:${s}" hidden>
+      <a class="gq-back" href="#home">← 回到全部問題</a>
+      <h2><i>${e}</i>${t}</h2>${tag(k)}
+      ${qs.filter(q => q[3] !== "help").map(q => item(id, q)).join("\n      ")}${
+      help.length ? `\n      <h3 class="gq-grp">🆘 遇到問題</h3>\n      ${help.map(q => item(id, q)).join("\n      ")}` : ""}
+    </section>`;
+}).join("\n");
 
-// 無標題的開頭段落（H1 底下那幾行）放在最前面當引言
-const lead = sections.filter(s => !s.title).flatMap(s => s.html).map(h => "      " + h).join("\n");
+// 沿用 bump-assets.mjs 蓋過的版本號，重建時不會把 ?v= 弄丟
+const old = await readFile(path.join(ROOT, "guide.html"), "utf8").catch(() => "");
+const v = old.match(/\?v=\d{8}-\d+/)?.[0] ?? "";
 
 const html = `<!DOCTYPE html>
-<!-- ⚠️ 本檔由 scripts/build-guide.mjs 從 docs/學生操作手冊.md 產生，請勿手改；改內容請改 md 後重跑腳本 -->
+<!-- ⚠️ 本檔由 scripts/build-guide.mjs 產生，請勿手改；內容在 scripts/guide-content.mjs -->
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
@@ -137,27 +64,29 @@ const html = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css${v}" />
+  <link rel="stylesheet" href="assets/css/guide.css${v}" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>" />
 </head>
 <body data-page-title="怎麼用這個網站">
   <header id="site-header" class="site-header"></header>
   <nav id="site-nav" class="site-nav"></nav>
-  <main id="main">
-    <section class="card guide-hero">
-      <h2>❓ 怎麼用這個網站</h2>
-${lead}
-      <nav class="guide-jump" aria-label="快速跳到">${nav}</nav>
+  <main id="main"><div class="gq">
+    <section id="home">
+      <h2>❓ 你想做什麼？</h2>
+      <div class="gq-tiles">
+        ${tiles}
+      </div>
+      <div class="gq-hot"><h3>大家最常問</h3><div>${HOT.map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}</div></div>
+      <div class="gq-rule"><h3>🔑 查詢碼是你的鑰匙</h3>${KEY_RULES}</div>
     </section>
-
-${cards}
-  </main>
+${views}
+  </div></main>
   <footer id="site-footer" class="site-footer"></footer>
-  <script src="assets/js/common.js"></script>
-  <script>App.init("guide");</script>
+  <script src="assets/js/common.js${v}"></script>
+  <script src="assets/js/guide.js${v}"></script>
 </body>
 </html>
 `;
-
-await writeFile(OUT, html, "utf8");
-console.log(`✅ guide.html 已產生（${withTitle.length} 個章節，${html.length} 位元組）`);
+await writeFile(path.join(ROOT, "guide.html"), html, "utf8");
+console.log(`✅ guide.html 已產生（${TOPICS.length} 個主題、${ids.length - TOPICS.length} 題、${buttons.size} 個按鈕字樣核對過）`);
