@@ -5,7 +5,7 @@
 // Notion 仍是正本：卡片內容指紋與第二版的 src 不符（老師改過那張卡）或載入失敗，就照舊顯示 Notion 內容。
 (async () => {
   const ver = new URL(document.currentScript.src).search; // 要在第一個 await 之前取
-  const EASY = { 數學: "math", 社會: "social" };
+  const EASY = { 國語: "chinese", 數學: "math", 社會: "social" };
   await App.init("review");
   const main = document.getElementById("main");
   const data = await App.fetchJSON("data/review-cards.json").catch(() => ({ subjects: [], cards: [] }));
@@ -72,7 +72,9 @@
         if (!e || e.src !== easy.lib.finger(c.sections)) { slot.innerHTML = card(c); return; }
         slot.innerHTML = "<div></div>";
         // 一張卡跨兩節時，每一節都放連結（其他節的網址取自同科主課次是那一節的卡）
-        const links = (c.lessons?.length ? c.lessons : ["教學頁"]).map((l, k) => [l, k ? mine.find(x => x.lessons?.[0] === l)?.href : c.href])
+        // 「○○ 平時卷檢討」卡連的是檢討簡報，不是某一節：只放一個連結，也不當作其他卡的課次連結
+        const isQuiz = x => x.name.endsWith("平時卷檢討");
+        const links = (isQuiz(c) ? ["平時卷檢討簡報"] : c.lessons?.length ? c.lessons : ["教學頁"]).map((l, k) => [l, k ? mine.find(x => x.lessons?.[0] === l && !isQuiz(x))?.href : c.href])
           .filter(([, u]) => /^https:\/\//.test(u || "")).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("、");
         easy.lib.mount(slot.firstChild, e, { css: easy.css, color: COLOR[subj],
           more: links ? `📖 想再看上課內容：${links}` : "" });
