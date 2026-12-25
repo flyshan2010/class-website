@@ -129,8 +129,8 @@
       "label": "怎麼用網站",
       "icon": "❓",
       "href": "guide.html",
-      "hidden": true,
-      "_hidden說明": "hidden=true 代表學生找不到（直接輸入網址仍可看）。要開放給學生就改成 false，入口會出現在「🌈 關於我們」的分頁列最後一格，不占頂部導覽列。",
+      "hidden": false,
+      "_hidden說明": "2026-12-25 老師決定開放。hidden=true 代表學生找不到（直接輸入網址仍可看）；false＝開放，入口會出現在「🌈 關於我們」的分頁列最後一格，不占頂部導覽列。",
       "navPlacement": "about"
     }
   ],
