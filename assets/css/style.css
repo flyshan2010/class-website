@@ -191,6 +191,14 @@ main {
 .home-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
 @media (max-width: 800px) { .home-grid { grid-template-columns: 1fr; } }
 
+/* 首頁最上面的說明網頁入口 */
+.home-help { text-align: right; margin: 0 0 8px; line-height: 1.5; }
+.home-help a {
+  display: inline-block; padding: 5px 16px; border-radius: 999px; background: #f1edff; color: #5a3fc0;
+  border: 2px solid #d9d0f7; font-size: 0.8889rem;
+}
+.home-help a:hover, .home-help a:focus-visible { border-color: #5a3fc0; text-decoration: none; outline: none; }
+
 /* 首頁版面：左側直行選單＋中間內容＋右側倒數/行事 */
 .home-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr) 290px; gap: 18px; align-items: start; margin-top: 14px; }
 .side-menu {
