@@ -3677,6 +3677,70 @@
     }
   },
   {
+    "title": "數L1-5 概數的應用",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "看情境選方法：裝滿用捨去、才夠用進入",
+      "兩都市人口：三種方法取概數到萬位",
+      "想成「幾個萬」：先取概數再算加減乘除",
+      "比較誤差：合起來常用四捨五入法",
+      "褪色的發票：從概數倒推原來的價錢"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。本節是第一單元最後一節，沒有下節小考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/3.review.html"
+    }
+  },
+  {
+    "title": "國L2-1 綠色魔法學校 第一節 字詞語詞及大意",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "生字：十五個生字分四家族（建築致棟／囪強覽塔／設悶施／簾瓢僅碳）",
+      "形近字看部首：瓢飄漂、簾廉鐮、棟凍陳、覽纜欖",
+      "多音字：悶（悶熱／煩悶）、強（強大／勉強／倔強）",
+      "語詞：興致、導覽、設施、映入眼簾、節能減碳",
+      "課文結構與大意：參觀緣起 → 建築特色 → 感想"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L2-2～2-4 同屬第二課，原教材 PDF 四節共用。總結影片（不公開，99.5 秒，已嵌入教學網站課尾）：https://youtu.be/SosbiGq5uvk 。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/3.review.html"
+    }
+  },
+  {
     "title": "國L1-4 稻間鴨 第四節 綜合整理",
     "subject": "國語",
     "grade": "四下",
