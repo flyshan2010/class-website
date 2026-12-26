@@ -247,7 +247,7 @@
     "date": "2026-12-21",
     "dateEnd": "2026-12-23",
     "dateAuto": true,
-    "note": "期末複習 W17（12/21–12/23）3 節，第 2 輪（重點脈絡整理）。老師 2026-08-30 裁示：①態度面題保留但一律選擇題／題組，不出申論（中年級）②原住民四細節全複習後再收斂到判準。網頁與紙本平行題本，撞題檢查由 11 處改到 0 處（改紙本 10 題）。實測：1600×900 投影三份最高 862px（teach 850／practice 862／review 780）無溢出；480/768 RWD 無橫向捲動；逐步揭露三項通過（一次一件／整頁攤開不洩答案／作答後才出現）；全頁 52 題 quiz 正解判定逐題實測通過。紙本：六合一×2（0.前測 20 分鐘 8 選 4 填／4.評量 40 分鐘 20 選 5 填，含兩個情境題組）＋差異化三份（基礎 6／進階 6／挑戰 4），存 Drive 正本，未進公開 repo。",
+    "note": "期末複習 W17（12/21–12/23）3 節，第 2 輪（重點脈絡整理）。老師 2026-08-30 裁示：①態度面題保留但一律選擇題／題組，不出申論（中年級）②原住民四細節全複習後再收斂到判準。網頁與紙本平行題本，撞題檢查由 11 處改到 0 處（改紙本 10 題）。實測：1600×900 投影三份最高 862px（teach 850／practice 862／review 780）無溢出；480/768 RWD 無橫向捲動；逐步揭露三項通過（一次一件／整頁攤開不洩答案／作答後才出現）；全頁 52 題 quiz 正解判定逐題實測通過。紙本：六合一×2（0.前測 20 分鐘 8 選 4 填／4.評量 40 分鐘 20 選 5 填，含兩個情境題組）＋差異化三份（基礎 6／進階 6／挑戰 4），存 Drive 正本，未進公開 repo。 2026-12-26 加總結影片：1.teach 第 32 頁（重點總結前），影片名「社R2-2期末總複習第2輪總結影片」，98 秒，lessons e9c365b，YouTube 不公開 https://youtu.be/Qt8m_I7Lij4",
     "links": {
       "material": "",
       "pretest": "https://flyshan2010.github.io/lessons/4上-社會-社R2-2-期末總複習第2輪/0.pretest.html",
@@ -3674,6 +3674,133 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/3.review.html"
+    }
+  },
+  {
+    "title": "數L2-2 先乘除後加減",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "沒有括號時：先算乘除，再算加減",
+      "逐步求解：還沒算的部分照抄到下一行",
+      "乘除的部分不用加括號：米桶、麵粉、麵團",
+      "要先算加減，括號就不能省略",
+      "有括號和沒有括號，答案可能不一樣"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/3.review.html"
+    }
+  },
+  {
+    "title": "國L2-3 綠色魔法學校 第三節 形式深究",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "寫出樣子：用兩個短語把景物寫清楚",
+      "連接句子：既……又……、不僅……還……",
+      "換個說法：設問、「究竟」、擬人",
+      "照著順序：順敘、遊記、第一人稱、前後呼應"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L2-1、2-2、2-4 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/3.review.html"
+    }
+  },
+  {
+    "title": "數L2-1 列式與逐步求解",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "併成一個算式：先算的部分加上括號",
+      "逐步求解：用等號一行一行寫，還沒算的照抄",
+      "括號在前或在後，都先算括號",
+      "括號裡是乘法：先算書櫃的總格數",
+      "一次減掉合起來的數：先算衣櫃有多高"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/3.review.html"
+    }
+  },
+  {
+    "title": "國L2-2 綠色魔法學校 第二節 內容理解",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "通風塔：熱空氣上升、留下空間、冷空氣流進來",
+      "百葉通風門：門扇像魚鰓，調節室內空氣",
+      "屋頂的太陽能板：減少建築吸熱、把陽光轉換成電能",
+      "船隻造型的控制臺：隨季節調整太陽能板角度",
+      "主旨：會呼吸的房子與節能減碳"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L2-1、2-3、2-4 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/3.review.html"
     }
   },
   {
