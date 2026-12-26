@@ -87,15 +87,15 @@ const mini=(a,b)=>S(112,70,`<path d="M10 ${a}L102 ${b}" stroke="${C}" stroke-wid
 const leg=(...a)=>`<p class="leg">${a.map(([c,l])=>`<span class="w"><i style="background:${c}"></i>${l}</span>`).join("　")}</p>`;
 // 一張卡切成一頁一重點：1 2 3…｜例｜問1 問2 問3
 const pages=c=>[
- ...c.keys.map(([h,b],i)=>({l:i+1,k:`重點 ${i+1}`,h:`<h3>${t(h)}</h3>${b}`})),
- {l:"例",k:"例題",g:1,h:`<h3></h3><div class="q">${t(c.ex[0])}</div>${c.ex[2]?fig(c.ex[2]):""}${c.ex[1].map(([a,b],i)=>`<div class="step ${(c.ex[1].some(z=>z[0]==="說答案")?a==="說答案":i===c.ex[1].length-1)?"ans":""}" hidden><b class="n">${i+1}</b><p><small>${a}</small>${t(b)}</p></div>`).join("")}<button class="show">一步一步想 ▸</button>`},
- ...c.q.map(([q,a,w],i)=>({l:"問"+(i+1),k:`自我檢查 ${i+1}`,g:!i,h:`<h3></h3><div class="q">${t(q)}</div><div class="step ans" hidden><p><span class="big">${t(a)}</span><br>${t(w)}</p></div><button class="show">想好了，看答案 ▸</button>`}))];
+ ...c.keys.map(([h,b],i)=>({l:i+1,k:`重點 ${i+1}`,h:`<h3>${h?t(h):""}</h3>${b}`})),
+ {l:"例",k:"例題",g:1,h:`<h3></h3><div class="q">${t(c.ex[0])}</div>${c.ex[2]?fig(c.ex[2]):""}${c.ex[1].map(([a,b],i)=>`<div class="step ${(c.ex[1].some(z=>z[0]==="說答案")?a==="說答案":i===c.ex[1].length-1)?"ans":""}" hidden><b class="n">${i+1}</b><p><small>${a}</small>${t(b)}</p></div>`).join("")}${c.ex[1].length?'<button class="show">一步一步想 ▸</button>':""}`},
+ ...c.q.map(([q,a,w],i)=>({l:"問"+(i+1),k:`自我檢查 ${i+1}`,g:!i,h:`<h3></h3><div class="q">${t(q)}</div><div class="step ans" hidden><p><span class="big">${t(a)}</span>${w?`<br>${t(w)}`:""}</p></div><button class="show">想好了，看答案 ▸</button>`}))];
 // 畫進 host 的 Shadow DOM；more＝卡片最下面的「想再看上課內容」HTML（呼叫端先跳脫）
 export const mount=(host,c,{css,color,more=""})=>{
  const root=host.shadowRoot||host.attachShadow({mode:"open"}),P=pages(c);let pi=0;
  root.innerHTML=`<style>${css}</style><div class="rce"></div>`;const m=root.querySelector(".rce");
  const draw=()=>{const g=P[pi];
-  m.innerHTML=`<article class="card" style="--c:${color}"><h2>${t(c.t||c.n)}</h2><div class="one"><small>🎯 記住這一句</small>${t(c.one)}</div>
+  m.innerHTML=`<article class="card" style="--c:${color}"><h2>${t(c.t||c.n)}</h2>${c.one?`<div class="one"><small>🎯 記住這一句</small>${t(c.one)}</div>`:""}
   <div class="nav">${P.map((x,i)=>`${x.g?'<span class="gap"></span>':""}<button data-p="${i}" aria-label="${x.k}" ${i===pi?'aria-current="page"':""} class="${i===pi?"on":""} ${isNaN(x.l)?"ask":""}">${x.l}</button>`).join("")}</div>
   <section class="pg"><span class="kind">${g.k}</span>${g.h}</section>
   <div class="foot"><button class="prev" ${pi?"":"disabled"}>◂ 上一頁</button><button class="next">${pi<P.length-1?"下一頁 ▸":"從頭再看"}</button></div>${more?`<p class="more">${more}</p>`:""}</article>`;};
@@ -104,6 +104,34 @@ export const mount=(host,c,{css,color,more=""})=>{
   else{const h=[...m.querySelectorAll(".pg [hidden]")];h[0].hidden=false;if(h.length<2)b.remove();else b.textContent="下一步 ▸";return}
   draw();if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:"start",behavior:"instant"})};
  draw()};
+// ── 自動排版（老師 2026-12-26）：Notion 改過、或還沒手工排版的卡，直接把 Notion 新內容排成一頁一重點，不必等人重做 ──
+// 只搬文字、不改寫：粗體＝黃底、「→」＝下一步、句號與分號＝換一塊。格式認不得就回傳 null，由 review.js 顯示 Notion 原文。
+export const auto=c=>{
+ const esc=x=>x.replace(/[&<>"{}|~¶[\]]/g,k=>`&#${k.charCodeAt(0)};`);
+ const line=b=>b.ul||b.ol||b.p||b.toggle||[],txt=b=>line(b).map(x=>x[0]).join("");
+ const flat=(bs=[])=>bs.flatMap(b=>[line(b),...flat(b.kids)]);
+ // 依 re 切段，引號與括號裡面不切；粗體保留成 {…}
+ const cut=(segs,re)=>{const out=[""];let d=0;for(const[s,b]of segs){let run="";const put=()=>{if(run)out[out.length-1]+=b?`{${esc(run)}}`:esc(run);run=""};
+  for(const ch of s){if("「『（".includes(ch))d++;if("」』）".includes(ch))d=Math.max(0,d-1);if(!d&&re.test(ch)){if(ch!=="→")run+=ch;put();out.push("")}else run+=ch}put()}
+  return out.map(x=>x.trim()).filter(x=>/[^\s。；{}]/.test(x))};
+ const sec=n=>(c.sections||[]).find(s=>s.title===n)?.blocks||[];
+ if((c.sections||[]).some(s=>!["重點整理","例題示範","自我檢查"].includes(s.title)))return null;
+ // 重點：開頭是粗體或「短詞：」就當標題，其餘一句一塊
+ const keys=sec("重點整理").map(b=>{let segs=line(b),h="";const[s0,b0]=segs[0]||[""];
+  if(b0&&/^[：:]/.test(segs[1]?.[0]||"")){h=esc(s0);segs=[[segs[1][0].replace(/^[：:]\s*/,""),segs[1][1]],...segs.slice(2)]}
+  else if(!b0){const m=s0.match(/^([^：:。；，「（→]{2,12})[：:]\s*(.*)$/s);if(m){h=esc(m[1]);segs=[[m[2]],...segs.slice(1)]}}
+  const rows=[segs,...flat(b.kids)].flatMap(x=>cut(x,/[。；]/)).map(x=>`<div class="tip">${t(x)}</div>`);
+  return[h,rows.join("")]}).filter(k=>k[0]||k[1]);
+ const E=flat(sec("例題示範")).map(x=>cut(x,/→/)).filter(x=>x.length);
+ const chk=sec("自我檢查"),Q=chk.filter(b=>b.ol),A=flat(chk.filter(b=>b.toggle).flatMap(b=>b.kids||[])),note=chk.filter(b=>b.p&&txt(b).trim()).map(b=>cut(line(b),/$^/).join(""));
+ if(!keys.length||!E.length||!Q.length||!A.length)return null;
+ // 答案：一題一行，或全部寫在同一行（「甲　2. 乙　3. 丙」）
+ let ans=A.map(x=>cut(x,/$^/).join(""));
+ if(ans.length===1&&Q.length>1){let rest=ans[0].replace(/^1\.\s+/,"");ans=[];for(let k=2;k<=Q.length;k++){const m=rest.match(new RegExp(`\\s+${k}\\.\\s`));if(!m)break;ans.push(rest.slice(0,m.index));rest=rest.slice(m.index+m[0].length)}ans.push(rest)}
+ const qs=Q.map(b=>[line(b),...flat(b.kids)].map(x=>cut(x,/$^/).join("")).join("¶")),pre=note.length?note.join("¶")+"¶":"";
+ const q=ans.length===qs.length?qs.map((x,i)=>[pre+x,ans[i],""]):[[pre+qs.map((x,i)=>`${i+1}. ${x}`).join("¶"),A.map(x=>cut(x,/$^/).join("")).join("¶"),""]];
+ const steps=E.flatMap((e,i)=>i?e:e.slice(1));
+ return{n:c.name,auto:1,one:"",keys,ex:[E[0][0],steps.map((x,i)=>[i===steps.length-1?"說答案":"想一想",x])],q}};
 // Notion 原卡內容的指紋：改寫時蓋在每張卡的 src，之後 Notion 改了就對不上
 export const finger=sections=>{let h=0x811c9dc5;for(const ch of JSON.stringify(sections)){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)};
 export {fr,inl,t,p,big,row,box,two,fig,tip,eq,down,li,good,pv,BIG8,col,ut,S,T,C,pt,f1,sector,ray,tri,fold,ang,adj,protractor,clock,tape,seg,dots,grid100,grid10,nline,wave,chart,mini,leg,bad,YL,BL,OR};
