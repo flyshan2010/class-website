@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 const root = new URL("../", import.meta.url);
 const FILES = { 國語: "chinese", 數學: "math", 社會: "social" };
-const PARTIAL = new Set(["國語"]); // 還在陸續改寫的科目：沒有第二版的卡先不算問題，整科做完就拿掉
+const PARTIAL = new Set([]); // 還在陸續改寫的科目：沒有第二版的卡先不算問題，整科做完就拿掉
 const load = f => import("data:text/javascript;base64," + readFileSync(new URL(`assets/js/review-easy/${f}.js`, root)).toString("base64"));
 const lib = await load("lib");
 const cards = JSON.parse(readFileSync(new URL("data/review-cards.json", root), "utf8")).cards;
