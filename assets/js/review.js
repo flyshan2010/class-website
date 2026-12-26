@@ -2,7 +2,7 @@
 // 資料：data/review-cards.json（sync 從 Notion「📚 觀念複習卡」只讀「上架」卡）。無個資、不含平時卷原題。
 // 每科一頁：review.html?s=社會#地形特徵 → 直接跳到該張卡（學習報告的複習建議與錯題都連到這裡）。
 // 第二版（老師 2026-12-25 定案）：EASY 有列的科目改成「選一張卡、一頁一重點」，內容在 review-easy/，畫在 Shadow DOM。
-// Notion 仍是正本：卡片內容指紋與第二版的 src 不符（老師改過那張卡）或載入失敗，就照舊顯示 Notion 內容。
+// Notion 仍是正本：卡片內容指紋與第二版的 src 不符（老師改過那張卡）或還沒有第二版，就用 lib.auto 把 Notion 新內容自動排成一頁一重點；格式認不得或載入失敗才顯示 Notion 原文。
 (async () => {
   const ver = new URL(document.currentScript.src).search; // 要在第一個 await 之前取
   const EASY = { 國語: "chinese", 數學: "math", 社會: "social" };
@@ -67,9 +67,10 @@
         </div>`;
       const pick = main.querySelector(".rc-pick"), slot = main.querySelector(".rc-slot");
       const show = i => {
-        const c = mine[i], e = easy.cards.get(c.name);
+        const c = mine[i], hand = easy.cards.get(c.name);
+        const e = hand && hand.src === easy.lib.finger(c.sections) ? hand : easy.lib.auto(c);
         pick.value = i;
-        if (!e || e.src !== easy.lib.finger(c.sections)) { slot.innerHTML = card(c); return; }
+        if (!e) { slot.innerHTML = card(c); return; }
         slot.innerHTML = "<div></div>";
         // 一張卡跨兩節時，每一節都放連結（其他節的網址取自同科主課次是那一節的卡）
         // 「○○ 平時卷檢討」卡連的是檢討簡報，不是某一節：只放一個連結，也不當作其他卡的課次連結

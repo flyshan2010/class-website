@@ -1,5 +1,5 @@
 // 📚 觀念複習卡第二版檢查（assets/js/review-easy/*.js ↔ data/review-cards.json）
-//   node scripts/review-easy-check.mjs          列出還沒有第二版的卡、Notion 改過而退回舊版的卡
+//   node scripts/review-easy-check.mjs          列出用自動排版（沒有插圖）的卡：還沒有手工版、或 Notion 改過
 //   node scripts/review-easy-check.mjs --stamp  第二版內容已照 Notion 新內容改好後，重蓋指紋 src
 import { readFileSync, writeFileSync } from "node:fs";
 const root = new URL("../", import.meta.url);
@@ -28,7 +28,7 @@ for (const [subject, f] of Object.entries(FILES)) {
     continue;
   }
   console.log(`${subject}：Notion ${src.size} 張、第二版 ${easy.size} 張`);
-  for (const [label, list] of [["沒有第二版（顯示 Notion 原文）", none], ["Notion 改過，退回顯示 Notion 原文", old], ["Notion 已無此卡", gone]]) if (list.length) { bad += list.length; console.log(`  ⚠️ ${label}：${list.join("、")}`); }
+  for (const [label, list] of [["沒有手工版（自動排版、無插圖）", none], ["Notion 改過，目前自動排版、無插圖", old], ["Notion 已無此卡", gone]]) if (list.length) { bad += list.length; console.log(`  ⚠️ ${label}：${list.join("、")}`); }
 }
 if (!stamp) console.log(bad ? `共 ${bad} 張要處理` : "✓ 全部一致");
 process.exitCode = bad ? 1 : 0;
