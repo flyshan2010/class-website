@@ -1,5 +1,548 @@
 [
   {
+    "title": "社1-3 家鄉的服務業",
+    "subject": "社會",
+    "grade": "四下",
+    "version": "康軒",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "服務業的意義：提供服務，滿足食衣住行育樂的需求",
+      "四種服務人員：火車司機、便利商店店員、記者、銀行行員",
+      "服務方式大不同：依需求選擇、科技帶來的新服務",
+      "新興職業：網路媒體、線上教學、寵物相關職業",
+      "小小探究家：用流程圖看鉛筆怎麼來、各行各業分工"
+    ],
+    "date": "2027-03-02",
+    "dateEnd": "2027-03-03",
+    "dateAuto": true,
+    "note": "臺南在地例子 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/18nbkgvqSAk_8wMPTsKhQSYWR-KJmA3wk/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/3.review.html"
+    }
+  },
+  {
+    "title": "數L2-2 先乘除後加減",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "沒有括號時：先算乘除，再算加減",
+      "逐步求解：還沒算的部分照抄到下一行",
+      "乘除的部分不用加括號：米桶、麵粉、麵團",
+      "要先算加減，括號就不能省略",
+      "有括號和沒有括號，答案可能不一樣"
+    ],
+    "date": "2027-02-24",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/3.review.html"
+    }
+  },
+  {
+    "title": "國L2-3 綠色魔法學校 第三節 形式深究",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "寫出樣子：用兩個短語把景物寫清楚",
+      "連接句子：既……又……、不僅……還……",
+      "換個說法：設問、「究竟」、擬人",
+      "照著順序：順敘、遊記、第一人稱、前後呼應"
+    ],
+    "date": "2027-02-24",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "與國L2-1、2-2、2-4 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/3.review.html"
+    }
+  },
+  {
+    "title": "國L2-2 綠色魔法學校 第二節 內容理解",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "通風塔：熱空氣上升、留下空間、冷空氣流進來",
+      "百葉通風門：門扇像魚鰓，調節室內空氣",
+      "屋頂的太陽能板：減少建築吸熱、把陽光轉換成電能",
+      "船隻造型的控制臺：隨季節調整太陽能板角度",
+      "主旨：會呼吸的房子與節能減碳"
+    ],
+    "date": "2027-02-23",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "與國L2-1、2-3、2-4 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/3.review.html"
+    }
+  },
+  {
+    "title": "國L2-1 綠色魔法學校 第一節 字詞語詞及大意",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "生字：十五個生字分四家族（建築致棟／囪強覽塔／設悶施／簾瓢僅碳）",
+      "形近字看部首：瓢飄漂、簾廉鐮、棟凍陳、覽纜欖",
+      "多音字：悶（悶熱／煩悶）、強（強大／勉強／倔強）",
+      "語詞：興致、導覽、設施、映入眼簾、節能減碳",
+      "課文結構與大意：參觀緣起 → 建築特色 → 感想"
+    ],
+    "date": "2027-02-22",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "與國L2-2～2-4 同屬第二課，原教材 PDF 四節共用。總結影片（不公開，99.5 秒，已嵌入教學網站課尾）：https://youtu.be/SosbiGq5uvk 。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/3.review.html"
+    }
+  },
+  {
+    "title": "社1-2 家鄉的工業",
+    "subject": "社會",
+    "grade": "四下",
+    "version": "康軒",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "工業的意義：把原料加工，做成產品",
+      "工廠怎麼生產：牛奶、襪子、自行車、電子工廠與生產線分工",
+      "早期和現在：從手工到機器、遠端監控，人也要學習",
+      "紡織業轉型：研發機能布料、寶特瓶做球衣",
+      "環保再利用：咖啡渣和魚鱗也能做衣服"
+    ],
+    "date": "2027-02-22",
+    "dateEnd": "2027-02-24",
+    "dateAuto": true,
+    "note": "臺南在地例子、無人工廠各 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1Sf3Iei3V8r0JcPIWsY9PGdrDuBYyI8HY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/3.review.html"
+    }
+  },
+  {
+    "title": "數L2-1 列式與逐步求解",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "併成一個算式：先算的部分加上括號",
+      "逐步求解：用等號一行一行寫，還沒算的照抄",
+      "括號在前或在後，都先算括號",
+      "括號裡是乘法：先算書櫃的總格數",
+      "一次減掉合起來的數：先算衣櫃有多高"
+    ],
+    "date": "2027-02-19",
+    "dateEnd": "2027-02-22",
+    "dateAuto": true,
+    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-5 概數的應用",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "看情境選方法：裝滿用捨去、才夠用進入",
+      "兩都市人口：三種方法取概數到萬位",
+      "想成「幾個萬」：先取概數再算加減乘除",
+      "比較誤差：合起來常用四捨五入法",
+      "褪色的發票：從概數倒推原來的價錢"
+    ],
+    "date": "2027-02-18",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。本節是第一單元最後一節，沒有下節小考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/3.review.html"
+    }
+  },
+  {
+    "title": "國L1-4 稻間鴨 第四節 綜合整理",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "讀詩看三層：大意、主旨、寫法",
+      "整課地圖：背景 → 經過 → 結果",
+      "延伸閱讀〈傘〉：字排成一把傘，大的照顧小的",
+      "寫作〈稻間鴨自序〉：用「我」寫三段",
+      "大自然的好朋友：互相幫忙"
+    ],
+    "date": "2027-02-18",
+    "dateEnd": "2027-02-19",
+    "dateAuto": true,
+    "note": "與國L1-1～1-3 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-4 四捨五入法",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "四捨五入法：看指定位數的下一位，0 到 4 就捨去，5 到 9 就進 1",
+      "看長條圖和數線：有沒有超過一半",
+      "剛好在正中間：數學上約定進 1",
+      "只看下一位，不從個位一路進上來",
+      "指定位數是 9，再加 1 要往前進位"
+    ],
+    "date": "2027-02-17",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件捨去法、無條件進入法只拿來對照結果；「判斷用哪一種方法」是 1-5 的內容，本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/3.review.html"
+    }
+  },
+  {
+    "title": "國L1-3 稻間鴨 第三節 形式深究",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "圖像詩：用字、顏色、位置畫出稻田",
+      "類疊：疊字與類字，動作更活潑",
+      "動作句型：（）過來，（）過去；（）呀（），（）呀（）",
+      "雙關、擬人、感嘆：換個說法",
+      "順敘：照稻子長大的順序寫"
+    ],
+    "date": "2027-02-17",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "與國L1-1、1-2、1-4 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/3.review.html"
+    }
+  },
+  {
+    "title": "國L1-2 稻間鴨 第二節 內容理解",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "閱讀三步驟：找一找、想一想、說一說",
+      "線索推論：小農夫＝鴨子、小祕密＝剛冒出的稻穗",
+      "兩種叫聲：呷呷呷（吃害蟲）、甲甲甲（最好的稻禾）",
+      "稻子長大與鴨子走動：苗 → 禾 → 稻 → 穗",
+      "主旨：人和大自然互相幫忙，和諧共處"
+    ],
+    "date": "2027-02-16",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "與國L1-1、1-3、1-4 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-3 無條件進入法",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "無條件進入法：指定位數後面不是全部為 0，就進 1",
+      "取概數到千位、百位：只用千元鈔、百元鈔付錢",
+      "剛好整千、整百：後面全部是 0，不用進 1",
+      "最少要買幾盒才夠：有剩下的，再多 1 盒",
+      "和無條件捨去法對照：同一個數，概數不同"
+    ],
+    "date": "2027-02-15",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件捨去法只在教學頁對照，評量不考；四捨五入法（1-4）本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/3.review.html"
+    }
+  },
+  {
+    "title": "社1-1 家鄉的農、漁、畜牧業",
+    "subject": "社會",
+    "grade": "四下",
+    "version": "康軒",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "三種產業：農業種作物、漁業捕撈或養殖、畜牧業養禽畜",
+      "自然環境與產業：平原、丘陵、海邊、牧場（靠山吃山、靠海吃海）",
+      "農業轉型：溫室、改良品種、產銷履歷、文心蘭達人的故事",
+      "漁業轉型：遠端監控水質、寒流時用加熱設施",
+      "畜牧業轉型：抗病品種、自動餵食給水、改善環境"
+    ],
+    "date": "2027-02-15",
+    "dateEnd": "2027-02-17",
+    "dateAuto": true,
+    "note": "臺南在地例子、林業充電站各 1 頁，只介紹、不列入評量。12/26 加總結影片：1.teach 第 37 頁（重點總結之前），「四下社1-1家鄉的農漁畜牧業總結影片」90 秒，YouTube 不公開 https://youtu.be/PxfFvvLXNpw ；離線可看頁內旁白稿；Drive 檔名同影片名（前綴 1a）；lessons 205acbd，線上 200。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1i8tMHm3QgF2aYaxWL_BXWcj2Dri9FrK9/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/3.review.html"
+    }
+  },
+  {
+    "title": "國L1-1 稻間鴨 第一節 字詞語詞及大意",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "生字：十三個生字分四家族（苗禾穗／雄赳昂巡／呷甲喚／豐季燦）",
+      "部件辨字：「甲」不出頭、「申」出頭（呷鴨押／伸神）",
+      "形近字：喚換煥、昂仰迎、苗描笛、季秀委",
+      "疊字語詞：雄赳赳、氣昂昂、金燦燦",
+      "課文結構與大意：耕種背景 → 經過 → 結果"
+    ],
+    "date": "2027-02-15",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "與國L1-2～1-4 同屬第一課，原教材 PDF 四節共用。2026-12-25 加總結影片：教學網站第 40 頁（共 41 頁，重點總結前一頁）， https://youtu.be/fMox2f0chFU （不公開；四下國1-1字詞語詞及大意總結影片，73 秒），離線替代為頁內旁白稿，影片檔在正本資料夾，lessons 1182231，線上 200。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-2 無條件捨去法",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "無條件捨去法：指定位數後面的數全部捨去寫成 0",
+      "取概數到千位、百位：只算整千元、整百元",
+      "裝滿幾袋：裝不滿的捨去，和除法的商一樣",
+      "記法：用「≈」表示大約等於",
+      "取到不同位數：同一個數，概數不同"
+    ],
+    "date": "2027-02-12",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件進入法（1-3）、四捨五入法（1-4）本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/3.review.html"
+    }
+  },
+  {
+    "title": "數L1-1 生活中的概數",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "概數的意義：用大約的數來表示",
+      "線索詞：大約、接近、差不多、將近",
+      "用概數的理由：一直在變、不需太精準、很難算準",
+      "精確的數與概數：尾數有 0 不一定是概數",
+      "說法合理嗎：概數要接近真正的數"
+    ],
+    "date": "2027-02-11",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。取概數的方法留到 1-2～1-4，本節不教也不考。2026-12-26 加總結影片：課程教學第 27 頁，四下數1-1生活中的概數總結影片，89 秒，YouTube 不公開，頁內附旁白稿，Drive 序號 1a，lessons 4a5f67c，線上 200。影片網址 https://youtu.be/erOlZ5ulItA 。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/3.review.html"
+    }
+  },
+  {
     "title": "數R2-4 期末總複習第4輪｜第六～十單元 考前模擬",
     "subject": "數學",
     "grade": "四上",
@@ -53,7 +596,7 @@
     "date": "2027-01-04",
     "dateEnd": "2027-01-11",
     "dateAuto": true,
-    "note": "期末複習 W19（1/04–1/06）＋W20 的 1/11，共 4 節；第 4 輪（觀念澄清與考前對照卡）。實測：1600×900 投影三份最高 894px（teach 810／practice 894／review 810）無溢出；逐步揭露三項通過；quiz 正解與是非題答案帶逐題比對 0 異常；五頁線上 HTTP 200。撞題：同資料夾 0 處；紙本 vs 前三輪已上線網頁 0 處（改寫 12 題）。紙本：六合一×3（0.前測 20 分鐘／4.評量 40 分鐘 15 選 5 填 2 問答／4b.觀念卷 15 分鐘（1/11））＋差異化三份＋3a.對照卡_考前帶回家（A4 一頁三張、八張可剪下），存 Drive 正本，未進公開 repo。",
+    "note": "期末複習 W19（1/04–1/06）＋W20 的 1/11，共 4 節；第 4 輪（觀念澄清與考前對照卡）。實測：1600×900 投影三份最高 894px（teach 810／practice 894／review 810）無溢出；逐步揭露三項通過；quiz 正解與是非題答案帶逐題比對 0 異常；五頁線上 HTTP 200。撞題：同資料夾 0 處；紙本 vs 前三輪已上線網頁 0 處（改寫 12 題）。紙本：六合一×3（0.前測 20 分鐘／4.評量 40 分鐘 15 選 5 填 2 問答／4b.觀念卷 15 分鐘（1/11））＋差異化三份＋3a.對照卡_考前帶回家（A4 一頁三張、八張可剪下），存 Drive 正本，未進公開 repo。 2026-12-26 加總結影片：1.teach 第 37 頁（重點總結前），影片名「社R2-4期末總複習第4輪總結影片」，97 秒，lessons 73ff3d1，YouTube 不公開 https://youtu.be/e2fPjBV6y3U",
     "links": {
       "material": "",
       "pretest": "https://flyshan2010.github.io/lessons/4上-社會-社R2-4-期末總複習第4輪/0.pretest.html",
@@ -3674,549 +4217,6 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4上-社會-社1-1-家鄉在哪裡/3.review.html"
-    }
-  },
-  {
-    "title": "數L2-2 先乘除後加減",
-    "subject": "數學",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "沒有括號時：先算乘除，再算加減",
-      "逐步求解：還沒算的部分照抄到下一行",
-      "乘除的部分不用加括號：米桶、麵粉、麵團",
-      "要先算加減，括號就不能省略",
-      "有括號和沒有括號，答案可能不一樣"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/3.review.html"
-    }
-  },
-  {
-    "title": "國L2-3 綠色魔法學校 第三節 形式深究",
-    "subject": "國語",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "寫出樣子：用兩個短語把景物寫清楚",
-      "連接句子：既……又……、不僅……還……",
-      "換個說法：設問、「究竟」、擬人",
-      "照著順序：順敘、遊記、第一人稱、前後呼應"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "與國L2-1、2-2、2-4 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/3.review.html"
-    }
-  },
-  {
-    "title": "數L2-1 列式與逐步求解",
-    "subject": "數學",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "併成一個算式：先算的部分加上括號",
-      "逐步求解：用等號一行一行寫，還沒算的照抄",
-      "括號在前或在後，都先算括號",
-      "括號裡是乘法：先算書櫃的總格數",
-      "一次減掉合起來的數：先算衣櫃有多高"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-1-列式與逐步求解/3.review.html"
-    }
-  },
-  {
-    "title": "國L2-2 綠色魔法學校 第二節 內容理解",
-    "subject": "國語",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "通風塔：熱空氣上升、留下空間、冷空氣流進來",
-      "百葉通風門：門扇像魚鰓，調節室內空氣",
-      "屋頂的太陽能板：減少建築吸熱、把陽光轉換成電能",
-      "船隻造型的控制臺：隨季節調整太陽能板角度",
-      "主旨：會呼吸的房子與節能減碳"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "與國L2-1、2-3、2-4 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-2-內容理解/3.review.html"
-    }
-  },
-  {
-    "title": "數L1-5 概數的應用",
-    "subject": "數學",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "看情境選方法：裝滿用捨去、才夠用進入",
-      "兩都市人口：三種方法取概數到萬位",
-      "想成「幾個萬」：先取概數再算加減乘除",
-      "比較誤差：合起來常用四捨五入法",
-      "褪色的發票：從概數倒推原來的價錢"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。本節是第一單元最後一節，沒有下節小考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-5-概數的應用/3.review.html"
-    }
-  },
-  {
-    "title": "國L2-1 綠色魔法學校 第一節 字詞語詞及大意",
-    "subject": "國語",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "生字：十五個生字分四家族（建築致棟／囪強覽塔／設悶施／簾瓢僅碳）",
-      "形近字看部首：瓢飄漂、簾廉鐮、棟凍陳、覽纜欖",
-      "多音字：悶（悶熱／煩悶）、強（強大／勉強／倔強）",
-      "語詞：興致、導覽、設施、映入眼簾、節能減碳",
-      "課文結構與大意：參觀緣起 → 建築特色 → 感想"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "與國L2-2～2-4 同屬第二課，原教材 PDF 四節共用。總結影片（不公開，99.5 秒，已嵌入教學網站課尾）：https://youtu.be/SosbiGq5uvk 。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-1-字詞語詞及大意/3.review.html"
-    }
-  },
-  {
-    "title": "國L1-4 稻間鴨 第四節 綜合整理",
-    "subject": "國語",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "讀詩看三層：大意、主旨、寫法",
-      "整課地圖：背景 → 經過 → 結果",
-      "延伸閱讀〈傘〉：字排成一把傘，大的照顧小的",
-      "寫作〈稻間鴨自序〉：用「我」寫三段",
-      "大自然的好朋友：互相幫忙"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "與國L1-1～1-3 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-4-綜合整理/3.review.html"
-    }
-  },
-  {
-    "title": "數L1-4 四捨五入法",
-    "subject": "數學",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "四捨五入法：看指定位數的下一位，0 到 4 就捨去，5 到 9 就進 1",
-      "看長條圖和數線：有沒有超過一半",
-      "剛好在正中間：數學上約定進 1",
-      "只看下一位，不從個位一路進上來",
-      "指定位數是 9，再加 1 要往前進位"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件捨去法、無條件進入法只拿來對照結果；「判斷用哪一種方法」是 1-5 的內容，本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-4-四捨五入法/3.review.html"
-    }
-  },
-  {
-    "title": "國L1-3 稻間鴨 第三節 形式深究",
-    "subject": "國語",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "圖像詩：用字、顏色、位置畫出稻田",
-      "類疊：疊字與類字，動作更活潑",
-      "動作句型：（）過來，（）過去；（）呀（），（）呀（）",
-      "雙關、擬人、感嘆：換個說法",
-      "順敘：照稻子長大的順序寫"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "與國L1-1、1-2、1-4 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-3-形式深究/3.review.html"
-    }
-  },
-  {
-    "title": "數L1-3 無條件進入法",
-    "subject": "數學",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "無條件進入法：指定位數後面不是全部為 0，就進 1",
-      "取概數到千位、百位：只用千元鈔、百元鈔付錢",
-      "剛好整千、整百：後面全部是 0，不用進 1",
-      "最少要買幾盒才夠：有剩下的，再多 1 盒",
-      "和無條件捨去法對照：同一個數，概數不同"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件捨去法只在教學頁對照，評量不考；四捨五入法（1-4）本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-3-無條件進入法/3.review.html"
-    }
-  },
-  {
-    "title": "社1-3 家鄉的服務業",
-    "subject": "社會",
-    "grade": "四下",
-    "version": "康軒",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "服務業的意義：提供服務，滿足食衣住行育樂的需求",
-      "四種服務人員：火車司機、便利商店店員、記者、銀行行員",
-      "服務方式大不同：依需求選擇、科技帶來的新服務",
-      "新興職業：網路媒體、線上教學、寵物相關職業",
-      "小小探究家：用流程圖看鉛筆怎麼來、各行各業分工"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "臺南在地例子 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/18nbkgvqSAk_8wMPTsKhQSYWR-KJmA3wk/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/3.review.html"
-    }
-  },
-  {
-    "title": "國L1-2 稻間鴨 第二節 內容理解",
-    "subject": "國語",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "閱讀三步驟：找一找、想一想、說一說",
-      "線索推論：小農夫＝鴨子、小祕密＝剛冒出的稻穗",
-      "兩種叫聲：呷呷呷（吃害蟲）、甲甲甲（最好的稻禾）",
-      "稻子長大與鴨子走動：苗 → 禾 → 稻 → 穗",
-      "主旨：人和大自然互相幫忙，和諧共處"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "與國L1-1、1-3、1-4 同屬一課，依教學進度切為 4 節，非小節子題；原教材 PDF 四節共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-2-內容理解/3.review.html"
-    }
-  },
-  {
-    "title": "社1-2 家鄉的工業",
-    "subject": "社會",
-    "grade": "四下",
-    "version": "康軒",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "工業的意義：把原料加工，做成產品",
-      "工廠怎麼生產：牛奶、襪子、自行車、電子工廠與生產線分工",
-      "早期和現在：從手工到機器、遠端監控，人也要學習",
-      "紡織業轉型：研發機能布料、寶特瓶做球衣",
-      "環保再利用：咖啡渣和魚鱗也能做衣服"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "臺南在地例子、無人工廠各 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1Sf3Iei3V8r0JcPIWsY9PGdrDuBYyI8HY/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-2-家鄉的工業/3.review.html"
-    }
-  },
-  {
-    "title": "數L1-2 無條件捨去法",
-    "subject": "數學",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "無條件捨去法：指定位數後面的數全部捨去寫成 0",
-      "取概數到千位、百位：只算整千元、整百元",
-      "裝滿幾袋：裝不滿的捨去，和除法的商一樣",
-      "記法：用「≈」表示大約等於",
-      "取到不同位數：同一個數，概數不同"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。無條件進入法（1-3）、四捨五入法（1-4）本節不教也不考。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-2-無條件捨去法/3.review.html"
-    }
-  },
-  {
-    "title": "數L1-1 生活中的概數",
-    "subject": "數學",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "概數的意義：用大約的數來表示",
-      "線索詞：大約、接近、差不多、將近",
-      "用概數的理由：一直在變、不需太精準、很難算準",
-      "精確的數與概數：尾數有 0 不一定是概數",
-      "說法合理嗎：概數要接近真正的數"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "原教材 PDF 是第一單元整單元，數L1-1～1-5 共用。取概數的方法留到 1-2～1-4，本節不教也不考。2026-12-26 加總結影片：課程教學第 27 頁，四下數1-1生活中的概數總結影片，89 秒，YouTube 不公開，頁內附旁白稿，Drive 序號 1a，lessons 4a5f67c，線上 200。影片網址 https://youtu.be/erOlZ5ulItA 。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1xkRV0s4X5Ffrzt3wKI-hVTmrCywvKZZ-/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L1-1-生活中的概數/3.review.html"
-    }
-  },
-  {
-    "title": "社1-1 家鄉的農、漁、畜牧業",
-    "subject": "社會",
-    "grade": "四下",
-    "version": "康軒",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "三種產業：農業種作物、漁業捕撈或養殖、畜牧業養禽畜",
-      "自然環境與產業：平原、丘陵、海邊、牧場（靠山吃山、靠海吃海）",
-      "農業轉型：溫室、改良品種、產銷履歷、文心蘭達人的故事",
-      "漁業轉型：遠端監控水質、寒流時用加熱設施",
-      "畜牧業轉型：抗病品種、自動餵食給水、改善環境"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "臺南在地例子、林業充電站各 1 頁，只介紹、不列入評量。12/26 加總結影片：1.teach 第 37 頁（重點總結之前），「四下社1-1家鄉的農漁畜牧業總結影片」90 秒，YouTube 不公開 https://youtu.be/PxfFvvLXNpw ；離線可看頁內旁白稿；Drive 檔名同影片名（前綴 1a）；lessons 205acbd，線上 200。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1i8tMHm3QgF2aYaxWL_BXWcj2Dri9FrK9/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/3.review.html"
-    }
-  },
-  {
-    "title": "國L1-1 稻間鴨 第一節 字詞語詞及大意",
-    "subject": "國語",
-    "grade": "四下",
-    "version": "翰林",
-    "status": "進行中",
-    "stages": [
-      "起始評估",
-      "課程教學",
-      "差異化指導",
-      "學習評量"
-    ],
-    "points": [
-      "生字：十三個生字分四家族（苗禾穗／雄赳昂巡／呷甲喚／豐季燦）",
-      "部件辨字：「甲」不出頭、「申」出頭（呷鴨押／伸神）",
-      "形近字：喚換煥、昂仰迎、苗描笛、季秀委",
-      "疊字語詞：雄赳赳、氣昂昂、金燦燦",
-      "課文結構與大意：耕種背景 → 經過 → 結果"
-    ],
-    "date": "",
-    "dateEnd": "",
-    "dateAuto": false,
-    "note": "與國L1-2～1-4 同屬第一課，原教材 PDF 四節共用。2026-12-25 加總結影片：教學網站第 40 頁（共 41 頁，重點總結前一頁）， https://youtu.be/fMox2f0chFU （不公開；四下國1-1字詞語詞及大意總結影片，73 秒），離線替代為頁內旁白稿，影片檔在正本資料夾，lessons 1182231，線上 200。日期留空，等四下每日課程進度建好後由班網自動帶入。",
-    "links": {
-      "material": "https://drive.google.com/file/d/1NvVjqtBb5GNhwpIsDcBeebtDiJVXlo_D/view",
-      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/0.pretest.html",
-      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/1.teach.html",
-      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/2.practice.html",
-      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/4.exam.html",
-      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L1-1-字詞語詞及大意/3.review.html"
     }
   },
   {
