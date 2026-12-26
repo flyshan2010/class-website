@@ -245,9 +245,9 @@
   },
   "economy": {
     "totals": {
-      "supply": 19245,
-      "txCount": 5414,
-      "spend": 17726
+      "supply": 19205,
+      "txCount": 5415,
+      "spend": 17766
     },
     "weeks": [
       {
@@ -433,8 +433,8 @@
         "reward": 345,
         "penalty": 180,
         "interest": 0,
-        "spend": 865,
-        "spendCount": 12,
+        "spend": 905,
+        "spendCount": 13,
         "adjust": 205
       }
     ]
