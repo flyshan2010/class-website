@@ -134,9 +134,12 @@
      那節被換成別科 → 拿掉；換成本科 → 補一格。9/9 第三節調自 9/10 時，數學本週就是
      週三兩格、週四零格，同日兩行進度才排得進兩節（2026-09-14）。鍵名仍是「星期|節次」，
      因為一週只算一次，週內星期與日期一對一。 */
-  const availOf = (week, subject, holidays, term) => {
-    const list = (slots[subject] || []).filter(s => !holidays.has(s.dow));
-    days.filter(d => d.week === week && termOf(d.date) === term && !d.holiday).forEach(d => {
+  /* 對齊的分組＝學期，預排日另成一組（2026-12-27）：1/21、1/22 算「四下」、週次又是 21，
+     不分開就會和 6/28 那週併成一週，6/28 的彈性補充冒出「寒假銜接」。 */
+  const groupOf = iso => termOf(iso) + (weekOfDate(iso)?.預排日?.includes(iso) ? "｜預排日" : "");
+  const availOf = (week, subject, openDows, group) => {
+    const list = (slots[subject] || []).filter(s => openDows.has(s.dow));
+    days.filter(d => d.week === week && groupOf(d.date) === group && !d.holiday).forEach(d => {
       Object.entries((ovDoc.days || {})[d.date] || {}).forEach(([period, ov]) => {
         const i = list.findIndex(s => s.dow === d.dow && s.period === period);
         const mine = SUBJ_BASE(ov.subject) === subject;
@@ -149,20 +152,21 @@
     });
     return list.sort((x, y) => x.dow - y.dow || x.order - y.order);
   };
-  const alignWeek = (week, term) => {
-    const cacheKey = `${term}|${week}`;
+  const alignWeek = (week, group) => {
+    const cacheKey = `${group}|${week}`;
     if (alignCache.has(cacheKey)) return alignCache.get(cacheKey);
     const wk = (planDoc.weeks || {})[String(week)] || {};
-    const holidays = new Set(days.filter(d => d.week === week && termOf(d.date) === term && d.holiday).map(d => d.dow));
+    // 這一組真的有上課的星期幾。不能只扣放假日：預排日那組只有週四、週五，進度遞補到不存在的週一就看不到了
+    const openDows = new Set(days.filter(d => d.week === week && groupOf(d.date) === group && !d.holiday).map(d => d.dow));
     const plan = new Map();               // "星期|節次名" → {subject, text, unit}
     const extras = [];
     Object.keys(wk).forEach(subject => {
-      const entries = (wk[subject] || []).filter(e => !e.date || termOf(e.date) === term);
+      const entries = (wk[subject] || []).filter(e => !e.date || groupOf(e.date) === group);
       if (!entries.length) return;
       const marked = entries.filter(e => SECTION_RE.test(e.text));
       const core = marked.length ? marked : entries;
       const ordered = [...core, ...entries.filter(e => !core.includes(e))];
-      const avail = availOf(week, subject, holidays, term);
+      const avail = availOf(week, subject, openDows, group);
       const taken = new Set();            // 已被占用的 avail index
       const put = (idx, e) => {
         taken.add(idx);
@@ -190,7 +194,7 @@
       return seen.has(key) ? false : (seen.add(key), true);
     });
     const out = { plan, extras: uniq };
-    alignCache.set(week, out);
+    alignCache.set(cacheKey, out);
     return out;
   };
 
@@ -605,7 +609,7 @@
     if (!day) return '<p class="empty-hint">這一天沒有課程安排。</p>';
     const isToday = selected === todayISO;
     const isPast = selected < todayISO;
-    const { plan, extras } = alignWeek(day.week, termOf(day.date));   // 依當下的日課表現算
+    const { plan, extras } = alignWeek(day.week, groupOf(day.date));   // 依當下的日課表現算
 
     const title = `
       <div class="cp-day-head ${isPast ? "past" : ""}">
