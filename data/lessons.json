@@ -1,5 +1,37 @@
 [
   {
+    "title": "數L2-4 四則運算的性質",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "連續減兩個數：先減哪一個都可以",
+      "先減再加，也可以先加再減",
+      "先乘再除，也可以先除再乘",
+      "換位置時，符號跟著數字一起搬",
+      "先觀察數字，找比較好算的順序"
+    ],
+    "date": "2027-03-03",
+    "dateEnd": "",
+    "dateAuto": true,
+    "note": "一天上完：教學頁第 1～25 頁（課本 35～36，數習 26～27）。原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，由班網依每日課程進度帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-4-四則運算的性質/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-4-四則運算的性質/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-4-四則運算的性質/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-4-四則運算的性質/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-4-四則運算的性質/3.review.html"
+    }
+  },
+  {
     "title": "社1-3 家鄉的服務業",
     "subject": "社會",
     "grade": "四下",
@@ -29,6 +61,69 @@
       "differentiated": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/2.practice.html",
       "exam": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/4.exam.html",
       "review": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/3.review.html"
+    }
+  },
+  {
+    "title": "數L2-3 由左而右算",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "沒有括號，只有加減或只有乘除：由左而右算",
+      "拿掉括號，算的順序沒有變，才可以省略",
+      "三個約定：括號先算、先乘除後加減、由左而右算",
+      "三個數連乘：先乘哪兩個數，答案都一樣"
+    ],
+    "date": "2027-02-25",
+    "dateEnd": "2027-02-26",
+    "dateAuto": true,
+    "note": "分兩天上：第 1 天教學頁第 1～31 頁（課本 29～32，數習 22～23）；第 2 天從第 32 頁起（課本 33～34，數習 24～25）。原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，由班網依每日課程進度帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-3-由左而右算/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L2-3-由左而右算/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L2-3-由左而右算/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L2-3-由左而右算/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L2-3-由左而右算/3.review.html"
+    }
+  },
+  {
+    "title": "國L2-4 綠色魔法學校 第四節 綜合整理",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "整課收束：大意、主旨、寫法三層與整課地圖",
+      "描寫建築：先寫外觀，再寫功能",
+      "參觀順序：由外而內，帶讀者走一圈",
+      "寫作：〈我的理想校園〉，從需要找點子，分四段",
+      "分享：說清楚，選一句回應同學"
+    ],
+    "date": "2027-02-25",
+    "dateEnd": "2027-02-26",
+    "dateAuto": true,
+    "note": "與國L2-1～2-3 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-4-綜合整理/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L2-4-綜合整理/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L2-4-綜合整理/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L2-4-綜合整理/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L2-4-綜合整理/3.review.html"
     }
   },
   {
