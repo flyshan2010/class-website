@@ -3986,7 +3986,7 @@
     "date": "",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "臺南在地例子、林業充電站各 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "note": "臺南在地例子、林業充電站各 1 頁，只介紹、不列入評量。12/26 加總結影片：1.teach 第 37 頁（重點總結之前），「四下社1-1家鄉的農漁畜牧業總結影片」90 秒，YouTube 不公開 https://youtu.be/PxfFvvLXNpw ；離線可看頁內旁白稿；Drive 檔名同影片名（前綴 1a）；lessons 205acbd，線上 200。日期留空，等四下每日課程進度建好後由班網自動帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/1i8tMHm3QgF2aYaxWL_BXWcj2Dri9FrK9/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-1-家鄉的農漁畜牧業/0.pretest.html",
@@ -4073,7 +4073,7 @@
     "date": "2026-12-26",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "L3 平時卷考後檢討，33 頁，一頁只做一件事。只有全班合計得分率與自編題，無個資、無原卷題目。產生器：教學簡報/_工具/平時卷複習/exam_kit.py 檢討_社會",
+    "note": "L3 平時卷考後檢討，35 頁，一頁只做一件事，對照內容用大卡。只有全班合計得分率與自編題，無個資、無原卷題目。產生器：教學簡報/_工具/平時卷複習/exam_kit.py 檢討_社會",
     "links": {
       "material": "",
       "pretest": "",
