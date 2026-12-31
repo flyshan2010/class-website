@@ -3,7 +3,7 @@
 // 合成週＝2030-01-07（一）～01-13（日），學期週同界線；真行事曆的回歸題在 sim/school-days.mjs。
 import test from "node:test";
 import assert from "node:assert/strict";
-import { closingVerdict, weekInfo } from "./school-days.mjs";
+import { attendDays, closingVerdict, weekInfo } from "./school-days.mjs";
 
 const WEEKS = { 學期: [{ 週: [{ 起: "2030-01-07", 迄: "2030-01-13", 標籤: "合成第1週(1/7-1/11)" }] }] };
 const MON_FRI = ["2030-01-07", "2030-01-08", "2030-01-09", "2030-01-10", "2030-01-11"];
@@ -82,4 +82,10 @@ test("每一行開頭都是三支原文比對的三種之一", () => {
   for (const off of [[], ["2030-01-11"], MON_FRI]) {
     for (const d of [...MON_FRI, SAT, SUN]) assert.match(v(plan(off), d).line, /^CLOSING-DAY: (YES|NO|UNKNOWN)｜/);
   }
+});
+
+test("attendDays：放假日不算、評量日算；整週不在 daily-plan 就丟錯", () => {
+  const P = { days: MON_FRI.map((date, i) => ({ date, holiday: i >= 3, note: i === 3 ? "期末定期評量" : "" })) };
+  assert.deepEqual(attendDays(P, MON_FRI), MON_FRI.slice(0, 4));
+  assert.throws(() => attendDays({ days: [] }, MON_FRI), /判不出/);
 });

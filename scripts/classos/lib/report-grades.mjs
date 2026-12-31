@@ -229,8 +229,10 @@ export function selAbilities(r, opt = V11) {
 const selScore = h => Math.min(5, Math.max(1, Math.floor((h + 7) / 2)));
 
 /** 一位學生本週 SEL 五能力。prev＝上週分數（沒有就 3）；該能力本週沒有任何計入項目 → 沿用上週。
- *  回傳 { 分數: {能力: 1–5}, 整週好習慣: ["本週天天潔牙", …] }（有請假的週改「本週到校的每一天都有潔牙／準時」）（後者給 SEL 觀察引用當證據）。 */
-export function sel(recs, days, prev = {}, opt = V11) {
+ *  回傳 { 分數: {能力: 1–5}, 整週好習慣: ["本週天天潔牙", …] }（有請假的週改「本週到校的每一天都有潔牙／準時」）（後者給 SEL 觀察引用當證據）。
+ *  attend＝本週有上課的日子（school-days.mjs 的 attendDays）。放假日不算到校，上課日全部請假就不給整週好習慣
+ *  （2026-12-31 老師同意：1/1 放假、12/28–12/31 都請假的學生被多給 0.5×2）。 */
+export function sel(recs, days, prev = {}, opt = V11, attend = days) {
   const rs = norm(recs);
   const h = Object.fromEntries(SEL_ABILITIES.map(a => [a, null]));
   const add = (a, v) => { h[a] = (h[a] ?? 0) + v; };
@@ -250,7 +252,7 @@ export function sel(recs, days, prev = {}, opt = V11) {
     const set = new Set(days);
     const inWeek = rs.filter(r => set.has(r.date));
     const leave = new Set(inWeek.filter(r => r.desc.includes(LEAVE)).map(r => r.date));
-    if (days.some(d => !leave.has(d))) {
+    if (attend.some(d => !leave.has(d))) {
       // 有請假的週：分數照給，字改成「到校的每一天」，報告不寫成天天（老師 2026-12-19）
       const each = days.some(d => leave.has(d)) ? "本週到校的每一天都" : "本週天天";
       if (!inWeek.some(r => r.pn === "－" && has(r, TEETH))) habits.push(each === "本週天天" ? "本週天天潔牙" : each + "有潔牙");
@@ -264,8 +266,8 @@ export function sel(recs, days, prev = {}, opt = V11) {
 }
 
 /** 一位學生本週全部機器判。 */
-export function gradeStudent(recs, days, prevSel = {}) {
-  const p = participation(recs, days), h = homework(recs, days), l = life(recs, days), c = contentFromRecords(recs), e = sel(recs, days, prevSel);
+export function gradeStudent(recs, days, prevSel = {}, attend = days) {
+  const p = participation(recs, days), h = homework(recs, days), l = life(recs, days), c = contentFromRecords(recs), e = sel(recs, days, prevSel, V11, attend);
   return {
     上課參與: p.grade, 作業成績: h.grade, 生活常規: l.grade, 內容評量: c.grade, 生活技能分數: l.skill,
     週分數: { 上課參與: p.score, 作業: h.score, 生活: l.score },

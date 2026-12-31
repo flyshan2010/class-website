@@ -250,3 +250,11 @@ test("SEL：有請假的週，整週好習慣分數照給、字改成「到校�
   assert.deepEqual(r.整週好習慣, ["本週到校的每一天都有潔牙", "本週到校的每一天都準時"]);
   assert.deepEqual(sel(D.map(leave), D).整週好習慣, []);          // 整週請假仍不給
 });
+
+test("SEL：有放假的週，上課日全部請假＝不給整週好習慣、沿用上週；有到校一天就照給", () => {
+  const attend = D.slice(0, 4);                                    // 週五放假（2026-12-31 第18週實例）
+  const r = gradeStudent(attend.map(leave), D, { 自我管理: 3 }, attend);
+  assert.deepEqual(r.SEL整週好習慣, []);
+  assert.equal(r.SEL.自我管理, 3);
+  assert.equal(gradeStudent(D.slice(0, 3).map(leave), D, {}, attend).SEL.自我管理, 4);
+});

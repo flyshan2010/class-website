@@ -15,11 +15,13 @@
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { queryAll, DS } from "./lib/notion.mjs";
+import { attendDays } from "./lib/school-days.mjs";
 import { weekDays, sel, gradeStudent, SEL_ABILITIES } from "./lib/report-grades.mjs";
 
 const arg = (process.env.WEEK_LABEL ?? "").trim();
 if (!arg) { console.error("❌ 要填 week（週次標籤，或「近N週」）"); process.exit(1); }
 const readJSON = async f => JSON.parse(await readFile(new URL(`../../data/${f}`, import.meta.url), "utf8"));
+const plan = await readJSON("daily-plan.json");
 const allWeeks = ((await readJSON("weeks.json")).學期 ?? []).flatMap(t => t.週 ?? []);
 const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
 const nRecent = Number(arg.match(/^近(\d+)週$/)?.[1] ?? 0);
@@ -53,7 +55,8 @@ const ok = b => (b ? "✅" : "❌");
 
 for (const W of targets) {
   const label = W.標籤, prevW = allWeeks[allWeeks.indexOf(W) - 1];
-  const days = weekDays(W.起);
+  const days = weekDays(W.起), attend = attendDays(plan, days);
+  let allLeave = 0;
   const logs = logsAll.filter(p => txt(p, "週次") === label);
   console.log(`\n📅 驗收 ${label}｜上週 ${prevW?.標籤 ?? "（無）"}｜在學 ${roster.length} 位｜本週紀錄 ${logs.length} 筆`);
   let noReport = 0, noPrev = 0, cells = 0, same = 0, gCells = 0, gSame = 0;
@@ -64,13 +67,14 @@ for (const W of targets) {
     const recs = logs.filter(p => rel(p, "學生").includes(s.id)).map(rec);
     const prev = scores(repOf(prevW?.標籤, s.id));
     if (!prev) noPrev++;
-    const mine = sel(recs, days, prev ?? {});
+    if (attend.length && attend.every(d => recs.some(r => r.date === d && r.desc.includes("到校請假")))) allLeave++;
+    const mine = sel(recs, days, prev ?? {}, undefined, attend);
     fp.push([s.seat, mine.分數]);
     // 沒計入項目的能力＝程式用上週分數（或 3）；上週分數故意設成 99 再跑一次，回 99 的就是沒計入項目
-    const probe = sel(recs, days, Object.fromEntries(SEL_ABILITIES.map(a => [a, 99])));
+    const probe = sel(recs, days, Object.fromEntries(SEL_ABILITIES.map(a => [a, 99])), undefined, attend);
     const rp = repOf(label, s.id), act = scores(rp);
     if (!rp) { noReport++; continue; }
-    const g = gradeStudent(recs, days, prev ?? {});
+    const g = gradeStudent(recs, days, prev ?? {}, attend);
     // 報告建好之後才補登的紀錄（程式看得到、當時寫報告的看不到）
     const late = logs.filter(p => rel(p, "學生").includes(s.id) && p.created_time > rp.created_time).length;
     lateRecs += late;
@@ -102,4 +106,5 @@ for (const W of targets) {
   const h = x => createHash("sha256").update(x).digest("hex").slice(0, 12);
   console.log(`🔑 程式指紋：全部 ${h(fp.map(([k, v]) => `${k}:${SEL_ABILITIES.map(a => v[a]).join(",")}`).join(";"))}｜` + SEL_ABILITIES.map(a => `${a} ${h(fp.map(([, v]) => v[a]).join(""))}`).join("、"));
   console.log(`③ 整週好習慣：${ok(habitStu > 0 && habitMiss === 0)} 有好習慣 ${habitStu} 位（${Object.entries(habitCount).map(([k, v]) => `${k} ${v}`).join("、") || "無"}）｜SEL 觀察有寫到 ${habitCited} 位、沒寫到 ${habitMiss} 位`);
+  console.log(`🏠 上課日 ${attend.length} 天｜上課日全部請假 ${allLeave} 位`);
 }

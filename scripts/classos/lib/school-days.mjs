@@ -50,6 +50,13 @@ const inRange = (plan, from, to) => (plan?.days ?? []).filter(x => x.date >= fro
 export const schoolDays = (plan, from, to) =>
   inRange(plan, from, to).filter(isSchoolDay).map(x => x.date).sort();
 
+/** 給定的日期裡有上課的那幾天（學習報告判「整週請假」用）。整週都不在 daily-plan＝判不出，丟錯，不當成有上課。 */
+export function attendDays(plan, days) {
+  const rows = (plan?.days ?? []).filter(x => days.includes(x.date));
+  if (!rows.length) throw new Error(`daily-plan.json 沒有 ${days[0]} 那一週，判不出哪幾天上課`);
+  return rows.filter(isSchoolDay).map(x => x.date).sort();
+}
+
 /** 區間內的工作日＝上課日扣掉校外活動日。 */
 export const workDays = (plan, from, to) =>
   inRange(plan, from, to).filter(x => isSchoolDay(x) && !isTripDay(x)).map(x => x.date).sort();

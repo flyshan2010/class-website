@@ -9,6 +9,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { queryAll, DS } from "./lib/notion.mjs";
+import { attendDays } from "./lib/school-days.mjs";
 import { weekDays, sel, SEL_ABILITIES } from "./lib/report-grades.mjs";
 
 const readJSON = async f => JSON.parse(await readFile(new URL(`../../data/${f}`, import.meta.url), "utf8"));
@@ -23,6 +24,7 @@ const avg = xs => (xs.length ? r1(xs.reduce((a, b) => a + b, 0) / xs.length) : "
 const V10 = { dedupeTeeth: false, weeklyHabits: false, hwMakeup: false, hwSelf: false };
 
 const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
+const plan = await readJSON("daily-plan.json");
 const terms = (await readJSON("weeks.json")).學期 ?? [];
 const term = terms.find(t => (t.週 ?? []).some(w => today >= w.起 && today <= w.迄)) ?? terms.at(-1);
 const weeks = (term.週 ?? []).filter(w => w.起 <= today);
@@ -55,7 +57,7 @@ for (const w of weeks) {
     const rp = reports.find(p => periodOf(p) === w.標籤 && anyRel(p, s.id));
     const act = rp && SEL_ABILITIES.every(a => Number.isFinite(scoreOf(rp, a)))
       ? Object.fromEntries(SEL_ABILITIES.map(a => [a, scoreOf(rp, a)])) : null;
-    const v11 = sel(recs, days, prevNew[s.seat] ?? {});
+    const v11 = sel(recs, days, prevNew[s.seat] ?? {}, undefined, attendDays(plan, days));
     prevNew[s.seat] = v11.分數;
     if (v11.整週好習慣.some(h => h.includes("潔牙"))) habitsTeeth++;
     if (v11.整週好習慣.some(h => h.includes("準時"))) habitsLate++;
