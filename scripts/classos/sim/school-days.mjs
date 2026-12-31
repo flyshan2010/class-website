@@ -53,8 +53,8 @@ eq("W21 休業式 1/20 算上課日、不算工作日", [weekInfo(plan, "2027-01
 eq("W21 帶學期週 迄=1/20 → 收尾日 1/20", weekInfo(plan, "2027-01-18", { from: "2027-01-18", to: "2027-01-20" }).closingDay, "2027-01-20");
 
 // 判不出：資料沒有那一週
-eq("資料外的週 known=false", weekInfo(plan, "2027-03-03").known, false);
-eq("資料外的週不是收尾日", weekInfo(plan, "2027-03-03").isClosingDay, false);
+eq("資料外的週 known=false", weekInfo(plan, "2030-03-06").known, false);
+eq("資料外的週不是收尾日", weekInfo(plan, "2030-03-06").isClosingDay, false);
 
 // 合成：整週放假
 const syn = { days: [{ date: "2030-01-07", holiday: true, note: "春節" }] };
