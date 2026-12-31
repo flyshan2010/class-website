@@ -468,6 +468,10 @@
     history.replaceState(null, "", u);
   };
 
+  /* 資料標「放假」但學生有到校的日子（定期評量、休業式），不可畫成 🏖（2026-12-31 老師回報 1/20）。
+     判定同 scripts/classos/lib/school-days.mjs 的 ATTEND_RE。 */
+  const attendIcon = day => /休業式/.test(day.note || "") ? "🎓" : /定期評量/.test(day.note || "") ? "📝" : "";
+
   /* ── 月曆（找某一天用） ───────────────────────────────────── */
   const monthGrid = () => {
     const [y, m] = viewMonth.split("-").map(Number);
@@ -481,11 +485,11 @@
       const day = dayByDate.get(iso);
       const cls = ["cp-cell"];
       if (!day) cls.push("off");                     // 沒有課程安排的日子（週末／寒暑假）
-      if (day?.holiday) cls.push("holiday");
+      if (day?.holiday && !attendIcon(day)) cls.push("holiday");
       if (iso < todayISO) cls.push("past");
       if (iso === todayISO) cls.push("today");
       if (iso === selected) cls.push("sel");
-      const tag = day ? (day.holiday ? "🏖" : `W${day.week}`) : "";
+      const tag = day ? (day.holiday ? attendIcon(day) || "🏖" : `W${day.week}`) : "";
       cells.push(day
         ? `<button type="button" class="${cls.join(" ")}" data-date="${iso}">
              <span class="cp-cell-d">${d}</span><span class="cp-cell-t">${tag}</span></button>`
@@ -629,7 +633,7 @@
 
     if (day.holiday) {
       return `${title}
-        <div class="cp-holiday">🏖️ 本日不排新課${day.note ? `：${App.esc(day.note)}` : "。"}</div>
+        <div class="cp-holiday">${attendIcon(day) || "🏖️"} 本日不排新課${day.note ? `：${App.esc(day.note)}` : "。"}</div>
         ${extrasBlock(day.week, extras)}`;
     }
 
