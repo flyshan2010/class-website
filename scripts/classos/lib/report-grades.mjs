@@ -239,6 +239,28 @@ const selScore = h => Math.min(5, Math.max(1, Math.floor((h + 7) / 2)));
 /** v12：合計為正不低於上週、合計為負不高於上週；正負抵銷（0）或查無上週 → 照公式。 */
 const withTrend = (score, h, p) => (!p || h === 0 ? score : h > 0 ? Math.max(score, p) : Math.min(score, p));
 
+// ── 五向度的國語／數學／社會／人際互動（2027-01-01 起由程式判，報告直接抄；生活技能另算，見 4-4）──
+export const DIMS = ["國語", "數學", "社會", "人際互動"];
+/** 一筆紀錄算進哪個向度（null＝不計）。作業、評量不計；協助發作業／協助老師歸人際互動。 */
+export function dimOf(r) {
+  if (SETTLE.test(r.desc ?? "")) return null;
+  if (r.category === "人際互動" || has(r, HELP)) return "人際互動";
+  if (r.category !== "課堂表現" && !has(r, TALLY)) return null;
+  const s = subjectKey(r.subject);
+  return DIMS.slice(0, 3).includes(s) ? s : null;
+}
+/** 四向度分數：3＋Σ(±程度×0.5)，程度空白當 1，中性不加不扣；整週沒紀錄（含中性）沿用上週，查無上週＝3。
+ *  2027-01-04 起（v12，老師 2027-01-01 裁定）同 SEL：合計為正不低於上週、合計為負不高於上週。 */
+export function dims(recs, days, prev = {}, opt = selRule(days)) {
+  const h = Object.fromEntries(DIMS.map(d => [d, null]));
+  for (const r of norm(recs)) {
+    const d = dimOf(r);
+    if (d) h[d] = (h[d] ?? 0) + (r.pn === "＋" ? 1 : r.pn === "－" ? -1 : 0) * (r.level ?? 1);
+  }
+  return Object.fromEntries(DIMS.map(d => [d, h[d] === null ? (Number(prev[d]) || 3)
+    : opt.keepTrend ? withTrend(selScore(h[d]), h[d], Number(prev[d])) : selScore(h[d])]));
+}
+
 /** 一位學生本週 SEL 五能力。prev＝上週分數（沒有就 3）；該能力本週沒有任何計入項目 → 沿用上週。
  *  回傳 { 分數: {能力: 1–5}, 整週好習慣: ["本週天天潔牙", …] }（有請假的週改「本週到校的每一天都有潔牙／準時」）（後者給 SEL 觀察引用當證據）。
  *  attend＝本週有上課的日子（school-days.mjs 的 attendDays）。放假日不算到校，上課日全部請假就不給整週好習慣
@@ -278,11 +300,12 @@ export function sel(recs, days, prev = {}, opt = selRule(days), attend = days) {
 }
 
 /** 一位學生本週全部機器判。 */
-export function gradeStudent(recs, days, prevSel = {}, attend = days) {
+export function gradeStudent(recs, days, prevSel = {}, attend = days, prevDims = {}) {
   const p = participation(recs, days), h = homework(recs, days), l = life(recs, days), c = contentFromRecords(recs), e = sel(recs, days, prevSel, undefined, attend);
   return {
     上課參與: p.grade, 作業成績: h.grade, 生活常規: l.grade, 內容評量: c.grade, 生活技能分數: l.skill,
     週分數: { 上課參與: p.score, 作業: h.score, 生活: l.score },
+    向度分數: { ...dims(recs, days, prevDims), 生活技能: l.skill },
     SEL: e.分數, SEL整週好習慣: e.整週好習慣,
     ...(c.why ? { 需人工: c.why } : {}),
     週外紀錄: p.outside + h.outside + l.outside,

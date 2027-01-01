@@ -8,6 +8,8 @@
  *   ② 上週報告分數有接上：每位都查得到上週五能力分數；本週某能力沒計入項目時，報告＝上週分數
  *   ③ 有整週好習慣的學生，SEL 觀察有寫到（潔牙／準時／作業交齊）
  * ⓪ 同一套「程式判、報告照抄」的四等第＋生活技能分數照抄率（看備料與照抄這兩段平常穩不穩；期考週內容評量改看成績庫，不比）
+ * ④ 國語／數學／社會／人際互動分數＝程式算的（2027-01-01 起程式判；更早的週次是 AI 照同一公式算，可當校準）
+ *    不同的格子只印「差幾分｜該格紀錄組成」的筆數，不印座號
  * week 填「近N週」＝最近 N 個已結束的週次各驗一次。
  * 指紋：程式算的全班五能力分數（座號由小到大）做 sha256 前 12 碼，本機重產的結果算同一個指紋就能比，不必把分數印出來。
  * 永遠只讀（只 import queryAll）。⚠️ PUBLIC repo：只印週次、人數與筆數，不印座號、姓名、事件描述。
@@ -16,7 +18,7 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { queryAll, DS } from "./lib/notion.mjs";
 import { attendDays } from "./lib/school-days.mjs";
-import { weekDays, sel, selRule, gradeStudent, SEL_ABILITIES } from "./lib/report-grades.mjs";
+import { weekDays, sel, selRule, gradeStudent, SEL_ABILITIES, DIMS, dims, dimOf } from "./lib/report-grades.mjs";
 
 const arg = (process.env.WEEK_LABEL ?? "").trim();
 if (!arg) { console.error("❌ 要填 week（週次標籤，或「近N週」）"); process.exit(1); }
@@ -40,6 +42,7 @@ const scores = p => { if (!p) return null; const o = {};
   for (const a of SEL_ABILITIES) { const v = val(p, `${a}分數`); if (v === "" || v === null || !Number.isFinite(Number(v))) return null; o[a] = Number(v); }
   return o; };
 
+const dimScores = p => { const o = {}; if (p) for (const d of DIMS) { const v = val(p, `${d}分數`); if (v !== "" && v !== null && Number.isFinite(Number(v))) o[d] = Number(v); } return o; };
 const roster = (await queryAll(DS.roster)).filter(p => P(p, "在學")?.checkbox)
   .map(p => ({ id: p.id, seat: num(p, "座號") })).filter(r => Number.isFinite(r.seat));
 const labels = new Set(targets.map(w => w.標籤));
@@ -62,7 +65,8 @@ for (const W of targets) {
   let noReport = 0, noPrev = 0, cells = 0, same = 0, gCells = 0, gSame = 0;
   const diff = Object.fromEntries(SEL_ABILITIES.map(a => [a, 0])), gDiff = Object.fromEntries([...GRADE_KEYS, "生活技能分數"].map(k => [k, 0]));
   let carryCells = 0, carryOk = 0, habitStu = 0, habitCited = 0, habitMiss = 0, lateRecs = 0, gBadStu = 0, gBadLate = 0;
-  const habitCount = {}, fp = [];
+  const habitCount = {}, fp = [], dDiff = Object.fromEntries(DIMS.map(d => [d, 0])), dWhy = {};
+  let dCells = 0, dSame = 0, dNoScore = 0;
   for (const s of roster) {
     const recs = logs.filter(p => rel(p, "學生").includes(s.id)).map(rec);
     const prev = scores(repOf(prevW?.標籤, s.id));
@@ -87,6 +91,17 @@ for (const W of targets) {
     const ls = val(rp, "生活技能分數");
     if (ls !== "" && ls !== null) { gCells++; if (Number(ls) === g.生活技能分數) gSame++; else gDiff.生活技能分數++; }
     if (gCells - gSame > gBefore) { gBadStu++; if (late) gBadLate++; }
+    const dPrev = dimScores(repOf(prevW?.標籤, s.id)), dAct = dimScores(rp), dMine = dims(recs, days, dPrev);
+    for (const d of DIMS) {
+      if (dAct[d] === undefined) { dNoScore++; continue; }
+      dCells++;
+      if (dAct[d] === dMine[d]) { dSame++; continue; }
+      dDiff[d]++;
+      const own = recs.filter(r => dimOf(r) === d);
+      const n = f => own.filter(f).length;
+      const key = `報告−程式 ${dAct[d] - dMine[d]}（上週 ${dPrev[d] ?? "無"}｜＋${n(r => /[+＋正]/.test(r.polarity))} －${n(r => /[-－負]/.test(r.polarity))} 中性${n(r => r.polarity === "中性")}｜程度空白${n(r => r.level === null)}｜舉手${n(r => r.desc.includes("舉手回答"))} 作答${n(r => r.desc.includes("課堂作答"))} 小組${n(r => r.desc.includes("小組"))} 協助${n(r => /協助發作業|協助老師/.test(r.desc))}${late ? "｜有補登" : ""}）`;
+      dWhy[key] = (dWhy[key] ?? 0) + 1;
+    }
     if (!act) continue;
     for (const a of SEL_ABILITIES) {
       cells++;
@@ -107,5 +122,7 @@ for (const W of targets) {
   const h = x => createHash("sha256").update(x).digest("hex").slice(0, 12);
   console.log(`🔑 程式指紋：全部 ${h(fp.map(([k, v]) => `${k}:${SEL_ABILITIES.map(a => v[a]).join(",")}`).join(";"))}｜` + SEL_ABILITIES.map(a => `${a} ${h(fp.map(([, v]) => v[a]).join(""))}`).join("、"));
   console.log(`③ 整週好習慣：${ok(habitStu > 0 && habitMiss === 0)} 有好習慣 ${habitStu} 位（${Object.entries(habitCount).map(([k, v]) => `${k} ${v}`).join("、") || "無"}）｜SEL 觀察有寫到 ${habitCited} 位、沒寫到 ${habitMiss} 位`);
+  console.log(`④ 國數社人際：${ok(dCells > 0 && dSame === dCells)} ${dSame}/${dCells} 格相同｜不同：` + DIMS.map(d => `${d} ${dDiff[d]}`).join("、") + (dNoScore ? `｜報告沒填 ${dNoScore} 格` : ""));
+  for (const [k, c] of Object.entries(dWhy).sort((a, b) => b[1] - a[1]).slice(0, 8)) console.log(`   ④ ${c} 格 ${k}`);
   console.log(`🏠 上課日 ${attend.length} 天｜上課日全部請假 ${allLeave} 位`);
 }
