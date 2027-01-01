@@ -11,6 +11,8 @@
  * ④ 國語／數學／社會／人際互動分數＝程式算的（2027-01-01 起程式判；更早的週次是 AI 照同一公式算，可當校準）
  *    不同的格子只印「差幾分｜該格紀錄組成」的筆數，不印座號
  * week 填「近N週」＝最近 N 個已結束的週次各驗一次。
+ * week 填「模擬近N週」＝把最近 N 週真紀錄的日期平移到 V12_FROM 那週，走新規則（v12）試算，和舊規則比；不看報告是否照抄。
+ *   M1 依日期真的選到新規則　M2 每格符合裁定（合計正向不低於上週、負向不高於上週、抵銷照公式、沒紀錄沿用）　M3 連跑 N 週的分數分布
  * 指紋：程式算的全班五能力分數（座號由小到大）做 sha256 前 12 碼，本機重產的結果算同一個指紋就能比，不必把分數印出來。
  * 永遠只讀（只 import queryAll）。⚠️ PUBLIC repo：只印週次、人數與筆數，不印座號、姓名、事件描述。
  */
@@ -18,9 +20,11 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { queryAll, DS } from "./lib/notion.mjs";
 import { attendDays } from "./lib/school-days.mjs";
-import { weekDays, sel, selRule, gradeStudent, SEL_ABILITIES, DIMS, dims, dimOf } from "./lib/report-grades.mjs";
+import { weekDays, sel, selRule, gradeStudent, SEL_ABILITIES, DIMS, dims, dimOf, V12_FROM } from "./lib/report-grades.mjs";
 
-const arg = (process.env.WEEK_LABEL ?? "").trim();
+const raw = (process.env.WEEK_LABEL ?? "").trim();
+const sim = raw.startsWith("模擬");
+const arg = raw.replace(/^模擬/, "");
 if (!arg) { console.error("❌ 要填 week（週次標籤，或「近N週」）"); process.exit(1); }
 const readJSON = async f => JSON.parse(await readFile(new URL(`../../data/${f}`, import.meta.url), "utf8"));
 const plan = await readJSON("daily-plan.json");
@@ -56,7 +60,51 @@ const wordsOf = h => HABIT_WORDS.find(([k]) => k.test(h))?.[1];
 const GRADE_KEYS = ["上課參與", "作業成績", "生活常規", "內容評量"];
 const ok = b => (b ? "✅" : "❌");
 
+// ── 模擬 v12 ──
+// 加一筆輕微正向，看「照公式的分數」有沒有升，藉此從外面判斷合計是 −1 還是 0（不重用 report-grades 內部的合計）
+const PROBE = { 自我覺察: ["亮點", null, "試"], 自我管理: ["生活指導", null, "試"], 社會覺察: ["人際互動", null, "關心"], 人際技巧: ["人際互動", null, "試"], 負責任決策: ["生活技能", null, "試"],
+  國語: ["課堂表現", "國語", "試"], 數學: ["課堂表現", "數學", "試"], 社會: ["課堂表現", "社會", "試"], 人際互動: ["人際互動", null, "試"] };
+const chain = new Map();
+function simulate(W) {
+  const prevW = allWeeks[allWeeks.indexOf(W) - 1], from = weekDays(W.起), days = weekDays(V12_FROM);
+  const shift = new Map(from.map((d, i) => [d, days[i]]));
+  const attend = attendDays(plan, from).map(d => shift.get(d));
+  const v12 = selRule(days), v11 = selRule(from), plain = { ...v12, keepTrend: false };
+  const keys = [...SEL_ABILITIES, ...DIMS], stat = {}, bad = {}, moved = {}, dist = {};
+  let cells = 0, good = 0, noPrev = 0, outWeek = 0;
+  for (const s of roster) {
+    const mineLogs = logsAll.filter(p => txt(p, "週次") === W.標籤 && rel(p, "學生").includes(s.id)).map(rec);
+    outWeek += mineLogs.filter(r => !shift.has(r.date)).length;
+    const recs = mineLogs.map(r => ({ ...r, date: shift.get(r.date) ?? r.date }));
+    const rp = repOf(prevW?.標籤, s.id), prev = { ...(scores(rp) ?? {}), ...dimScores(rp) };
+    if (!scores(rp)) noPrev++;
+    const all = (rs, pv, opt) => ({ ...sel(rs, days, pv, opt, attend).分數, ...dims(rs, days, pv, opt) });
+    const g = gradeStudent(recs, days, prev, attend, prev), now = { ...g.向度分數, ...g.SEL }; // 正式產報告走的入口，規則由日期決定
+    const old = all(recs, prev, v11), base = all(recs, prev, plain);
+    const none = all(recs, Object.fromEntries(keys.map(k => [k, 99])), plain);
+    const next = all(recs, chain.get(s.id) ?? prev, undefined);
+    chain.set(s.id, next);
+    for (const k of keys) {
+      cells++;
+      const p = prev[k], [category, subject, desc] = PROBE[k];
+      const kind = none[k] === 99 ? "沒紀錄" : base[k] > 3 ? "正向" : base[k] < 3 ? "負向"
+        : all([...recs, { date: days[0], category, subject, desc, polarity: "＋", level: 1 }], prev, plain)[k] > 3 ? "抵銷" : "負向";
+      const want = kind === "沒紀錄" ? (p ?? 3) : kind === "抵銷" || p === undefined ? base[k] : kind === "正向" ? Math.max(base[k], p) : Math.min(base[k], p);
+      stat[kind] = (stat[kind] ?? 0) + 1;
+      if (now[k] === want) good++; else bad[`${k}/${kind}`] = (bad[`${k}/${kind}`] ?? 0) + 1;
+      if (now[k] !== old[k]) { const t = `${k} ${old[k]}→${now[k]}`; moved[t] = (moved[t] ?? 0) + 1; }
+      (dist[k] ??= [0, 0, 0, 0, 0])[next[k] - 1]++;
+    }
+  }
+  console.log(`\n🧪 模擬 ${W.標籤} → ${days[0]}｜在學 ${roster.length} 位｜查無上週分數 ${noPrev} 位｜日期不在週一到週五 ${outWeek} 筆`);
+  console.log(`M1 依日期選版本：${ok(!!v12.keepTrend && !!v12.noShowDuty && !v11.keepTrend)} 原日期舊規則、平移後新規則`);
+  console.log(`M2 符合裁定：${ok(cells > 0 && good === cells)} ${good}/${cells} 格｜` + Object.entries(stat).map(([k, v]) => `${k} ${v}`).join("、") + (good === cells ? "" : `｜不符：${JSON.stringify(bad)}`));
+  console.log(`   新舊規則不同的格：` + (Object.entries(moved).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}×${v}`).join("、") || "無"));
+  console.log(`M3 連跑到本週的分布（1/2/3/4/5 分人數）：` + keys.map(k => `${k} ${dist[k].join("/")}`).join("｜"));
+}
+
 for (const W of targets) {
+  if (sim) { simulate(W); continue; }
   const label = W.標籤, prevW = allWeeks[allWeeks.indexOf(W) - 1];
   const days = weekDays(W.起), attend = attendDays(plan, days);
   let allLeave = 0;
