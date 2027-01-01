@@ -1,0 +1,4249 @@
+{
+  "meta": {
+    "source": "Notion「📅 每日課程進度」",
+    "days": 205,
+    "weeks": 21,
+    "note": "由 scripts/sync-notion.mjs 從 Notion 產生，請勿手改。節次對齊由 cockpit.js 依當下的 data/schedule.json 即時計算，所以改日課表不必重跑同步。"
+  },
+  "days": [
+    {
+      "date": "2026-08-31",
+      "week": 1,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-01",
+      "week": 1,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-02",
+      "week": 1,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-03",
+      "week": 1,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-04",
+      "week": 1,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-07",
+      "week": 2,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-08",
+      "week": 2,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-09",
+      "week": 2,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-10",
+      "week": 2,
+      "dow": 4,
+      "holiday": false,
+      "note": "本日第三節數學已調至 9/9，本日無數學課（改上資訊）"
+    },
+    {
+      "date": "2026-09-11",
+      "week": 2,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-14",
+      "week": 3,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-15",
+      "week": 3,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-16",
+      "week": 3,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-17",
+      "week": 3,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-18",
+      "week": 3,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-21",
+      "week": 4,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-22",
+      "week": 4,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-23",
+      "week": 4,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-24",
+      "week": 4,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-25",
+      "week": 4,
+      "dow": 5,
+      "holiday": true,
+      "note": "中秋節放假"
+    },
+    {
+      "date": "2026-09-28",
+      "week": 5,
+      "dow": 1,
+      "holiday": true,
+      "note": "教師節放假"
+    },
+    {
+      "date": "2026-09-29",
+      "week": 5,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-09-30",
+      "week": 5,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-01",
+      "week": 5,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-02",
+      "week": 5,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-05",
+      "week": 6,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-06",
+      "week": 6,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-07",
+      "week": 6,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-08",
+      "week": 6,
+      "dow": 4,
+      "holiday": false,
+      "note": "戶外教學（07:30 前到校、17:30 前返校）"
+    },
+    {
+      "date": "2026-10-09",
+      "week": 6,
+      "dow": 5,
+      "holiday": true,
+      "note": "國慶日調整放假"
+    },
+    {
+      "date": "2026-10-12",
+      "week": 7,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-13",
+      "week": 7,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-14",
+      "week": 7,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-15",
+      "week": 7,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-16",
+      "week": 7,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-19",
+      "week": 8,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-20",
+      "week": 8,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-21",
+      "week": 8,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-22",
+      "week": 8,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-23",
+      "week": 8,
+      "dow": 5,
+      "holiday": true,
+      "note": "颱風停課（進度順延至 10/27）"
+    },
+    {
+      "date": "2026-10-26",
+      "week": 9,
+      "dow": 1,
+      "holiday": true,
+      "note": "臺灣光復節補假"
+    },
+    {
+      "date": "2026-10-27",
+      "week": 9,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-28",
+      "week": 9,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-29",
+      "week": 9,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-10-30",
+      "week": 9,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-02",
+      "week": 10,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-03",
+      "week": 10,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-04",
+      "week": 10,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-05",
+      "week": 10,
+      "dow": 4,
+      "holiday": true,
+      "note": "期中定期評量（第一天）"
+    },
+    {
+      "date": "2026-11-06",
+      "week": 10,
+      "dow": 5,
+      "holiday": true,
+      "note": "期中定期評量（第二天）"
+    },
+    {
+      "date": "2026-11-09",
+      "week": 11,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-10",
+      "week": 11,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-11",
+      "week": 11,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-12",
+      "week": 11,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-13",
+      "week": 11,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-16",
+      "week": 12,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-17",
+      "week": 12,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-18",
+      "week": 12,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-19",
+      "week": 12,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-20",
+      "week": 12,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-23",
+      "week": 13,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-24",
+      "week": 13,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-25",
+      "week": 13,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-26",
+      "week": 13,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-27",
+      "week": 13,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "week": 14,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "week": 14,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "week": 14,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-03",
+      "week": 14,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-04",
+      "week": 14,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-07",
+      "week": 15,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-08",
+      "week": 15,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-09",
+      "week": 15,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-10",
+      "week": 15,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-11",
+      "week": 15,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-14",
+      "week": 16,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-15",
+      "week": 16,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-16",
+      "week": 16,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-17",
+      "week": 16,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-18",
+      "week": 16,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-21",
+      "week": 17,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-22",
+      "week": 17,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-23",
+      "week": 17,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-24",
+      "week": 17,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-25",
+      "week": 17,
+      "dow": 5,
+      "holiday": true,
+      "note": "行憲紀念日放假"
+    },
+    {
+      "date": "2026-12-28",
+      "week": 18,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-29",
+      "week": 18,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-30",
+      "week": 18,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2026-12-31",
+      "week": 18,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-01",
+      "week": 18,
+      "dow": 5,
+      "holiday": true,
+      "note": "元旦放假"
+    },
+    {
+      "date": "2027-01-04",
+      "week": 19,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-05",
+      "week": 19,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-06",
+      "week": 19,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-07",
+      "week": 19,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-08",
+      "week": 19,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-11",
+      "week": 20,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-12",
+      "week": 20,
+      "dow": 2,
+      "holiday": true,
+      "note": "期末定期評量（第一天）"
+    },
+    {
+      "date": "2027-01-13",
+      "week": 20,
+      "dow": 3,
+      "holiday": true,
+      "note": "期末定期評量（第二天）"
+    },
+    {
+      "date": "2027-01-14",
+      "week": 20,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-15",
+      "week": 20,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-18",
+      "week": 21,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-19",
+      "week": 21,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-01-20",
+      "week": 21,
+      "dow": 3,
+      "holiday": true,
+      "note": "第一學期休業式（上到第四節）"
+    },
+    {
+      "date": "2027-01-21",
+      "week": 21,
+      "dow": 4,
+      "holiday": true,
+      "note": "寒假"
+    },
+    {
+      "date": "2027-01-22",
+      "week": 21,
+      "dow": 5,
+      "holiday": true,
+      "note": "寒假"
+    },
+    {
+      "date": "2027-02-11",
+      "week": 1,
+      "dow": 4,
+      "holiday": false,
+      "note": "第二學期開學日"
+    },
+    {
+      "date": "2027-02-12",
+      "week": 1,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-15",
+      "week": 2,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-16",
+      "week": 2,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-17",
+      "week": 2,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-18",
+      "week": 2,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-19",
+      "week": 2,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-22",
+      "week": 3,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-23",
+      "week": 3,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-24",
+      "week": 3,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-25",
+      "week": 3,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-02-26",
+      "week": 3,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-01",
+      "week": 4,
+      "dow": 1,
+      "holiday": true,
+      "note": "和平紀念日連假"
+    },
+    {
+      "date": "2027-03-02",
+      "week": 4,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-03",
+      "week": 4,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-04",
+      "week": 4,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-05",
+      "week": 4,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-08",
+      "week": 5,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-09",
+      "week": 5,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-10",
+      "week": 5,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-11",
+      "week": 5,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-12",
+      "week": 5,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-15",
+      "week": 6,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-16",
+      "week": 6,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-17",
+      "week": 6,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-18",
+      "week": 6,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-19",
+      "week": 6,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-22",
+      "week": 7,
+      "dow": 1,
+      "holiday": true,
+      "note": "運動會補休"
+    },
+    {
+      "date": "2027-03-23",
+      "week": 7,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-24",
+      "week": 7,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-25",
+      "week": 7,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-26",
+      "week": 7,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-29",
+      "week": 8,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-30",
+      "week": 8,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-03-31",
+      "week": 8,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-01",
+      "week": 8,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-02",
+      "week": 8,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-05",
+      "week": 9,
+      "dow": 1,
+      "holiday": true,
+      "note": "清明連假"
+    },
+    {
+      "date": "2027-04-06",
+      "week": 9,
+      "dow": 2,
+      "holiday": true,
+      "note": "清明連假"
+    },
+    {
+      "date": "2027-04-07",
+      "week": 9,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-08",
+      "week": 9,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-09",
+      "week": 9,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-12",
+      "week": 10,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-13",
+      "week": 10,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-14",
+      "week": 10,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-15",
+      "week": 10,
+      "dow": 4,
+      "holiday": true,
+      "note": "期中定期評量（第一天）"
+    },
+    {
+      "date": "2027-04-16",
+      "week": 10,
+      "dow": 5,
+      "holiday": true,
+      "note": "期中定期評量（第二天）"
+    },
+    {
+      "date": "2027-04-19",
+      "week": 11,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-20",
+      "week": 11,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-21",
+      "week": 11,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-22",
+      "week": 11,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-23",
+      "week": 11,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-26",
+      "week": 12,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-27",
+      "week": 12,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-28",
+      "week": 12,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-29",
+      "week": 12,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-04-30",
+      "week": 12,
+      "dow": 5,
+      "holiday": true,
+      "note": "勞動節連假"
+    },
+    {
+      "date": "2027-05-03",
+      "week": 13,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-04",
+      "week": 13,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-05",
+      "week": 13,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-06",
+      "week": 13,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-07",
+      "week": 13,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-10",
+      "week": 14,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-11",
+      "week": 14,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-12",
+      "week": 14,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-13",
+      "week": 14,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-14",
+      "week": 14,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-17",
+      "week": 15,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-18",
+      "week": 15,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-19",
+      "week": 15,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-20",
+      "week": 15,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-21",
+      "week": 15,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-24",
+      "week": 16,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-25",
+      "week": 16,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-26",
+      "week": 16,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-27",
+      "week": 16,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-28",
+      "week": 16,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-05-31",
+      "week": 17,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-01",
+      "week": 17,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-02",
+      "week": 17,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-03",
+      "week": 17,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-04",
+      "week": 17,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-07",
+      "week": 18,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-08",
+      "week": 18,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-09",
+      "week": 18,
+      "dow": 3,
+      "holiday": true,
+      "note": "端午節放假"
+    },
+    {
+      "date": "2027-06-10",
+      "week": 18,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-11",
+      "week": 18,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-14",
+      "week": 19,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-15",
+      "week": 19,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-16",
+      "week": 19,
+      "dow": 3,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-17",
+      "week": 19,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-18",
+      "week": 19,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-21",
+      "week": 20,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-22",
+      "week": 20,
+      "dow": 2,
+      "holiday": true,
+      "note": "期末定期評量（第一天）"
+    },
+    {
+      "date": "2027-06-23",
+      "week": 20,
+      "dow": 3,
+      "holiday": true,
+      "note": "期末定期評量（第二天）"
+    },
+    {
+      "date": "2027-06-24",
+      "week": 20,
+      "dow": 4,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-25",
+      "week": 20,
+      "dow": 5,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-28",
+      "week": 21,
+      "dow": 1,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-29",
+      "week": 21,
+      "dow": 2,
+      "holiday": false,
+      "note": ""
+    },
+    {
+      "date": "2027-06-30",
+      "week": 21,
+      "dow": 3,
+      "holiday": true,
+      "note": "第二學期休業式"
+    }
+  ],
+  "weeks": {
+    "1": {
+      "國語": [
+        {
+          "date": "2026-08-31",
+          "text": "第一課 美麗島 — 週一：生字大意與朗讀",
+          "unit": "國L1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-01",
+          "text": "第一課 美麗島 — 週二：課文內容深究",
+          "unit": "國L1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-02",
+          "text": "第一課 美麗島 — 週三：文本形式深究",
+          "unit": "國L1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-03",
+          "text": "第一課 美麗島 — 週四：語文重點整理",
+          "unit": "國L1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-04",
+          "text": "第一課 美麗島 — 週五：課後評量與驗收",
+          "unit": "國L1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-11",
+          "text": "開學準備、課本導讀與〈稻間鴨〉預習",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-02-12",
+          "text": "開學準備、課本導讀與〈稻間鴨〉預習",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-08-31",
+          "text": "第一單元 一億以內的數 — 1-1 十萬以內（課p.6-8/習p.4-5）",
+          "unit": "數L1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-02",
+          "text": "第一單元 一億以內的數 — 1-2 一億以內的數（課p.9-13/習p.6-9）",
+          "unit": "數L1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-03",
+          "text": "第一單元 一億以內的數 — 1-3 大數比較加減（課p.13-16/習p.10-11）",
+          "unit": "數L1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-04",
+          "text": "第二單元 乘法 — 單元導入與 2-1 乘以一、二位數（起始）（課p.18-19）",
+          "unit": "數L2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-11",
+          "text": "第一單元 概數 — 1-1 生活中的概數（課p.6-7/習p.4-5）",
+          "unit": "數L1-1",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-12",
+          "text": "第一單元 概數 — 1-2 無條件捨去法（課p.8-9/習p.6-7）",
+          "unit": "數L1-2",
+          "grade": "四下"
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-08-31",
+          "text": "1-1 家鄉在哪裡 — 第1節：家鄉的位置與地圖（課p.6-8）",
+          "unit": "社1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-01",
+          "text": "1-1 家鄉在哪裡 — 第2節：在地生活觀察（課p.9-11）",
+          "unit": "社1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-02",
+          "text": "1-1 家鄉在哪裡 — 第3節：1-1重點整理與習作(p.2-3)",
+          "unit": "社1-1",
+          "grade": "四上"
+        }
+      ]
+    },
+    "2": {
+      "國語": [
+        {
+          "date": "2026-09-07",
+          "text": "第二課 請到我的家鄉來 — 週一：生字大意與朗讀",
+          "unit": "國L2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-08",
+          "text": "第二課 請到我的家鄉來 — 週二：課文內容深究",
+          "unit": "國L2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-09",
+          "text": "第二課 請到我的家鄉來 — 週三：文本形式深究",
+          "unit": "國L2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-10",
+          "text": "第二課 請到我的家鄉來 — 週四：語文重點整理",
+          "unit": "國L2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-11",
+          "text": "第二課 請到我的家鄉來 — 週五：課後評量與驗收",
+          "unit": "國L2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-15",
+          "text": "第一課 稻間鴨 — 週一：生字大意與朗讀",
+          "unit": "國L1-1",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-16",
+          "text": "第一課 稻間鴨 — 週二：課文內容深究",
+          "unit": "國L1-2",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-17",
+          "text": "第一課 稻間鴨 — 週三：文本形式深究",
+          "unit": "國L1-3",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-18",
+          "text": "第一課 稻間鴨 — 週四：語文重點整理",
+          "unit": "國L1-4",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-19",
+          "text": "第一課 稻間鴨 — 週五：課後評量與驗收",
+          "unit": "國L1-4",
+          "grade": "四下"
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-09-07",
+          "text": "第二單元 乘法 — 2-1 乘以一、二位數（第1節）（課p.20-21/習p.14-15）",
+          "unit": "數L2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-09",
+          "text": "第二單元 乘法 — 2-1 乘以一、二位數（第2節）（課p.22-24/習p.16-17）",
+          "unit": "數L2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-09",
+          "text": "第二單元 乘法 — 2-2 乘以三位數（課p.25-27/習p.18-19）※調9/10第三節",
+          "unit": "數L2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-11",
+          "text": "第二單元 乘法 — 2-3 乘法算式的規律（課p.28-30/習p.20-21）",
+          "unit": "數L2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-15",
+          "text": "第一單元 概數 — 1-3 無條件進入法（課p.10-11/習p.8-9）",
+          "unit": "數L1-3",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-17",
+          "text": "第一單元 概數 — 1-4 四捨五入法（課p.12-14/習p.10-11）",
+          "unit": "數L1-4",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-18",
+          "text": "第一單元 概數 — 1-5 概數的應用（課p.15-17/習p.12-13）",
+          "unit": "數L1-5",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-19",
+          "text": "第二單元 四則運算 — 2-1 列式與逐步求解（第1節）（課p.22-23/習p.16-17）",
+          "unit": "數L2-1",
+          "grade": "四下"
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-09-07",
+          "text": "1-2 家鄉的地形 — 第1節：常見地形特色（課p.12-14）",
+          "unit": "社1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-08",
+          "text": "1-2 家鄉的地形 — 第2節：地形對生活影響（課p.15-17）",
+          "unit": "社1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-09",
+          "text": "1-2 家鄉的地形 — 第3節：1-2重點整理與習作(p.4-5)",
+          "unit": "社1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-15",
+          "text": "1-1 家鄉的農、漁、畜牧業 — 第1節：農業的發展與轉型（課p.10-13）",
+          "unit": "社1-1",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-16",
+          "text": "1-1 家鄉的農、漁、畜牧業 — 第2節：漁業與畜牧業的發展與轉型（課p.14-15）",
+          "unit": "社1-1",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-17",
+          "text": "1-1 家鄉的農、漁、畜牧業 — 第3節：重點整理與習作（習p.4-5）",
+          "unit": "社1-1",
+          "grade": "四下"
+        }
+      ]
+    },
+    "3": {
+      "國語": [
+        {
+          "date": "2026-09-14",
+          "text": "第三課 鏡頭下的家鄉 — 週一：生字大意與朗讀",
+          "unit": "國L3-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-15",
+          "text": "第三課 鏡頭下的家鄉 — 週二：課文內容深究",
+          "unit": "國L3-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-16",
+          "text": "第三課 鏡頭下的家鄉 — 週三：文本形式深究",
+          "unit": "國L3-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-17",
+          "text": "第三課 鏡頭下的家鄉 — 週四：語文重點整理",
+          "unit": "國L3-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-18",
+          "text": "第三課 鏡頭下的家鄉 — 週五：課後評量與驗收",
+          "unit": "國L3-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-22",
+          "text": "第二課 綠色魔法學校 — 週一：生字大意與朗讀",
+          "unit": "國L2-1",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-23",
+          "text": "第二課 綠色魔法學校 — 週二：課文內容深究",
+          "unit": "國L2-2",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-24",
+          "text": "第二課 綠色魔法學校 — 週三：文本形式深究",
+          "unit": "國L2-3",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-25",
+          "text": "第二課 綠色魔法學校 — 週四：語文重點整理",
+          "unit": "國L2-4",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-26",
+          "text": "第二課 綠色魔法學校 — 週五：課後評量與驗收",
+          "unit": "國L2-4",
+          "grade": "四下"
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-09-14",
+          "text": "第三單元 角度 — 3-1 認識量角器（課p.34-36/習p.24-25）",
+          "unit": "數L3-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-16",
+          "text": "第三單元 角度 — 3-2 測量與畫角（第1節）（課p.37-38/習p.26-27）",
+          "unit": "數L3-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-17",
+          "text": "第三單元 角度 — 3-2 測量與畫角（第2節）（課p.39-40/習p.28-29）",
+          "unit": "數L3-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-18",
+          "text": "第三單元 角度 — 3-3 旋轉角（課p.41-44/習p.30-31）",
+          "unit": "數L3-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-22",
+          "text": "第二單元 四則運算 — 2-1 列式與逐步求解（第2節）（課p.24-25/習p.18-19）",
+          "unit": "數L2-1",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-24",
+          "text": "第二單元 四則運算 — 2-2 先乘除後加減（課p.26-28/習p.20-21）",
+          "unit": "數L2-2",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-25",
+          "text": "第二單元 四則運算 — 2-3 由左而右算（第1節）（課p.29-32/習p.22-23）",
+          "unit": "數L2-3",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-26",
+          "text": "第二單元 四則運算 — 2-3 由左而右算（第2節）、四則運算的性質起頭（課p.33-34/習p.24-25）",
+          "unit": "數L2-3",
+          "grade": "四下"
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-09-14",
+          "text": "1-3 氣候與水資源 — 第1節：氣候與雨量（課p.18-20）",
+          "unit": "社1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-15",
+          "text": "1-3 氣候與水資源 — 第2節：水資源利用（課p.21-23）",
+          "unit": "社1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-16",
+          "text": "1-3 氣候與水資源 — 第3節：1-3重點整理與習作(p.6-7)",
+          "unit": "社1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-02-22",
+          "text": "1-2 家鄉的工業 — 第1節：工業與生活（課p.18-19）",
+          "unit": "社1-2",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-23",
+          "text": "1-2 家鄉的工業 — 第2節：工業的發展與轉型（課p.20-21）",
+          "unit": "社1-2",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-02-24",
+          "text": "1-2 家鄉的工業 — 第3節：重點整理與習作（習p.6-7）",
+          "unit": "社1-2",
+          "grade": "四下"
+        }
+      ]
+    },
+    "4": {
+      "國語": [
+        {
+          "date": "2026-09-21",
+          "text": "第四課 飛行夢 — 週一：生字大意與朗讀",
+          "unit": "國L4-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-22",
+          "text": "第四課 飛行夢 — 週二：課文內容深究",
+          "unit": "國L4-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-23",
+          "text": "第四課 飛行夢 — 週三：文本形式深究",
+          "unit": "國L4-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-24",
+          "text": "第四課 飛行夢 — 週四：語文重點整理",
+          "unit": "國L4-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-02",
+          "text": "第三課 石虎兄妹 — 生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-03",
+          "text": "第三課 石虎兄妹 — 課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-04",
+          "text": "第三課 石虎兄妹 — 文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-05",
+          "text": "第三課 石虎兄妹 — 語文重點整理",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-09-21",
+          "text": "第三單元 角度 — 3-4 角度的計算（課p.45-46/習p.32-33）",
+          "unit": "數L3-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-23",
+          "text": "第四單元 假分數與帶分數 — 4-1 認識真分數、假分數與帶分數（第1節）（課p.52-53/習p.36-37）",
+          "unit": "數L4-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-24",
+          "text": "第四單元 假分數與帶分數 — 4-1 認識真分數、假分數與帶分數（第2節）（課p.54-55/習p.38-39）",
+          "unit": "數L4-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-03",
+          "text": "第二單元 四則運算 — 2-4 四則運算的性質（課p.35-36/習p.26-27）",
+          "unit": "數L2-4",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-03-04",
+          "text": "第三單元 垂直、平行與四邊形 — 3-1 認識垂直與做出垂直線（課p.40-43/習p.30-31）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-05",
+          "text": "第三單元 垂直、平行與四邊形 — 3-2 認識平行與做出平行線（課p.44-47/習p.32-34）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-09-21",
+          "text": "2-1 傳統住屋 — 第1節：傳統住屋型態（課p.26-28）",
+          "unit": "社2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-22",
+          "text": "2-1 傳統住屋 — 第2節：住屋材質與智慧（課p.29-31）",
+          "unit": "社2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-23",
+          "text": "2-1 傳統住屋 — 第3節：2-1重點整理與習作(p.12-13)",
+          "unit": "社2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-02",
+          "text": "1-3 家鄉的服務業 — 第1節：服務業與生活、服務方式大不同（課p.22-25）",
+          "unit": "社1-3",
+          "grade": "四下"
+        },
+        {
+          "date": "2027-03-03",
+          "text": "1-3 家鄉的服務業 — 第2節：生活與職業的轉變、小小探究家與習作（課p.26-31/習p.8-11）",
+          "unit": "社1-3",
+          "grade": "四下"
+        }
+      ]
+    },
+    "5": {
+      "國語": [
+        {
+          "date": "2026-09-29",
+          "text": "第五課 月光下 — 週一：生字大意與朗讀",
+          "unit": "國L5-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-30",
+          "text": "第五課 月光下 — 週二：課文內容深究",
+          "unit": "國L5-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-01",
+          "text": "第五課 月光下 — 週三：文本形式深究",
+          "unit": "國L5-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-02",
+          "text": "第五課 月光下 — 週四：語文重點整理",
+          "unit": "國L5-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-08",
+          "text": "第四課 阿里棒棒 — 週一：生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-09",
+          "text": "第四課 阿里棒棒 — 週二：課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-10",
+          "text": "第四課 阿里棒棒 — 週三：文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-11",
+          "text": "第四課 阿里棒棒 — 週四：語文重點整理",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-12",
+          "text": "第四課 阿里棒棒 — 週五：課後評量與驗收",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-09-29",
+          "text": "第四單元 假分數與帶分數 — 4-2 假分數與帶分數互換（課p.56-59/習p.40-41）（第七節補課）",
+          "unit": "數L4-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-30",
+          "text": "第四單元 假分數與帶分數 — 4-3 分數的大小比較（課p.60-61/習p.42-43）",
+          "unit": "數L4-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-01",
+          "text": "第四單元 假分數與帶分數 — 4-4 認識分數數線（課p.62-64/習p.44-45）",
+          "unit": "數L4-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-02",
+          "text": "第四單元 假分數與帶分數 — 練習園地四與單元複習（課p.65）",
+          "unit": "數L4-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-08",
+          "text": "第三單元 垂直、平行與四邊形 — 3-3a 認識四邊形家族（第1節）（課p.48-49/習p.35）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-10",
+          "text": "第三單元 垂直、平行與四邊形 — 3-3b 認識四邊形家族（第2節）（課p.50-52/習p.36-37）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-11",
+          "text": "第四單元 分數（一） — 4-1 同分母分數的加減法（第1節）（課p.58-59/習p.40-41）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-12",
+          "text": "第四單元 分數（一） — 4-1 同分母分數的加減法（第2節）（課p.60-61/習p.42-43）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-09-29",
+          "text": "2-2 器物與生活 — 第1節：傳統生活器具（課p.32-34）",
+          "unit": "社2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-09-30",
+          "text": "2-2 器物與生活 — 第2節：器物轉變與演進（課p.35-37）",
+          "unit": "社2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-08",
+          "text": "2-1 家鄉人口的分布 — 第1節：人口分布大不同（課p.34-35）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-09",
+          "text": "2-1 家鄉人口的分布 — 第2節：認識家鄉的人口（課p.36-37）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-10",
+          "text": "2-1 家鄉人口的分布 — 第3節：重點整理與習作（習p.12-13）",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "6": {
+      "國語": [
+        {
+          "date": "2026-10-05",
+          "text": "第六課 又遠又近的月亮 — 生字大意與朗讀",
+          "unit": "國L6-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-05",
+          "text": "第六課 又遠又近的月亮 — 課文內容深究（第五節補課）",
+          "unit": "國L6-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-06",
+          "text": "第六課 又遠又近的月亮 — 文本形式深究",
+          "unit": "國L6-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-07",
+          "text": "第六課 又遠又近的月亮 — 語文重點整理",
+          "unit": "國L6-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-15",
+          "text": "第五課 快樂兒童日 — 週一：生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-16",
+          "text": "第五課 快樂兒童日 — 週二：課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-17",
+          "text": "第五課 快樂兒童日 — 週三：文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-18",
+          "text": "第五課 快樂兒童日 — 週四：語文重點整理",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-19",
+          "text": "第五課 快樂兒童日 — 週五：課後評量與驗收",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-10-05",
+          "text": "第五單元 公里 — 5-1 認識公里（課p.68-70/習p.48-49）",
+          "unit": "數L5-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-06",
+          "text": "第五單元 公里 — 5-2 長度的換算與比較（課p.71-73/習p.50-51）（第七節補課）",
+          "unit": "數L5-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-07",
+          "text": "第五單元 公里 — 5-3 長度的計算（課p.74-76/習p.52-53）",
+          "unit": "數L5-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-15",
+          "text": "第四單元 分數（一） — 4-2 分數的整數倍（課p.62-64/習p.44-45）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-17",
+          "text": "第五單元 形體的大小 — 5-1 認識體積（課p.68-70/習p.48-49）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-18",
+          "text": "第五單元 形體的大小 — 5-2 認識立方公分（課p.71-72/習p.50-51）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-19",
+          "text": "第五單元 形體的大小 — 5-3 體積有多大（課p.73-76/習p.52-53）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-10-05",
+          "text": "單元一二圖表與重點複習(1)",
+          "unit": "社R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-06",
+          "text": "社會評量試卷模擬測驗(1)",
+          "unit": "社R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-07",
+          "text": "考前觀念澄清與複習(1)",
+          "unit": "社R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-15",
+          "text": "2-2 家鄉人口的變化 — 第1節：家鄉人口特搜隊（課p.38-39）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-16",
+          "text": "2-2 家鄉人口的變化 — 第2節：家鄉人口的遷移（課p.40-41）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-17",
+          "text": "2-2 家鄉人口的變化 — 第3節：人口問題與政策因應與習作（課p.42-43/習p.14-17）",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "7": {
+      "國語": [
+        {
+          "date": "2026-10-12",
+          "text": "期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-13",
+          "text": "期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-14",
+          "text": "期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-15",
+          "text": "期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-16",
+          "text": "期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-23",
+          "text": "第六課 阿公的祕密 — 生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-24",
+          "text": "第六課 阿公的祕密 — 課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-25",
+          "text": "第六課 阿公的祕密 — 文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-26",
+          "text": "第六課 阿公的祕密 — 語文重點整理",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-10-12",
+          "text": "第五單元 公里 — 練習園地五與單元複習（課p.77／數練 5-4 長度的計算 P.28）",
+          "unit": "數L5-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-14",
+          "text": "第1-5單元 綜合與應用（1）（習p.56-57）",
+          "unit": "數R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-15",
+          "text": "第1-5單元 綜合與應用（2）（習p.58-59）",
+          "unit": "數R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-16",
+          "text": "第1-5單元 綜合與應用（3）＋習作範圍總驗收與訂正（習p.60-61）",
+          "unit": "數R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-24",
+          "text": "第1-5單元 綜合與應用（習p.56-57）(1)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-25",
+          "text": "第1-5單元 綜合與應用（習p.58-59）(1)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-26",
+          "text": "第1-5單元 綜合與應用（習p.60-61）(1)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-10-12",
+          "text": "單元一二圖表與重點複習(2)",
+          "unit": "社R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-13",
+          "text": "社會評量試卷模擬測驗(2)",
+          "unit": "社R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-14",
+          "text": "考前觀念澄清與複習(2)",
+          "unit": "社R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-23",
+          "text": "單元一二圖表與重點複習(1)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-24",
+          "text": "社會評量試卷模擬測驗(1)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "8": {
+      "國語": [
+        {
+          "date": "2026-10-19",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-20",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-21",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-22",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-29",
+          "text": "統整活動一＋期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-30",
+          "text": "統整活動二＋期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-31",
+          "text": "愛閱讀一＋期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-01",
+          "text": "期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-02",
+          "text": "期中國語總複習與平時考（第1階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-10-19",
+          "text": "期中總複習第1輪（1）L1～L5 觀念統整",
+          "unit": "數R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-21",
+          "text": "期中總複習第1輪（2）L1～L5 綜合模擬測驗與訂正",
+          "unit": "數R1-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-22",
+          "text": "期中總複習第2輪（1）L1～L5 計算與應用強化",
+          "unit": "數R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-29",
+          "text": "期中總複習第2輪之1 — 觀念統整(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-31",
+          "text": "期中總複習第2輪之2 — 計算與應用強化(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-01",
+          "text": "期中總複習第2輪之3 — 計算與應用強化(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-02",
+          "text": "期中總複習第2輪之4 — 綜合模擬測驗與訂正(2)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-10-19",
+          "text": "單元一二圖表與重點複習(3)",
+          "unit": "社R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-20",
+          "text": "社會評量試卷模擬測驗(3)",
+          "unit": "社R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-21",
+          "text": "考前觀念澄清與複習(3)",
+          "unit": "社R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-03-29",
+          "text": "單元一二圖表與重點複習(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-30",
+          "text": "社會評量試卷模擬測驗(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-03-31",
+          "text": "考前觀念澄清與複習(2)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "9": {
+      "國語": [
+        {
+          "date": "2026-10-27",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）（10/23 停課順延）",
+          "unit": "國R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-28",
+          "text": "期中國語總複習與平時考（第3階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-29",
+          "text": "期中國語總複習與平時考（第3階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-30",
+          "text": "期中國語總複習與平時考（第3階段：L1-L6語文焦點/生字/成語）",
+          "unit": "國R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-07",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-08",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-09",
+          "text": "期中國語總複習與平時考（第2階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-10-27",
+          "text": "期中總複習第2輪（2）L1～L5 綜合模擬測驗與訂正（第七節補課）（10/23 停課順延）",
+          "unit": "數R1-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-28",
+          "text": "期中總複習第3輪（1）L1～L5 易錯題與迷思澄清",
+          "unit": "數R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-29",
+          "text": "期中總複習第3輪（2）L1～L5 綜合模擬測驗與訂正",
+          "unit": "數R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-30",
+          "text": "期中總複習第4輪（1）L1～L5 考前重點對照",
+          "unit": "數R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-07",
+          "text": "期中總複習第3輪之1 — 觀念統整(3)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-08",
+          "text": "期中總複習第3輪之2 — 計算與應用強化(3)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-09",
+          "text": "期中總複習第3輪之3 — 綜合模擬測驗與訂正(3)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-10-27",
+          "text": "社會評量試卷模擬測驗(4)",
+          "unit": "社R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-10-28",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "社R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-07",
+          "text": "社會評量試卷模擬測驗(3)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "10": {
+      "國語": [
+        {
+          "date": "2026-11-02",
+          "text": "期中國語總複習與平時考（第3階段：考前總衝刺） / 11/05~11/06 第一次定期評量",
+          "unit": "國R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-03",
+          "text": "期中國語總複習與平時考（第3階段：考前總衝刺） / 11/05~11/06 第一次定期評量",
+          "unit": "國R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-04",
+          "text": "期中國語總複習與平時考（第3階段：考前總衝刺） / 11/05~11/06 第一次定期評量",
+          "unit": "國R1-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-12",
+          "text": "期中國語總複習與平時考（第3階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-13",
+          "text": "期中國語總複習與平時考（第3階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-14",
+          "text": "期中國語總複習與平時考（第3階段：L1-L6語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-11-02",
+          "text": "期中總複習第4輪（2）L1～L5 考前總整理",
+          "unit": "數R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-04",
+          "text": "期中數學試題疑難解答與考前叮嚀",
+          "unit": "數R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-12",
+          "text": "期中總複習第4輪之1 — 觀念統整(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-14",
+          "text": "期中總複習第4輪之2 — 綜合模擬測驗與訂正(4)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-11-02",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "社R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-03",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "社R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-04",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "社R1-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-12",
+          "text": "單元一二圖表與重點複習(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-13",
+          "text": "社會評量試卷模擬測驗(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-14",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "11": {
+      "國語": [
+        {
+          "date": "2026-11-09",
+          "text": "第七課 松鼠先生的麵包 — 週一：生字大意與朗讀",
+          "unit": "國L7-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-10",
+          "text": "第七課 松鼠先生的麵包 — 週二：課文內容深究",
+          "unit": "國L7-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-11",
+          "text": "第七課 松鼠先生的麵包 — 週三：文本形式深究",
+          "unit": "國L7-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-12",
+          "text": "第七課 松鼠先生的麵包 — 週四：語文重點整理",
+          "unit": "國L7-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-13",
+          "text": "第七課 松鼠先生的麵包 — 週五：週五：課後評量與驗收",
+          "unit": "國L7-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-19",
+          "text": "第七課 棒球英雄夢 — 週一：生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-20",
+          "text": "第七課 棒球英雄夢 — 週二：課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-21",
+          "text": "第七課 棒球英雄夢 — 週三：文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-22",
+          "text": "第七課 棒球英雄夢 — 週四：語文重點整理",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-23",
+          "text": "第七課 棒球英雄夢 — 週五：課後評量與驗收",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-11-09",
+          "text": "第六單元 除法 — 6-1 除以一位數（課p.86-87/習p.62-63）",
+          "unit": "數L6-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-11",
+          "text": "第六單元 除法 — 6-2a 除數是整十（課p.88-89/習p.64-65）",
+          "unit": "數L6-2a",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-12",
+          "text": "第六單元 除法 — 6-2b 估商與修正商（課p.90-92/習p.66-67）",
+          "unit": "數L6-2b",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-13",
+          "text": "第六單元 除法 — 6-3 除以三位數（課p.93-94/習p.68）",
+          "unit": "數L6-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-13",
+          "text": "第六單元 除法 — 6-4 多個 0 的除法問題（第四節補課）（課p.95-96/習p.69）",
+          "unit": "數L6-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-19",
+          "text": "第六單元 小數乘法 — 6-1 乘數是一位數（課p.84-86/習p.62-63）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-21",
+          "text": "第六單元 小數乘法 — 6-2 一位小數乘以整數（課p.87-88/習p.64-65）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-22",
+          "text": "第六單元 小數乘法 — 6-3 二位小數乘以整數（課p.89-90/習p.66-67）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-23",
+          "text": "第七單元 周長與面積 — 7-1 長方形與正方形的周長（課p.94-95/習p.70-71）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-11-09",
+          "text": "3-1 信仰與生活 — 第1節：家鄉信仰與廟宇（課p.46-48）",
+          "unit": "社3-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-10",
+          "text": "3-1 信仰與生活 — 第2節：信仰活動與文化（課p.49-51）",
+          "unit": "社3-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-11",
+          "text": "3-1 信仰與生活 — 第3節：3-1重點整理與習作(p.20-21)",
+          "unit": "社3-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-19",
+          "text": "3-1 家鄉的運輸 — 第1節：多樣化的運輸方式及陸上運輸（課p.48-49）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-20",
+          "text": "3-1 家鄉的運輸 — 第2節：水上運輸及空中運輸（課p.50-51）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-21",
+          "text": "3-1 家鄉的運輸 — 第3節：運輸發展的影響與習作（課p.52-53/習p.18-20）",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "12": {
+      "國語": [
+        {
+          "date": "2026-11-16",
+          "text": "第八課 平凡的大俠 — 週一：生字大意與朗讀",
+          "unit": "國L8-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-17",
+          "text": "第八課 平凡的大俠 — 週二：課文內容深究",
+          "unit": "國L8-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-18",
+          "text": "第八課 平凡的大俠 — 週三：文本形式深究",
+          "unit": "國L8-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-19",
+          "text": "第八課 平凡的大俠 — 週四：語文重點整理",
+          "unit": "國L8-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-20",
+          "text": "第八課 平凡的大俠 — 週五：課後評量與驗收",
+          "unit": "國L8-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-26",
+          "text": "第八課 夢幻全壘打 — 生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-27",
+          "text": "第八課 夢幻全壘打 — 課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-28",
+          "text": "第八課 夢幻全壘打 — 文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-29",
+          "text": "第八課 夢幻全壘打 — 語文重點整理",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-11-16",
+          "text": "第七單元 三角形與全等 — 7-1 三角形的分類（第1節）（課p.100-102/習p.72-73）",
+          "unit": "數L7-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-18",
+          "text": "第七單元 三角形與全等 — 7-1 三角形的分類（第2節）（課p.103-105/習p.74-75）",
+          "unit": "數L7-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-19",
+          "text": "第七單元 三角形與全等 — 7-2 畫三角形（課p.106-107/習p.76-77）",
+          "unit": "數L7-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-20",
+          "text": "第七單元 三角形與全等 — 7-3 認識全等（課p.108-112/習p.78-79）",
+          "unit": "數L7-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-26",
+          "text": "第七單元 周長與面積 — 7-2 長方形與正方形的面積（課p.96-97/習p.72）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-26",
+          "text": "第七單元 周長與面積 — 7-3 周長與面積（課p.98-99/習p.73-74）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-28",
+          "text": "第七單元 周長與面積 — 7-4 平方公尺與平方公分（課p.100-102/習p.75）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-29",
+          "text": "第七單元 周長與面積 — 7-5 簡單複合圖形的面積（課p.103-104/習p.76-77）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-11-16",
+          "text": "3-2 老街與生活 — 第1節：老街形成與歷史（課p.52-54）",
+          "unit": "社3-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-17",
+          "text": "3-2 老街與生活 — 第2節：老街維護與轉型（課p.55-57）",
+          "unit": "社3-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-18",
+          "text": "3-2 老街與生活 — 第3節：3-2重點整理與習作(p.22-23)",
+          "unit": "社3-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-04-26",
+          "text": "3-2 訊息的傳遞 — 第1節：訊息傳遞的發展（課p.56-57）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-27",
+          "text": "3-2 訊息的傳遞 — 第2節：網路通訊的功能（課p.58-59）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-04-28",
+          "text": "3-2 訊息的傳遞 — 第3節：網路通訊的影響與習作（課p.60-61/習p.21-24）",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "13": {
+      "國語": [
+        {
+          "date": "2026-11-23",
+          "text": "第九課 王子折箭 — 週一：生字大意與朗讀",
+          "unit": "國L9-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-24",
+          "text": "第九課 王子折箭 — 週二：課文內容深究",
+          "unit": "國L9-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-25",
+          "text": "第九課 王子折箭 — 週三：文本形式深究",
+          "unit": "國L9-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-26",
+          "text": "第九課 王子折箭 — 週四：語文重點整理",
+          "unit": "國L9-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-27",
+          "text": "第九課 王子折箭 — 週五：課後評量與驗收",
+          "unit": "國L9-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-03",
+          "text": "第九課 單車遊日月潭 — 週一：生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-04",
+          "text": "第九課 單車遊日月潭 — 週二：課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-05",
+          "text": "第九課 單車遊日月潭 — 週三：文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-06",
+          "text": "第九課 單車遊日月潭 — 週四：語文重點整理",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-07",
+          "text": "第九課 單車遊日月潭 — 週五：課後評量與驗收",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-11-23",
+          "text": "第八單元 兩步驟與併式 — 8-1 加與減（課p.118-119/習p.82-83）",
+          "unit": "數L8-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-25",
+          "text": "第八單元 兩步驟與併式 — 8-2 乘除與加減（課p.120-121/習p.84-85）",
+          "unit": "數L8-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-26",
+          "text": "第八單元 兩步驟與併式 — 8-2 乘除與加減（第2節）（課p.122-123/習p.86-87）",
+          "unit": "數L8-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-27",
+          "text": "第八單元 兩步驟與併式 — 8-3a 連乘與乘除混合（課p.124-125/習p.88-89）",
+          "unit": "數L8-3a",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-03",
+          "text": "第八單元 分數（二） — 8-1 等值分數（第1節）（課p.110-111/習p.80-81）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-05",
+          "text": "第八單元 分數（二） — 8-1 等值分數（第2節）（課p.112-115/習p.82-83）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-06",
+          "text": "第八單元 分數（二） — 8-2 簡單異分母分數的比較（課p.116-119/習p.84-85）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-07",
+          "text": "第八單元 分數（二） — 8-3 簡單異分母分數的加減（課p.120-121/習p.86-87）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-11-23",
+          "text": "4-1 生活的作息 — 第1節：傳統與現代作息（課p.66-68）",
+          "unit": "社4-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-24",
+          "text": "4-1 生活的作息 — 第2節：農民曆與國曆（課p.69-71）",
+          "unit": "社4-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-11-25",
+          "text": "4-1 生活的作息 — 第3節：4-1重點整理與習作(p.28-29)",
+          "unit": "社4-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-03",
+          "text": "4-1 家鄉的風貌 — 第1節：家鄉自然景觀窗（課p.66-67）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-04",
+          "text": "4-1 家鄉的風貌 — 第2節：家鄉人文望遠鏡（課p.68-69）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-05",
+          "text": "4-1 家鄉的風貌 — 第3節：我的家鄉最美與習作（課p.70-71/習p.25-27）",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "14": {
+      "國語": [
+        {
+          "date": "2026-11-30",
+          "text": "第十課 海中的熱帶雨林 — 週一：生字大意與朗讀",
+          "unit": "國L10-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-01",
+          "text": "第十課 海中的熱帶雨林 — 週二：課文內容深究",
+          "unit": "國L10-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "第十課 海中的熱帶雨林 — 週三：文本形式深究",
+          "unit": "國L10-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-03",
+          "text": "第十課 海中的熱帶雨林 — 週四：語文重點整理",
+          "unit": "國L10-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "第十課 海中的熱帶雨林 — 週五：課後評量與驗收",
+          "unit": "國L10-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-10",
+          "text": "第十課 孫悟空三借芭蕉扇 — 週一：生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-11",
+          "text": "第十課 孫悟空三借芭蕉扇 — 週二：課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-12",
+          "text": "第十課 孫悟空三借芭蕉扇 — 週三：文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-13",
+          "text": "第十課 孫悟空三借芭蕉扇 — 週四：語文重點整理",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-14",
+          "text": "第十課 孫悟空三借芭蕉扇 — 週五：課後評量與驗收",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-11-30",
+          "text": "第八單元 兩步驟與併式 — 8-3b 連除與綜合練習（課p.126-127/習p.90-91）",
+          "unit": "數L8-3b",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "第九單元 二位小數 — 9-1 認識二位小數（課p.132-133/習p.94-95）",
+          "unit": "數L9-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-03",
+          "text": "第九單元 二位小數 — 9-2 百分位與小數化聚（課p.134-136/習p.96-97）",
+          "unit": "數L9-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "第九單元 二位小數 — 9-3 長度與小數比較（課p.137-138/習p.98-99）",
+          "unit": "數L9-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-10",
+          "text": "第八單元 分數（二） — 8-4 分數與小數（課p.122-124/習p.88-89）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-12",
+          "text": "第九單元 時間的計算 — 9-1 12 時制和 24 時制（課p.128-129/習p.92-93）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-13",
+          "text": "第九單元 時間的計算 — 9-2 日、小時的換算與計算（課p.130-132/習p.94-95）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-14",
+          "text": "第九單元 時間的計算 — 9-3 小時、分鐘、秒鐘的換算與計算（第1節）（課p.133-134/習p.96-97）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-11-30",
+          "text": "4-2 傳統的節慶 — 第1節：原住民族祭典（課p.72-74）",
+          "unit": "社4-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-01",
+          "text": "4-2 傳統的節慶 — 第2節：漢人傳統節慶（課p.75-77）",
+          "unit": "社4-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "4-2 傳統的節慶 — 第3節：4-2重點整理與習作(p.30-31)",
+          "unit": "社4-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-10",
+          "text": "4-2 家鄉的特產 — 第1節：一鄉一特產（課p.72-73）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-11",
+          "text": "4-2 家鄉的特產 — 第2節：特產萬花筒（課p.74-75）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-12",
+          "text": "4-2 家鄉的特產 — 第3節：推廣家鄉特產與習作（課p.76-77/習p.28-29）",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "15": {
+      "國語": [
+        {
+          "date": "2026-12-07",
+          "text": "第十一課 美食島 — 週一：生字大意與朗讀",
+          "unit": "國L11-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-08",
+          "text": "第十一課 美食島 — 週二：課文內容深究",
+          "unit": "國L11-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-09",
+          "text": "第十一課 美食島 — 週三：文本形式深究",
+          "unit": "國L11-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-10",
+          "text": "第十一課 美食島 — 週四：語文重點整理",
+          "unit": "國L11-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-11",
+          "text": "第十一課 美食島 — 週五：課後評量與驗收",
+          "unit": "國L11-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-17",
+          "text": "第十一課 最後一片葉子 — 週一：生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-18",
+          "text": "第十一課 最後一片葉子 — 週二：課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-19",
+          "text": "第十一課 最後一片葉子 — 週三：文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-20",
+          "text": "第十一課 最後一片葉子 — 週四：語文重點整理",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-21",
+          "text": "第十一課 最後一片葉子 — 週五：課後評量與驗收",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-12-07",
+          "text": "第九單元 二位小數 — 9-4 小數的加法與減法（課p.139-140/習p.100-101）",
+          "unit": "數L9-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-09",
+          "text": "第十單元 統計圖表 — 10-1 報讀長條圖（第1節）（課p.144-145/習p.104-105）",
+          "unit": "數L10-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-10",
+          "text": "第十單元 統計圖表 — 10-1 報讀長條圖（第2節）（課p.146-147/習p.106-107）",
+          "unit": "數L10-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-11",
+          "text": "第十單元 統計圖表 — 10-2 製作長條圖（課p.148-151/習p.108-109）",
+          "unit": "數L10-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-17",
+          "text": "第九單元 時間的計算 — 9-3 小時、分鐘、秒鐘的換算與計算（第2節）（課p.135/習p.98-99）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-19",
+          "text": "第九單元 時間的計算 — 9-4 跨午的時間計算（課p.136-138/習p.100-101）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-20",
+          "text": "第九單元 時間的計算 — 9-5 跨日的時間計算（課p.139-141/習p.102-103）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-21",
+          "text": "第十單元 規律 — 10-1 數的規律（課p.146-147/習p.106-107）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-12-07",
+          "text": "4-3 現代的節日 — 第1節：人生階段節日（課p.78-80）",
+          "unit": "社4-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-08",
+          "text": "4-3 現代的節日 — 第2節：各行各業與國家節日（課p.81-83）",
+          "unit": "社4-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-09",
+          "text": "4-3 現代的節日 — 第3節：4-3重點整理與習作(p.32-33)",
+          "unit": "社4-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-17",
+          "text": "4-3 愛我家鄉 — 第1節：家鄉環境問題（課p.80-81）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-18",
+          "text": "4-3 愛我家鄉 — 第2節：家鄉文化保存（課p.82-83）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-19",
+          "text": "4-3 愛我家鄉 — 第3節：愛鄉動起來與習作（習p.30-32）",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "16": {
+      "國語": [
+        {
+          "date": "2026-12-14",
+          "text": "第十二課 寧靜的音樂會 + 統整活動三/四 & 愛閱讀(二)",
+          "unit": "國L12-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-15",
+          "text": "第十二課 寧靜的音樂會 + 統整活動三/四 & 愛閱讀(二)",
+          "unit": "國L12-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-16",
+          "text": "第十二課 寧靜的音樂會 + 統整活動三/四 & 愛閱讀(二)",
+          "unit": "國L12-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-17",
+          "text": "第十二課 寧靜的音樂會 + 統整活動三/四 & 愛閱讀(二)",
+          "unit": "國L12-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-18",
+          "text": "第十二課 寧靜的音樂會 + 統整活動三/四 & 愛閱讀(二)",
+          "unit": "國L12-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-24",
+          "text": "第十二課 閱讀課 — 週一：生字大意與朗讀",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-25",
+          "text": "第十二課 閱讀課 — 週二：課文內容深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-26",
+          "text": "第十二課 閱讀課 — 週三：文本形式深究",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-27",
+          "text": "第十二課 閱讀課 — 週四：語文重點整理",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-28",
+          "text": "第十二課 閱讀課 — 週五：課後評量與驗收",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-12-14",
+          "text": "第十單元 統計圖表 — 10-3 報讀折線圖（課p.152-155/習p.110-111）",
+          "unit": "數L10-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-16",
+          "text": "第6-10單元 綜合與應用（1）（習p.114-115）",
+          "unit": "數R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-17",
+          "text": "第6-10單元 綜合與應用（2）（習p.116-117）",
+          "unit": "數R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-18",
+          "text": "習作範圍總驗收與訂正（數練 10-1、10-2）",
+          "unit": "數R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-24",
+          "text": "第十單元 規律 — 10-2a 奇偶數的規律（第1節）（課p.148-149/習p.108）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-24",
+          "text": "第十單元 規律 — 10-2b 奇偶數的規律（第2節）（課p.150-152/習p.109）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-26",
+          "text": "第十單元 規律 — 10-3 圖案的規律（課p.153-157/習p.110-111）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-27",
+          "text": "第6-10單元 綜合與應用（習p.114-115）(1)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-28",
+          "text": "第6-10單元 綜合與應用（習p.116-117）(1)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-12-14",
+          "text": "單元三四重點脈絡整理(1)",
+          "unit": "社R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-15",
+          "text": "社會評量試卷模擬測驗(1)",
+          "unit": "社R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-16",
+          "text": "考前觀念澄清與複習(1)",
+          "unit": "社R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-24",
+          "text": "單元三四圖表與重點複習(1)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-25",
+          "text": "社會評量試卷模擬測驗(1)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-05-26",
+          "text": "考前觀念澄清與複習(1)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "17": {
+      "國語": [
+        {
+          "date": "2026-12-21",
+          "text": "期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-22",
+          "text": "期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-23",
+          "text": "期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-24",
+          "text": "期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-31",
+          "text": "統整活動三＋期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-01",
+          "text": "統整活動四＋期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-02",
+          "text": "愛閱讀二＋期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-03",
+          "text": "期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-04",
+          "text": "期末國語總複習與平時考（第1階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-12-21",
+          "text": "期末總複習第1輪（1）L6～L10 觀念統整",
+          "unit": "數R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-23",
+          "text": "期末總複習第1輪（2）L6～L10 計算與幾何圖表強化",
+          "unit": "數R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-24",
+          "text": "期末總複習第1輪（3）L6～L10 綜合模擬測驗與訂正",
+          "unit": "數R2-1",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-31",
+          "text": "第6-10單元 綜合與應用（習p.118-119）(1)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-02",
+          "text": "期末總複習第2輪之1 — 觀念統整(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-03",
+          "text": "期末總複習第2輪之2 — 計算與應用強化(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-04",
+          "text": "期末總複習第2輪之3 — 綜合模擬測驗與訂正(2)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-12-21",
+          "text": "單元三四重點脈絡整理(2)",
+          "unit": "社R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-22",
+          "text": "社會評量試卷模擬測驗(2)",
+          "unit": "社R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-23",
+          "text": "考前觀念澄清與複習(2)",
+          "unit": "社R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-05-31",
+          "text": "單元三四圖表與重點複習(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-01",
+          "text": "社會評量試卷模擬測驗(2)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-02",
+          "text": "考前觀念澄清與複習(2)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "18": {
+      "國語": [
+        {
+          "date": "2026-12-28",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-29",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-30",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-31",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-06-07",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-08",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-10",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-11",
+          "text": "期末國語總複習與平時考（第2階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2026-12-28",
+          "text": "期末總複習第2輪（1）L6～L10 觀念統整",
+          "unit": "數R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-30",
+          "text": "期末總複習第2輪（2）L6～L10 計算與幾何圖表強化",
+          "unit": "數R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-31",
+          "text": "期末總複習第2輪（3）L6～L10 綜合模擬測驗與訂正",
+          "unit": "數R2-2",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-06-07",
+          "text": "期末總複習第3輪之1 — 觀念統整(3)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-10",
+          "text": "期末總複習第3輪之2 — 計算與應用強化(3)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-11",
+          "text": "期末總複習第3輪之3 — 綜合模擬測驗與訂正(3)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2026-12-28",
+          "text": "單元三四重點脈絡整理(3)",
+          "unit": "社R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-29",
+          "text": "社會評量試卷模擬測驗(3)",
+          "unit": "社R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2026-12-30",
+          "text": "考前觀念澄清與複習(3)",
+          "unit": "社R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-06-07",
+          "text": "單元三四圖表與重點複習(3)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-08",
+          "text": "社會評量試卷模擬測驗(3)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "19": {
+      "國語": [
+        {
+          "date": "2027-01-04",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-05",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-06",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-07",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-08",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "國R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-06-14",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-15",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-16",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-17",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-18",
+          "text": "期末國語總複習與平時考（第3階段：L7-L12語文焦點/生字/成語）",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2027-01-04",
+          "text": "期末總複習第3輪（1）L6～L10 觀念統整",
+          "unit": "數R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-06",
+          "text": "期末總複習第3輪（2）L6～L10 計算與幾何圖表強化",
+          "unit": "數R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-07",
+          "text": "期末總複習第3輪（3）L6～L10 綜合模擬測驗與訂正",
+          "unit": "數R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-08",
+          "text": "期末總複習第4輪（1）L6～L10 易錯題與考前重點對照",
+          "unit": "數R2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-06-14",
+          "text": "期末總複習第4輪之1 — 觀念統整(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-16",
+          "text": "期末總複習第4輪之2 — 計算與應用強化(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-17",
+          "text": "期末總複習第4輪之3 — 計算與應用強化(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-18",
+          "text": "期末總複習第4輪之4 — 計算與應用強化(4)",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2027-01-04",
+          "text": "單元三四重點脈絡整理(4)",
+          "unit": "社R2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-05",
+          "text": "社會評量試卷模擬測驗(4)",
+          "unit": "社R2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-06",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "社R2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-06-14",
+          "text": "單元三四圖表與重點複習(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-15",
+          "text": "社會評量試卷模擬測驗(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-16",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "20": {
+      "國語": [
+        {
+          "date": "2027-01-11",
+          "text": "期末國語總複習與平時考（第3階段：考前總衝刺） / 01/12~01/13 第二次定期評量",
+          "unit": "國R2-3",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-14",
+          "text": "學期課程總結、閱讀分享與寒假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-01-15",
+          "text": "學期課程總結、閱讀分享與寒假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-21",
+          "text": "期末國語總複習與平時考（第3階段：考前總衝刺）",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-24",
+          "text": "學期課程總結、閱讀分享與暑假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-25",
+          "text": "學期課程總結、閱讀分享與暑假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2027-01-11",
+          "text": "期末總複習第4輪（2）L6～L10 考前總整理與試題疑難解答",
+          "unit": "數R2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-14",
+          "text": "期末數學試卷檢討與訂正",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-01-15",
+          "text": "數學生活應用與寒假銜接",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-21",
+          "text": "期末總複習第4輪之5 — 綜合模擬測驗與訂正(4)",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-24",
+          "text": "期末數學試卷檢討與訂正",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-25",
+          "text": "數學生活應用與暑假銜接",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2027-01-11",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "社R2-4",
+          "grade": "四上"
+        },
+        {
+          "date": "2027-01-14",
+          "text": "社會生活應用與寒假銜接",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-01-15",
+          "text": "社會生活應用與寒假銜接",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-21",
+          "text": "考前觀念澄清與複習(4)",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    },
+    "21": {
+      "國語": [
+        {
+          "date": "2027-01-18",
+          "text": "學期課程總結、閱讀分享與寒假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-01-19",
+          "text": "學期課程總結、閱讀分享與寒假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-28",
+          "text": "學期課程總結、閱讀分享與暑假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-29",
+          "text": "學期課程總結、閱讀分享與暑假生活自主學習規劃",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "數學": [
+        {
+          "date": "2027-01-18",
+          "text": "學期總結與數學遊戲",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-28",
+          "text": "學期總結與數學遊戲",
+          "unit": "",
+          "grade": ""
+        }
+      ],
+      "社會": [
+        {
+          "date": "2027-01-18",
+          "text": "社會生活應用與寒假銜接",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-01-19",
+          "text": "社會生活應用與寒假銜接",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-28",
+          "text": "社會生活應用與暑假銜接",
+          "unit": "",
+          "grade": ""
+        },
+        {
+          "date": "2027-06-29",
+          "text": "社會生活應用與暑假銜接",
+          "unit": "",
+          "grade": ""
+        }
+      ]
+    }
+  }
+}

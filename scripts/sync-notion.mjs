@@ -14,6 +14,7 @@ import { uniqueMaskNames } from "./lib/mask-name.mjs";
 import { aggregateSel } from "./lib/sel-recap.mjs";
 import { analyzeEssays } from "./lib/essay-analysis.mjs";
 import { buildDutyData } from "./lib/build-duties.mjs";
+import { readOld, sealIfChanged, newTally, tallyText } from "./lib/sealed-file.mjs";
 import { GOAL_TIER, backersNeededOf, goalBackersNeeded, inWindow, goalPrefix, tallyGoal } from "./lib/class-goal.mjs";
 import { quizRange, toQuiz, toTermExam, inRange, summarize, reviewTip } from "./classos/lib/term-quiz.mjs";
 import { termExamData } from "./classos/lib/midterm-report.mjs";
@@ -1254,6 +1255,7 @@ async function syncReports() {
   }
 
   const dir = path.join(DATA_DIR, "reports");
+  const old = await readOld(dir), tally = newTally(); // 內容沒變就沿用舊密文（lib/sealed-file.mjs）
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
   for (const s of Object.values(bySeat)) {
@@ -1266,16 +1268,16 @@ async function syncReports() {
       xpMerit: f.xpMerit,          // 貢獻 XP：正向行為＋亮點＋進步獎
       xpTitle: xpTitleOf(f.xp),    // { name, emoji, next, toNext } 或 null
     } : null;
-    const payload = await encryptReport(
+    const text = await sealIfChanged(old[`${s.seat}.json`],
       { name: s.name, seat: s.seat, avatar: s.avatar, balance: f ? f.balance : null, finance: fin, periods: s.periods,
-        proposals: proposals[s.seat] || [], evals: evals[s.seat] || [] }, s.code, s.seat);
-    await writeFile(path.join(dir, `${s.seat}.json`), JSON.stringify(payload) + "\n", "utf8");
+        proposals: proposals[s.seat] || [], evals: evals[s.seat] || [] }, s.code, s.seat, encryptReport, tally);
+    await writeFile(path.join(dir, `${s.seat}.json`), text, "utf8");
   }
   // 只公開「哪些座號有報告」，不含任何個資
   await writeFile(path.join(dir, "index.json"),
     JSON.stringify(Object.keys(bySeat).map(Number).sort((a, b) => a - b)) + "\n", "utf8");
   if (skipped) console.warn(`⚠️ reports：${skipped} 列因名冊查無對應座號（非在學/缺查詢碼）被略過`);
-  console.log(`✅ reports/（${Object.keys(bySeat).length} 位學生，已加密）`);
+  console.log(`✅ reports/（${Object.keys(bySeat).length} 位學生，已加密；${tallyText(tally)}）`);
 }
 
 // ── 📝 教師專區「作文說明單」（SPEC_作文說明單 §4，老師 2026-11-09）──
@@ -1762,16 +1764,17 @@ async function syncBank() {
   }
 
   const dir = path.join(DATA_DIR, "bank");
+  const old = await readOld(dir), tally = newTally(); // 內容沒變就沿用舊密文（lib/sealed-file.mjs）
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
   for (const acc of Object.values(accounts)) {
     acc.tx.reverse(); // 存摺新→舊
     (acc.privileges ||= []).sort((a, b) => String(b.got).localeCompare(String(a.got)));
-    const payload = await encryptReport(
+    const text = await sealIfChanged(old[`${acc.seat}.json`],
       { name: acc.name, seat: acc.seat, balance: acc.balance, xp: acc.xp, xpMerit: acc.xpMerit,
         tx: acc.tx, privileges: acc.privileges, pending: acc.pending || [] },
-      acc.code, acc.seat);
-    await writeFile(path.join(dir, `${acc.seat}.json`), JSON.stringify(payload) + "\n", "utf8");
+      acc.code, acc.seat, encryptReport, tally);
+    await writeFile(path.join(dir, `${acc.seat}.json`), text, "utf8");
   }
   // 只公開「哪些座號有帳戶」，不含任何個資
   await writeFile(path.join(dir, "index.json"),
@@ -1779,7 +1782,7 @@ async function syncBank() {
   if (bankSkipped) console.warn(`⚠️ bank：${bankSkipped} 筆帳列的學生非在學名冊（模擬學生或漏 relation），已略過`);
   if (privSkipped) console.warn(`⚠️ bank：${privSkipped} 張特權券的座號不在在學名冊，已略過`);
   const privCount = privRows.length - privSkipped;
-  console.log(`✅ bank/（${Object.keys(accounts).length} 位學生，含 ${privCount} 張特權券，已加密）`);
+  console.log(`✅ bank/（${Object.keys(accounts).length} 位學生，含 ${privCount} 張特權券，已加密；${tallyText(tally)}）`);
 }
 
 // ── 學期回顧聚合（Phase C3）：班級經濟大事記＋全班 SEL 平均 ──
