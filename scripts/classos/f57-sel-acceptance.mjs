@@ -12,7 +12,7 @@
  *    不同的格子只印「差幾分｜該格紀錄組成」的筆數，不印座號
  * week 填「近N週」＝最近 N 個已結束的週次各驗一次。
  * week 填「模擬近N週」＝把最近 N 週真紀錄的日期平移到 V12_FROM 那週，走新規則（v12）試算，和舊規則比；不看報告是否照抄。
- *   M1 依日期真的選到新規則　M2 每格符合裁定（合計正向不低於上週、負向不高於上週、抵銷照公式、沒紀錄沿用）　M3 連跑 N 週的分數分布
+ *   M1 依日期真的選到新規則　M2 每格符合裁定（SEL：合計正向不低於上週、負向不高於上週、抵銷照公式；國數社人際：只照公式；都是沒紀錄沿用）　M3 連跑 N 週的分數分布
  * 指紋：程式算的全班五能力分數（座號由小到大）做 sha256 前 12 碼，本機重產的結果算同一個指紋就能比，不必把分數印出來。
  * 永遠只讀（只 import queryAll）。⚠️ PUBLIC repo：只印週次、人數與筆數，不印座號、姓名、事件描述。
  */
@@ -78,7 +78,7 @@ function simulate(W) {
     const recs = mineLogs.map(r => ({ ...r, date: shift.get(r.date) ?? r.date }));
     const rp = repOf(prevW?.標籤, s.id), prev = { ...(scores(rp) ?? {}), ...dimScores(rp) };
     if (!scores(rp)) noPrev++;
-    const all = (rs, pv, opt) => ({ ...sel(rs, days, pv, opt, attend).分數, ...dims(rs, days, pv, opt) });
+    const all = (rs, pv, opt) => ({ ...sel(rs, days, pv, opt, attend).分數, ...dims(rs, pv) });
     const g = gradeStudent(recs, days, prev, attend, prev), now = { ...g.向度分數, ...g.SEL }; // 正式產報告走的入口，規則由日期決定
     const old = all(recs, prev, v11), base = all(recs, prev, plain);
     const none = all(recs, Object.fromEntries(keys.map(k => [k, 99])), plain);
@@ -89,7 +89,7 @@ function simulate(W) {
       const p = prev[k], [category, subject, desc] = PROBE[k];
       const kind = none[k] === 99 ? "沒紀錄" : base[k] > 3 ? "正向" : base[k] < 3 ? "負向"
         : all([...recs, { date: days[0], category, subject, desc, polarity: "＋", level: 1 }], prev, plain)[k] > 3 ? "抵銷" : "負向";
-      const want = kind === "沒紀錄" ? (p ?? 3) : kind === "抵銷" || p === undefined ? base[k] : kind === "正向" ? Math.max(base[k], p) : Math.min(base[k], p);
+      const want = kind === "沒紀錄" ? (p ?? 3) : DIMS.includes(k) || kind === "抵銷" || p === undefined ? base[k] : kind === "正向" ? Math.max(base[k], p) : Math.min(base[k], p);
       stat[kind] = (stat[kind] ?? 0) + 1;
       if (now[k] === want) good++; else bad[`${k}/${kind}`] = (bad[`${k}/${kind}`] ?? 0) + 1;
       if (now[k] !== old[k]) { const t = `${k} ${old[k]}→${now[k]}`; moved[t] = (moved[t] ?? 0) + 1; }
@@ -139,7 +139,7 @@ for (const W of targets) {
     const ls = val(rp, "生活技能分數");
     if (ls !== "" && ls !== null) { gCells++; if (Number(ls) === g.生活技能分數) gSame++; else gDiff.生活技能分數++; }
     if (gCells - gSame > gBefore) { gBadStu++; if (late) gBadLate++; }
-    const dPrev = dimScores(repOf(prevW?.標籤, s.id)), dAct = dimScores(rp), dMine = dims(recs, days, dPrev);
+    const dPrev = dimScores(repOf(prevW?.標籤, s.id)), dAct = dimScores(rp), dMine = dims(recs, dPrev);
     for (const d of DIMS) {
       if (dAct[d] === undefined) { dNoScore++; continue; }
       dCells++;

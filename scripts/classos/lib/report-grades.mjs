@@ -250,15 +250,15 @@ export function dimOf(r) {
   return DIMS.slice(0, 3).includes(s) ? s : null;
 }
 /** 四向度分數：3＋Σ(±程度×0.5)，程度空白當 1，中性不加不扣；整週沒紀錄（含中性）沿用上週，查無上週＝3。
- *  2027-01-04 起（v12，老師 2027-01-01 裁定）同 SEL：合計為正不低於上週、合計為負不高於上週。 */
-export function dims(recs, days, prev = {}, opt = selRule(days)) {
+ *  不和上週比（老師 2027-01-01 裁定：只有 SEL 比上週；模擬連跑 9 週，國語會全班 5 分）。 */
+export function dims(recs, prev = {}) {
   const h = Object.fromEntries(DIMS.map(d => [d, null]));
   for (const r of norm(recs)) {
     const d = dimOf(r);
     if (d) h[d] = (h[d] ?? 0) + (r.pn === "＋" ? 1 : r.pn === "－" ? -1 : 0) * (r.level ?? 1);
   }
   return Object.fromEntries(DIMS.map(d => [d, h[d] === null ? (Number(prev[d]) || 3)
-    : opt.keepTrend ? withTrend(selScore(h[d]), h[d], Number(prev[d])) : selScore(h[d])]));
+    : selScore(h[d])]));
 }
 
 /** 一位學生本週 SEL 五能力。prev＝上週分數（沒有就 3）；該能力本週沒有任何計入項目 → 沿用上週。
@@ -305,7 +305,7 @@ export function gradeStudent(recs, days, prevSel = {}, attend = days, prevDims =
   return {
     上課參與: p.grade, 作業成績: h.grade, 生活常規: l.grade, 內容評量: c.grade, 生活技能分數: l.skill,
     週分數: { 上課參與: p.score, 作業: h.score, 生活: l.score },
-    向度分數: { ...dims(recs, days, prevDims), 生活技能: l.skill },
+    向度分數: { ...dims(recs, prevDims), 生活技能: l.skill },
     SEL: e.分數, SEL整週好習慣: e.整週好習慣,
     ...(c.why ? { 需人工: c.why } : {}),
     週外紀錄: p.outside + h.outside + l.outside,

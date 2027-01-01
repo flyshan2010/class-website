@@ -291,7 +291,6 @@ test("SEL v12：2027-01-04 以前的週次照 v11，已發布報告重算不變"
 
 // ── 國語／數學／社會／人際互動（2027-01-01 起程式判）──
 const cls = (subject, pn, level = 1, desc = "上台發表", d = D12[0]) => R(d, "課堂表現", pn, level, desc, { subject });
-const OLD = ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"];
 
 test("四向度：歸類——作業、評量不計；舉手程度空白當 1；協助老師歸人際互動", () => {
   assert.equal(dimOf(cls("國語", "＋")), "國語");
@@ -299,27 +298,24 @@ test("四向度：歸類——作業、評量不計；舉手程度空白當 1；
   assert.equal(dimOf(R(D12[0], "作業", "－", 1, "作業沒交", { subject: "數學" })), null);
   assert.equal(dimOf(R(D12[0], "評量", "中性", null, "小考", { subject: "數學" })), null);
   assert.equal(dimOf(cls("國語", "＋", 1, "協助發作業")), "人際互動");
-  assert.equal(dims([cls("數學", "＋", null, "在數學課舉手回答")], OLD).數學, 4); // 3.5→4
+  assert.equal(dims([cls("數學", "＋", null, "在數學課舉手回答")]).數學, 4); // 3.5→4
 });
 
 test("四向度：公式 .5 進位、夾 1–5、中性不加不扣、沒紀錄沿用上週", () => {
-  assert.equal(dims([cls("國語", "－", 1)], OLD).國語, 3);                     // 2.5→3
-  assert.equal(dims([cls("國語", "－", 2), cls("國語", "－", 1)], OLD).國語, 2); // 1.5→2
-  assert.equal(dims([1, 2, 3, 4, 5].map(() => cls("社會", "＋", 2)), OLD).社會, 5);
-  assert.deepEqual(dims([], D12, { 國語: 5, 人際互動: 2 }), { 國語: 5, 數學: 3, 社會: 3, 人際互動: 2 });
+  assert.equal(dims([cls("國語", "－", 1)]).國語, 3);                     // 2.5→3
+  assert.equal(dims([cls("國語", "－", 2), cls("國語", "－", 1)]).國語, 2); // 1.5→2
+  assert.equal(dims([1, 2, 3, 4, 5].map(() => cls("社會", "＋", 2))).社會, 5);
+  assert.deepEqual(dims([], { 國語: 5, 人際互動: 2 }), { 國語: 5, 數學: 3, 社會: 3, 人際互動: 2 });
 });
 
-test("四向度 v12：合計正向不低於上週、負向不高於上週；之前的週次照原公式", () => {
+test("四向度：有紀錄就照公式，不和上週比（老師 2027-01-01 裁定只有 SEL 比上週）", () => {
   const up = [cls("國語", "＋")], down = [cls("國語", "－")];
-  assert.equal(dims(up, D12, { 國語: 5 }).國語, 5);
-  assert.equal(dims(down, D12, { 國語: 1 }).國語, 1);
-  assert.equal(dims(down, D12, { 國語: 5 }).國語, 3);
-  assert.equal(dims([...up, ...down], D12, { 國語: 5 }).國語, 3); // 抵銷照公式
-  assert.equal(dims(up, OLD, { 國語: 5 }).國語, 4);
-  assert.equal(dims(down, OLD, { 國語: 1 }).國語, 3);
+  assert.equal(dims(up, { 國語: 5 }).國語, 4);
+  assert.equal(dims(down, { 國語: 1 }).國語, 3);
+  assert.equal(dims([...up, ...down], { 國語: 5 }).國語, 3); // 抵銷
 });
 
 test("gradeStudent：帶出五個向度分數（生活技能＝量尺換算，不比上週）", () => {
   const g = gradeStudent([cls("國語", "＋")], D12, {}, D12, { 國語: 5, 數學: 4 });
-  assert.deepEqual(g.向度分數, { 國語: 5, 數學: 4, 社會: 3, 人際互動: 3, 生活技能: g.生活技能分數 });
+  assert.deepEqual(g.向度分數, { 國語: 4, 數學: 4, 社會: 3, 人際互動: 3, 生活技能: g.生活技能分數 });
 });
