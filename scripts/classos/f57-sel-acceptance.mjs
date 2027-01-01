@@ -16,7 +16,7 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { queryAll, DS } from "./lib/notion.mjs";
 import { attendDays } from "./lib/school-days.mjs";
-import { weekDays, sel, gradeStudent, SEL_ABILITIES } from "./lib/report-grades.mjs";
+import { weekDays, sel, selRule, gradeStudent, SEL_ABILITIES } from "./lib/report-grades.mjs";
 
 const arg = (process.env.WEEK_LABEL ?? "").trim();
 if (!arg) { console.error("❌ 要填 week（週次標籤，或「近N週」）"); process.exit(1); }
@@ -71,7 +71,8 @@ for (const W of targets) {
     const mine = sel(recs, days, prev ?? {}, undefined, attend);
     fp.push([s.seat, mine.分數]);
     // 沒計入項目的能力＝程式用上週分數（或 3）；上週分數故意設成 99 再跑一次，回 99 的就是沒計入項目
-    const probe = sel(recs, days, Object.fromEntries(SEL_ABILITIES.map(a => [a, 99])), undefined, attend);
+    // （關掉 v12 的「不低於上週」，否則正向的能力也會回 99）
+    const probe = sel(recs, days, Object.fromEntries(SEL_ABILITIES.map(a => [a, 99])), { ...selRule(days), keepTrend: false }, attend);
     const rp = repOf(label, s.id), act = scores(rp);
     if (!rp) { noReport++; continue; }
     const g = gradeStudent(recs, days, prev ?? {}, attend);

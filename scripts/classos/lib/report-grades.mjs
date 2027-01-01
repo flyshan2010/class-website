@@ -202,6 +202,13 @@ const PERSONAL = /抽屜|(?<!餐車)桌面/;               // 老師 2026-12-19�
 const HW_MAKEUP = "作業補交完成";
 const LEAVE = "到校請假";
 const V11 = { dedupeTeeth: true, weeklyHabits: true, hwMakeup: true, hwSelf: true, splitSocial: true };
+// v12（老師 2027-01-01 裁定，2027-01-04 起的週次適用；之前的週次照 v11，已發布報告不重算）：
+//   ① keepTrend：本週該能力合計為正 → 不低於上週；合計為負 → 不高於上週（原本一律從 3 重算，上週 5＋好表現會掉到 4）。
+//   ② noShowDuty：「輪到的工作或幹部職務沒做完」（班規⑦，紀錄類別是生活指導）改算負責任決策，不算自我管理。
+export const V12_FROM = "2027-01-04";
+const V12 = { ...V11, keepTrend: true, noShowDuty: true };
+/** 依該週日期選規則版本。 */
+export const selRule = days => ((days?.[0] ?? "") >= V12_FROM ? V12 : V11);
 const hwNeg = r => r.category === "作業" && r.pn === "－" && !SETTLE.test(r.desc);
 
 /** 一筆紀錄歸入哪些能力（空陣列＝不計）。 */
@@ -219,6 +226,7 @@ export function selAbilities(r, opt = V11) {
     if (!opt.splitSocial) { out.push("人際技巧"); if (has(r, CARE)) out.push("社會覺察"); }
     else out.push(!has(r, HELP) && has(r, r.pn === "＋" ? AWARE : AWARE_NEG) ? "社會覺察" : "人際技巧");
   }
+  else if (opt.noShowDuty && has(r, [NOSHOW])) out.push("負責任決策");
   else if ((cat === "生活技能" && !PERSONAL.test(r.desc)) || has(r, SUPPORT)) out.push("負責任決策");
   else { out.push("自我管理"); if (has(r, OWN)) out.push("負責任決策"); }
   if (has(r, REFLECT)) out.push("自我覺察");
@@ -228,11 +236,14 @@ export function selAbilities(r, opt = V11) {
 /** 3＋級數合計×0.5，.5 進位，夾 1–5。整數算：floor((級數合計＋7)÷2)。 */
 const selScore = h => Math.min(5, Math.max(1, Math.floor((h + 7) / 2)));
 
+/** v12：合計為正不低於上週、合計為負不高於上週；正負抵銷（0）或查無上週 → 照公式。 */
+const withTrend = (score, h, p) => (!p || h === 0 ? score : h > 0 ? Math.max(score, p) : Math.min(score, p));
+
 /** 一位學生本週 SEL 五能力。prev＝上週分數（沒有就 3）；該能力本週沒有任何計入項目 → 沿用上週。
  *  回傳 { 分數: {能力: 1–5}, 整週好習慣: ["本週天天潔牙", …] }（有請假的週改「本週到校的每一天都有潔牙／準時」）（後者給 SEL 觀察引用當證據）。
  *  attend＝本週有上課的日子（school-days.mjs 的 attendDays）。放假日不算到校，上課日全部請假就不給整週好習慣
  *  （2026-12-31 老師同意：1/1 放假、12/28–12/31 都請假的學生被多給 0.5×2）。 */
-export function sel(recs, days, prev = {}, opt = V11, attend = days) {
+export function sel(recs, days, prev = {}, opt = selRule(days), attend = days) {
   const rs = norm(recs);
   const h = Object.fromEntries(SEL_ABILITIES.map(a => [a, null]));
   const add = (a, v) => { h[a] = (h[a] ?? 0) + v; };
@@ -261,13 +272,14 @@ export function sel(recs, days, prev = {}, opt = V11, attend = days) {
       for (const _ of habits) add("自我管理", 1);
     }
   }
-  const 分數 = Object.fromEntries(SEL_ABILITIES.map(a => [a, h[a] === null ? (Number(prev[a]) || 3) : selScore(h[a])]));
+  const 分數 = Object.fromEntries(SEL_ABILITIES.map(a => [a, h[a] === null ? (Number(prev[a]) || 3)
+    : opt.keepTrend ? withTrend(selScore(h[a]), h[a], Number(prev[a])) : selScore(h[a])]));
   return { 分數, 整週好習慣: habits };
 }
 
 /** 一位學生本週全部機器判。 */
 export function gradeStudent(recs, days, prevSel = {}, attend = days) {
-  const p = participation(recs, days), h = homework(recs, days), l = life(recs, days), c = contentFromRecords(recs), e = sel(recs, days, prevSel, V11, attend);
+  const p = participation(recs, days), h = homework(recs, days), l = life(recs, days), c = contentFromRecords(recs), e = sel(recs, days, prevSel, undefined, attend);
   return {
     上課參與: p.grade, 作業成績: h.grade, 生活常規: l.grade, 內容評量: c.grade, 生活技能分數: l.skill,
     週分數: { 上課參與: p.score, 作業: h.score, 生活: l.score },
