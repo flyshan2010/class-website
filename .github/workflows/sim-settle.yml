@@ -3,6 +3,7 @@ name: 週結模擬驗證（只讀）
 # 2026-09-11 計分口徑施工後的模擬驗證：真實 Notion 資料＋記憶體內疊加情境，跑 f24 本體。
 # **完全不寫入**：模擬層把 api／updatePage 換成拋錯、isExecute 固定 false。
 # 情境說明見 scripts/classos/sim/scenarios.mjs。
+# 對照組用的兩份舊版 f24 存在 scripts/classos/sim/baseline/（凍結，不要改）；執行時複製回 scripts/classos/，因為它用相對路徑匯入。
 on:
   workflow_dispatch:
     inputs:
@@ -36,14 +37,12 @@ jobs:
       F24_TODAY: ${{ inputs.as_of }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: 對照組：取出「⑤排除寫回列」修正前的 f24
         if: inputs.week == '' && inputs.cutoff == ''
-        run: git show aa28d58e~1:scripts/classos/f24-weekly-settle-preview.mjs > scripts/classos/f24-prefix-old.mjs
+        run: cp scripts/classos/sim/baseline/f24-prefix-old.mjs scripts/classos/f24-prefix-old.mjs
       - name: 資料分析
         if: inputs.week == '' && inputs.cutoff == ''
         run: node scripts/classos/sim/week-analysis.mjs
@@ -64,7 +63,7 @@ jobs:
           SIM_RESTORE: ${{ inputs.restore }}
         run: |
           node --test scripts/classos/lib/once-per-day.test.mjs
-          git show 81bb3a77:scripts/classos/f24-weekly-settle-preview.mjs > scripts/classos/f24-once-old.mjs
+          cp scripts/classos/sim/baseline/f24-once-old.mjs scripts/classos/f24-once-old.mjs
           H="--import ./scripts/classos/sim/hooks.mjs"
           echo "########## f24 S0（基準）";              SIM_SCENARIO=S0 node $H scripts/classos/f24-weekly-settle-preview.mjs
           echo "########## f24 S6（現行）";              SIM_SCENARIO=S6 node $H scripts/classos/f24-weekly-settle-preview.mjs
