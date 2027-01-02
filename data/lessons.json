@@ -21,7 +21,7 @@
     "date": "2027-03-03",
     "dateEnd": "",
     "dateAuto": true,
-    "note": "一天上完：教學頁第 1～25 頁（課本 35～36，數習 26～27）。原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，由班網依每日課程進度帶入。",
+    "note": "一天上完：教學頁第 1～26 頁（課本 35～36，數習 26～27）。原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。2027-01-02 加總結影片：教學頁第 25 頁，YouTube 不公開 https://youtu.be/n78gJLSdro4 （四下數2-4四則運算的性質總結影片，90 秒），離線替代為頁內旁白稿，Drive 課次資料夾有同名 MP4，lessons 3aa9c8d，線上與正本相同。日期留空，由班網依每日課程進度帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-4-四則運算的性質/0.pretest.html",
@@ -53,7 +53,7 @@
     "date": "2027-03-02",
     "dateEnd": "2027-03-03",
     "dateAuto": true,
-    "note": "臺南在地例子 1 頁，只介紹、不列入評量。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "note": "臺南在地例子 1 頁，只介紹、不列入評量。2027-01-02 加總結影片：1.teach 第 53 頁，https://youtu.be/R4FGvOqKt58（四下社1-3家鄉的服務業總結影片，89.9 秒，不公開），頁內附旁白稿供離線替代；Drive 檔名 1a.四下社1-3家鄉的服務業總結影片.mp4；lessons commit 9d6c3c8。日期留空，等四下每日課程進度建好後由班網自動帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/18nbkgvqSAk_8wMPTsKhQSYWR-KJmA3wk/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-社會-社1-3-家鄉的服務業/0.pretest.html",
@@ -84,7 +84,7 @@
     "date": "2027-02-25",
     "dateEnd": "2027-02-26",
     "dateAuto": true,
-    "note": "分兩天上：第 1 天教學頁第 1～31 頁（課本 29～32，數習 22～23）；第 2 天從第 32 頁起（課本 33～34，數習 24～25）。原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，由班網依每日課程進度帶入。",
+    "note": "分兩天上：第 1 天教學頁第 1～31 頁（課本 29～32，數習 22～23）；第 2 天從第 32 頁起（課本 33～34，數習 24～25）。原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。2027-01-02 加總結影片：教學頁第 47 頁，YouTube 不公開 https://youtu.be/JGWZEl1WHMQ （四下數2-3由左而右算總結影片，90 秒），看不到影片時頁內有旁白稿；lessons e150a1d，線上與正本相同。日期留空，由班網依每日課程進度帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-3-由左而右算/0.pretest.html",
@@ -116,7 +116,7 @@
     "date": "2027-02-25",
     "dateEnd": "2027-02-26",
     "dateAuto": true,
-    "note": "與國L2-1～2-3 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "note": "與國L2-1～2-3 同屬第二課，原教材 PDF 四節共用。2027-01-02 加總結影片：1.teach 第 44 頁（重點總結前，共 45 頁），YouTube 不公開 https://youtu.be/New_PE-l6-g （四下國2-4綜合整理總結影片，93 秒），頁內有旁白稿可離線替代；影片檔在 Drive 同課次資料夾，序號 1a，檔名同標題；lessons 003ddc1，線上 200。日期留空，等四下每日課程進度建好後由班網自動帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-4-綜合整理/0.pretest.html",
@@ -148,7 +148,7 @@
     "date": "2027-02-24",
     "dateEnd": "",
     "dateAuto": true,
-    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。總結影片另做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "note": "原教材 PDF 是第二單元整單元，數L2-1～2-4 共用。2027-01-02 加總結影片：教學網站第 25 頁，影片名「四下數2-2先乘除後加減總結影片」，99 秒，看不到影片時可看頁內旁白稿，Drive 檔名為序號 1a、同影片名，lessons 84abb12，網址 https://youtu.be/B0U_p3d9TKo ；日期留空，等四下每日課程進度建好後由班網自動帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/12swIKZPgAnn5yD0CJO26tZEKmaYY6ykD/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L2-2-先乘除後加減/0.pretest.html",
@@ -179,7 +179,7 @@
     "date": "2027-02-24",
     "dateEnd": "",
     "dateAuto": true,
-    "note": "與國L2-1、2-2、2-4 同屬第二課，原教材 PDF 四節共用。總結影片待做。日期留空，等四下每日課程進度建好後由班網自動帶入。",
+    "note": "與國L2-1、2-2、2-4 同屬第二課，原教材 PDF 四節共用。2027-01-01 加總結影片：教學網站第 44 頁（共 45 頁，重點總結前一頁）， https://youtu.be/nZwIF87p0FY （不公開；四下國2-3形式深究總結影片，91 秒），離線替代為頁內旁白稿，影片檔在正本資料夾，lessons c2ed2a7，線上 200。日期留空，等四下每日課程進度建好後由班網自動帶入。",
     "links": {
       "material": "https://drive.google.com/file/d/1xVkyrjgEkFXuEJ5Wdlx_8gBInPItmmKY/view",
       "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L2-3-形式深究/0.pretest.html",
@@ -4315,6 +4315,69 @@
     }
   },
   {
+    "title": "數L3-1 認識垂直與做出垂直線",
+    "subject": "數學",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "兩條直線相交，夾角是直角，就是互相垂直",
+      "只要有一個夾角是直角，就能確定互相垂直",
+      "用看的不準，要用三角板或量角器檢查",
+      "畫垂直線：三角板直角的一邊對齊直線，再沿著另一邊畫"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "一天上完：課本 40～43，數習 30～31。原教材 PDF 是第三單元整單元，3-1～3-3 共用。日期留空，由班網依每日課程進度帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1hYOkO79ZQbiJET_zpFSSd89M3TXJCXpa/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-數學-數L3-1-認識垂直與做出垂直線/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-數學-數L3-1-認識垂直與做出垂直線/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-數學-數L3-1-認識垂直與做出垂直線/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-數學-數L3-1-認識垂直與做出垂直線/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-數學-數L3-1-認識垂直與做出垂直線/3.review.html"
+    }
+  },
+  {
+    "title": "國L3-1 石虎兄妹 第一節 字詞語詞及大意",
+    "subject": "國語",
+    "grade": "四下",
+    "version": "翰林",
+    "status": "進行中",
+    "stages": [
+      "起始評估",
+      "課程教學",
+      "差異化指導",
+      "學習評量"
+    ],
+    "points": [
+      "生字：十五個生字分四家族（傍橘敏捷／朝伏蒼翠／巨周臨黯／舍溪迴）",
+      "形近字看部首：翠碎粹、蒼創搶、敏梅悔、黯暗",
+      "多音字：朝（朝向／朝陽）",
+      "語詞：傍晚、敏捷、蒼翠、來臨、迴盪",
+      "課文結構與大意：起因 → 經過 → 結果"
+    ],
+    "date": "",
+    "dateEnd": "",
+    "dateAuto": false,
+    "note": "與國L3-2～3-4 同屬第三課，原教材 PDF 四節共用。總結影片待做。日期留空，由班網依每日課程進度自動帶入。",
+    "links": {
+      "material": "https://drive.google.com/file/d/1HTEzak8_A019ApO82OVSiMLshSt_NwBm/view",
+      "pretest": "https://flyshan2010.github.io/lessons/4下-國語-國L3-1-字詞語詞及大意/0.pretest.html",
+      "site": "https://flyshan2010.github.io/lessons/4下-國語-國L3-1-字詞語詞及大意/1.teach.html",
+      "differentiated": "https://flyshan2010.github.io/lessons/4下-國語-國L3-1-字詞語詞及大意/2.practice.html",
+      "exam": "https://flyshan2010.github.io/lessons/4下-國語-國L3-1-字詞語詞及大意/4.exam.html",
+      "review": "https://flyshan2010.github.io/lessons/4下-國語-國L3-1-字詞語詞及大意/3.review.html"
+    }
+  },
+  {
     "title": "成語補充 成語51～75 看圖記成語",
     "subject": "國語",
     "grade": "四上",
@@ -4495,7 +4558,7 @@
     "date": "2026-12-24",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "44 頁，一頁只做一件事。自編相似題，無個資。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "note": "45 頁，一頁只做一件事。自編相似題，無個資。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
     "links": {
       "material": "",
       "pretest": "",
@@ -4518,7 +4581,7 @@
     "date": "2026-12-24",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "49 頁，一頁只做一件事。自編相似題，無個資。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "note": "50 頁，一頁只做一件事。自編相似題，無個資。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
     "links": {
       "material": "",
       "pretest": "",
@@ -4592,7 +4655,7 @@
     "date": "2026-12-22",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "FT 線平時卷總複習考前版，41 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "note": "FT 線平時卷總複習考前版，69 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
     "links": {
       "material": "",
       "pretest": "",
@@ -4615,7 +4678,7 @@
     "date": "2026-12-22",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "FT 線平時卷總複習考前版，62 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "note": "FT 線平時卷總複習考前版，88 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
     "links": {
       "material": "",
       "pretest": "",
@@ -4638,7 +4701,7 @@
     "date": "2026-12-22",
     "dateEnd": "",
     "dateAuto": false,
-    "note": "FT 線平時卷總複習考前版，38 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
+    "note": "FT 線平時卷總複習考前版，62 頁。自編類題，無個資、無原卷題目、無得分率；1/6 考完後再篩成考後版。入口清單 https://flyshan2010.github.io/lessons/平時卷複習/index.html",
     "links": {
       "material": "",
       "pretest": "",
